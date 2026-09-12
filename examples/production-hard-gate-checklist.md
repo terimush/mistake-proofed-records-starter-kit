@@ -1,7 +1,7 @@
 # Worked example — in-process production hard-gate checklist
 
 A production checklist that cannot be completed at the end of the shift. Fabricated throughout; no real
-supplier, part, customer or organisation appears anywhere in this kit.
+supplier, part, customer or organization appears anywhere in this kit.
 
 This is the third worked example, and the hardest of the three to get right — not technically, but because
 it is the one that touches people who are being paid to make parts rather than to fill in records. Read
@@ -24,7 +24,7 @@ distribution check in `docs/02-hard-gate-pattern.md` §5.
 The gate here is therefore not about what is in the record. It is about **when the record came into
 existence relative to the work**.
 
-## The process being modelled
+## The process being modeled
 
 A work order runs through one or more operations. Each operation has a first-off check before the run is
 released, in-process checks at a defined frequency during it, and a last-off check before the operation is
@@ -143,7 +143,7 @@ measured and what you got."*
 
 **A failing first-off does not block the gate by being absent — it blocks by failing.** If the first-off
 result is `Fail`, the operation stays in `Ready` and a non-conformance is raised. Do not let a failed
-first-off be deleted and re-entered; that is the exact behaviour the pattern exists to prevent. If your
+first-off be deleted and re-entered; that is the exact behavior the pattern exists to prevent. If your
 platform allows the operator to delete their own records, this gate is decorative no matter how the
 condition is written.
 
@@ -209,7 +209,7 @@ the open-work panel without pretending to be a completed operation.
 condition exactly. `Part_Count_At_Check` exists so you can close that gap if it matters to you —
 `the in-process checks' Part_Count_At_Check values are spaced no more than Check_Frequency apart` — but think
 before you add it. It is a real tightening and it will refuse legitimate runs where an operator checked early
-because the machine sounded wrong, which is behaviour you want to encourage rather than punish.
+because the machine sounded wrong, which is behavior you want to encourage rather than punish.
 
 **Which layer enforces this one, because the example turns on it.** `Checked_On` is on `ProductionCheck` and
 `Released_On` is on `Operation`, so as written it spans two lists and is a validation formula nowhere. Use the
@@ -388,4 +388,4 @@ lot beyond whatever you put in `Item`, and no machine data capture.
 It also asks more of shop-floor people than the other two examples, on a shorter clock, in an environment
 where a form that takes ninety seconds too long simply will not get used. If you build one thing from this
 kit and you have never done this before, build `examples/nonconformance-intake.md` first and come back to
-this one when the organisation has some evidence that the gates were worth it.
+this one when the organization has some evidence that the gates were worth it.

@@ -105,7 +105,7 @@ system is being used as a filing cabinet after the fact. That is the exact failu
 prevent, and it is invisible unless you look.
 
 **The dwell check.** For each record, measure the elapsed time between created and last-modified. Records
-that are created and finalised within seconds were not filled in while the work was being done. A healthy
+that are created and finalized within seconds were not filled in while the work was being done. A healthy
 system shows records that stay open for as long as the job takes.
 
 Both checks are a single query and neither is flattering. Run them anyway. A quality system nobody audits is
@@ -123,11 +123,61 @@ to the same person as its owner and then marking it approved produced this, from
 > must differ from both the raiser and the owner.
 
 The record was not saved. That single observation is worth more than any amount of description, and it is
-the artefact to keep: a gate that has never been seen to refuse anything is a claim, not a control.
+the artifact to keep: a gate that has never been seen to refuse anything is a claim, not a control.
 
-Two cautions from running it. Construct the violation so that **only one clause can be failing** — the
-refusal above is over-determined, because the test record also had an empty raiser e-mail, so it does not by
-itself isolate the approver-differs rule. And note what the check does *not* cover: the gate reads shadow
-columns that a flow maintains, so a flow writing a wrong value into one of them corrupts the gate's input
-without the gate ever appearing to fail. That happened here — see `docs/09-microsoft-lists-build.md` §7.
-Prove the flows that feed a gate, not only the gate.
+Construct the violation so that **only one clause can be failing.** The refusal above was over-determined on
+first capture — the test record also had an empty raiser e-mail, so three clauses could each have caused it.
+Isolating it took a second sitting and a matched pair on one record: with all three shadow columns present and
+the approver equal to the owner, the save was refused; changing the approver to a third person and nothing else,
+the same save succeeded. One variable, two outcomes. Only then is the refusal attributable to the rule you meant
+to test. Budget for the second sitting; the first one proves less than it looks like it proves.
+
+Note what the check does *not* cover: the gate reads shadow columns that a flow maintains, so a flow writing a
+wrong value into one of them corrupts the gate's input without the gate ever appearing to fail. That happened
+here — see `docs/09-microsoft-lists-build.md` §7. Prove the flows that feed a gate, not only the gate.
+
+**And note what a passing refusal check still does not establish.** This gate guards the save that sets
+`Approved` to Yes, and no other save. On the reference build, an action that had been approved correctly was
+then handed a new owner — an ordinary reassignment, no malice, no race — and the platform accepted it, because
+validation judges the submitted item merged over the stored values and the owner's shadow column still held the
+old address. The flow's attempt to catch the shadow column up was then refused *by this very formula*, because
+the corrected value would have made the item illegal. The shadow column is stale for ever, the record shows an
+owner who approved her own action, and every query written against the shadow columns reports it as properly
+separated. The refusal check passes throughout.
+
+Two things follow, and both are requirements rather than suggestions.
+
+**A flow whose corrective write is refused must un-approve the record in the same update.** Writing `Approved`
+back to No makes the item legal, so the write succeeds, and the record visibly drops out of approval and lands on
+somebody's list. That is a recovery. A refused correction that leaves the record apparently approved is the
+failure.
+
+For two sessions the reference build logged the refusal and stopped, which is not the same thing, and the gap
+sat there looking like compliance. **It is now built, and it is three lines of configuration rather than a
+redesign.** The corrective write goes in a Scope; a second action runs on that Scope's `FAILED` and sets
+`Approved` to No; a third logs both, on `SUCCEEDED` *and* `FAILED`, so a recovery that itself fails is not
+silent either.
+
+Measured on the reference build, 11 September 2026, on a corrective action whose owner had just been changed
+to its own approver:
+
+| UTC | What happened |
+|---|---|
+| 05:34:26 | the reassignment saves — the platform accepts it, exactly as described above |
+| 05:34:58 | the flow's corrective write is refused by this formula, `400 List data validation failed` |
+| 05:34:58 | the un-approval runs on that failure and returns `200` |
+| 05:34:59 | the log row is written: `F1c shadow write refused on CA-0005 \| un-approve status 200` |
+| 05:35:30 | the record shows `Approved` = No, and the shadow column catches up |
+
+**Sixty-four seconds from an accepted illegal state to a visibly unapproved record.** Compare that with the
+same trap one day earlier, before the branch existed: the record was approved by its own owner at 02:07:28
+and stayed that way for **one hour and sixteen minutes**, until an unrelated test happened to push a write
+through it. Nothing was wrong with the gate in either case. The difference is entirely in what happens on the
+failure path.
+
+Check that your flows actually do this. The test is not "does the gate refuse" — it does — but *what the
+record looks like one minute after it refused*.
+
+**A run that ends in a handled failure reports success.** The flow above catches its own refusal, so the run
+history shows a green tick against the run in which a control failed to hold. Run history is not a control
+report. The log the flow writes is, and only if a named person reads it on a named day.

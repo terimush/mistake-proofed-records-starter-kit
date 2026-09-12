@@ -1,7 +1,7 @@
 # Glossary
 
 Every term this kit uses that it does not stop to explain. Written for someone who runs a quality system, not
-someone who builds software. If a page uses a word you do not recognise, it should be here; if it is not,
+someone who builds software. If a page uses a word you do not recognize, it should be here; if it is not,
 that is a fault in the kit and worth an issue.
 
 Terms are grouped by what you are doing when you meet them, not alphabetically, because the words arrive in
@@ -27,7 +27,7 @@ will not be writing or compiling code, and you will not need a developer to chan
 
 ## The platform
 
-**Tenant.** Your organisation's own Microsoft 365 world — your users, your files, your settings, walled off
+**Tenant.** Your organization's own Microsoft 365 world — your users, your files, your settings, walled off
 from every other customer's. "On your own tenant" means "using your company's real subscription", as opposed
 to reading about it.
 
@@ -62,8 +62,8 @@ its own writes.
 Dataverse" means *the one reason*, not a flow trigger. Context tells you which.
 
 **Route A / Route B.** The kit's two platform choices. **Route A** is Microsoft Lists plus Power Apps plus
-Power Automate, on the licence you probably already have. **Route B** is Dataverse, which does more and costs
-a premium licence. `docs/03-implementation-guide.md` chooses between them; almost everyone should start on
+Power Automate, on the license you probably already have. **Route B** is Dataverse, which does more and costs
+a premium license. `docs/03-implementation-guide.md` chooses between them; almost everyone should start on
 Route A.
 
 **Sandbox.** A separate practice copy — a second site, or a second set of lists — where you can build and
@@ -141,7 +141,7 @@ busy list needs an archive job before it runs out. Do the arithmetic in `docs/09
 against your own volumes.
 
 **Requests, and the daily allowance.** Every action inside a flow counts against a per-user daily allowance —
-**6,000 requests per user per 24 hours** on the licence most people have. ⚠ Background flows always draw on
+**6,000 requests per user per 24 hours** on the license most people have. ⚠ Background flows always draw on
 the allowance of the flow's **owner**, not the person whose action started them. So all nine flows in this
 build spend one person's budget however many inspectors are working.
 
@@ -156,7 +156,7 @@ is why the kit keeps telling you to archive.
 `docs/04-compliance-mapping.md` maps its clauses to what this kit helps you evidence, and is explicit about
 where the mapping stops.
 
-**CMMC / NIST SP 800-171.** United States defence-supply-chain cybersecurity requirements. This kit touches a
+**CMMC / NIST SP 800-171.** United States defense-supply-chain cybersecurity requirements. This kit touches a
 small corner of them and `docs/04-compliance-mapping.md` says which corner. Do not read it as broader than it
 is.
 

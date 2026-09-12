@@ -48,8 +48,21 @@ The only file that should still match is this one.
   releases created *after* the switch is turned on. A release tagged first and archived later is a release
   with no DOI, and the fix is to tag another one.
 - **Decide the deposit type deliberately.** `.zenodo.json` sets `publication` / `technicalnote` rather than
-  `software`, because this kit contains no executable code and `DISCLAIMER.md` opens by saying so. Depositing
-  as software puts the word on the permanent landing page and in every downstream citation.
+  `software`, because the kit is documentation. Depositing as software puts the word on the permanent landing
+  page and in every downstream citation.
+
+  From v2.0.0 the kit also ships one small read-only diagnostic script. That does not change what the work is
+  — a technical note containing a script is still a technical note, and `software` would misdescribe eleven
+  documents as a program. But it did invalidate the *reason* this bullet used to give, which was "no
+  executable code", and that reason had been repeated verbatim into the `notes` field of a minted deposit.
+  **Re-read this bullet whenever a file with an extension other than `.md` is added.** The deposit type is a
+  claim about the whole deposit and it is one of the things that cannot be corrected after the DOI exists.
+
+- **Read `notes` in `.zenodo.json` out loud before every deposit, not just the first.** It is three sentences
+  nobody looks at, it is published verbatim on the landing page, and it is permanent. Two separate defects
+  survived in it into a released version: a claim of "no executable code" that a later release made false, and
+  an instruction to the maintainer — *"Before publishing, replace the placeholder ORCID"* — that was never
+  meant to be published at all and stayed after the ORCID was real.
 
 ## 3 · Every release
 
@@ -79,4 +92,4 @@ The only file that should still match is this one.
 - Add the DOI badge to `README.md` — this is the one badge the style rules permit.
 - Clone the public repository into a clean folder and follow `START-HERE.md`'s thirty-minute path exactly as
   a stranger would. Fix whatever only works because you know what you meant. It takes half an hour and it is
-  the difference between a published artefact and a usable one.
+  the difference between a published artifact and a usable one.

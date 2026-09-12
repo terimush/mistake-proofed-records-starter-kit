@@ -22,7 +22,7 @@ soften it, and no obligation attached to sending it.
 
 Open an issue using `.github/ISSUE_TEMPLATE/problem-report.md`. It asks which document, what you were doing,
 which route you are on, what happened, what you expected, and whether it reproduces on a clean build. Route
-matters in almost every report — behaviour that is a bug on Route B is frequently the documented platform
+matters in almost every report — behavior that is a bug on Route B is frequently the documented platform
 limitation on Route A, and the two need different fixes.
 
 If your objection is to the pattern rather than to a document, use
@@ -56,13 +56,17 @@ duplicate work already in progress.
   formula anywhere, however it is written.
 - **Honest about what it does not cover.** Every document in this kit carries a boundary section. Yours
   should say which parts of the process it leaves out and where it would need adapting.
-- **Built and tested, not theorised.** Say which route you built it on and walk a record through it, including
+- **Built and tested, not theorized.** Say which route you built it on and walk a record through it, including
   the failing path.
 
 ## Style rules a contribution must follow
 
-- **British English.** Licence (the noun), organisation, recognise, prioritise, minimise, analyse, behaviour.
-  "-ise", never "-ize".
+- **US English.** License (noun and verb), organization, recognize, prioritize, minimize, analyze, behavior,
+  artifact, center, defense. "-ize", never "-ise" — except where "-ise" is correct in US English too
+  (advertise, comprise, exercise, supervise, surprise and the rest of that family).
+  Two deliberate exceptions, both kept for a reason rather than by oversight: `Cancelled` stays doubled,
+  because it is a `Stage` choice value and it is the word Power Automate itself prints for a run status; and
+  the file `LICENSE` keeps its conventional name.
 - **Second person.** Address the reader as "you". Not "we", not "the user should".
 - **Plain and unhyped.** No marketing language, no exclamation marks, no emoji, and no badges other than the
   DOI badge in `README.md`.
@@ -80,14 +84,14 @@ duplicate work already in progress.
   uneditable — there are no column-level permissions on that tier and neither is true before closure.
 - **Wrap prose at roughly 110 characters** and cross-reference other files by relative path in backticks.
 
-## Licence and rights
+## License and rights
 
-Contributions are accepted under the MIT licence in `LICENSE`. By opening a pull request you confirm you have
+Contributions are accepted under the MIT license in `LICENSE`. By opening a pull request you confirm you have
 the right to submit what you are submitting.
 
 In practice that means one thing above all: **do not paste material owned by your employer.** Not a procedure,
 not a form layout, not a screenshot of an internal system, not sample data with a real part number in it.
-This kit is released in a personal capacity and carries no organisation's material, and it needs to stay that
+This kit is released in a personal capacity and carries no organization's material, and it needs to stay that
 way. If you are unsure whether something you built at work is yours to give, assume it is not.
 
 ## Expectations, honestly
@@ -97,5 +101,5 @@ time.
 
 Issues and pull requests may go unanswered for a long time, and some may never get a response. When that
 happens it is a comment on this project's capacity, not on the worth of what you sent. If a fix matters to
-you and I have not acted on it, fork the kit and ship it yourself — the licence exists so you do not have to
+you and I have not acted on it, fork the kit and ship it yourself — the license exists so you do not have to
 wait for me.

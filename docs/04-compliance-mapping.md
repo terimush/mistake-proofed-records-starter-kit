@@ -36,14 +36,14 @@ This is where the fit is genuine. The pattern produces the kind of evidence thes
 | **8.4.2** Control of external providers | Verification that purchased product meets requirements | The `Inspection` table *is* that verification record, per receipt |
 | **8.5.1** Control of production and service provision | Controlled conditions, including monitoring and verification at appropriate stages | Gates are those verification points, and where the conditions are enforced on the data they cannot be skipped on either route |
 | **8.5.2** Identification and traceability | Outputs identified; traceability where required | `Reference`, `Item` and `Source` carried on every record and linked forward to any non-conformance |
-| **8.6** Release of products and services | Evidence of conformity, traceable to the person authorising release | `Result` plus a resolved `Inspector` identity plus a system timestamp |
+| **8.6** Release of products and services | Evidence of conformity, traceable to the person authorizing release | `Result` plus a resolved `Inspector` identity plus a system timestamp |
 | **8.7** Control of nonconforming outputs | Nonconforming output identified and controlled; action taken; records retained | The `Nonconformance` table, with disposition captured in `Result` |
 | **10.2** Nonconformity and corrective action | React, evaluate the need for action, determine causes, implement, review effectiveness | Enforced causal depth — refused outright on both routes — plus `CorrectiveAction` with owner, due date and `Effectiveness_Check`, and an approval that cannot be given by the raiser or the owner |
-| **9.1.3** Analysis and evaluation | Analyse data on conformity and on the effectiveness of the QMS | Structured records are queryable; the checks in `02-hard-gate-pattern.md` §5 are a starting analysis |
+| **9.1.3** Analysis and evaluation | Analyze data on conformity and on the effectiveness of the QMS | Structured records are queryable; the checks in `02-hard-gate-pattern.md` §5 are a starting analysis |
 
 **What it does not cover in ISO terms.** Clauses 4 and 5 (context, leadership, policy), 6 (risk and
 opportunity planning), 7.1.5 (calibration of monitoring and measuring resources), 7.2 (competence), 9.2
-(internal audit) and 9.3 (management review). Those are organisational, not a records problem. A certificate
+(internal audit) and 9.3 (management review). Those are organizational, not a records problem. A certificate
 depends on them at least as much as on anything here.
 
 **And a currency warning that applies to this table specifically.** Every clause reference above is to
@@ -74,23 +74,23 @@ contributes to a handful of practices around records and accountability.
 
 **What this kit does not do, and you should not claim it does.** It does not perform system security
 planning, incident response, configuration management, physical protection, personnel screening, media
-sanitisation, boundary protection, encryption of CUI at rest or in transit, or any of the assessment
+sanitization, boundary protection, encryption of CUI at rest or in transit, or any of the assessment
 activities CMMC requires. It does not produce an SSP or a POA&M. It does not substitute for assessment by a
-certified third-party assessment organisation, and no document you generate from it is evidence of CMMC
+certified third-party assessment organization, and no document you generate from it is evidence of CMMC
 compliance.
 
 If your contracts carry CMMC obligations, treat this as one small input to a records story inside a much
-larger programme — and get proper advice on the rest.
+larger program — and get proper advice on the rest.
 
 ---
 
 ## Before you rely on any of this
 
 Standards get revised, contract clauses change, and flow-down requirements differ by customer and by
-programme. Nothing in this table is a legal or contractual interpretation, and no third-party summary —
+program. Nothing in this table is a legal or contractual interpretation, and no third-party summary —
 including this one — is a substitute for reading the standard your certificate is issued against and the
 clauses in your own contracts.
 
 Free help exists. **APEX Accelerators** (U.S. Department of Defense funded, formerly PTACs) counsel small
-businesses on federal contracting obligations at no charge, with a centre serving every state. **MEP
-centres** do the equivalent on the manufacturing side. Ask them before you ask a vendor.
+businesses on federal contracting obligations at no charge, with a center serving every state. **MEP
+centers** do the equivalent on the manufacturing side. Ask them before you ask a vendor.

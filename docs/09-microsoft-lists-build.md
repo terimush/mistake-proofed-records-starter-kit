@@ -1,7 +1,7 @@
 # Building it on Microsoft Lists
 
-The whole pattern, on the licence you already have. This is the route to start on, and it goes further than
-most people building on Lists realise.
+The whole pattern, on the license you already have. This is the route to start on, and it goes further than
+most people building on Lists realize.
 
 ---
 
@@ -84,7 +84,7 @@ you built.
   companion number column (`Description_Length`) that validation *can* read; or accept a flow check with
   revert. Do not quietly drop the condition.
 - **Person columns behave the same way in practice** — and this is the one claim in this document with no
-  Microsoft page behind it. Everything else here is documented; this is a behaviour I have found in practice
+  Microsoft page behind it. Everything else here is documented; this is a behavior I have found in practice
   and cannot cite. The whole shadow-column technique rests on it, so test it on your own tenant early: try to
   save a validation formula that references a person column, and see what happens. If it works on your
   tenant, most of §2 becomes unnecessary for you and an issue saying so would improve this kit. Until then,
@@ -145,7 +145,7 @@ warning in `docs/03-implementation-guide.md`.
 
 ### Mechanism 4 — Form and view configuration · courtesy only, unless you close the other doors
 
-Hiding `Stage` from the form, greying out an advance button, conditional formatting to show what is missing.
+Hiding `Stage` from the form, graying out an advance button, conditional formatting to show what is missing.
 Worth doing, all of it, because a user should learn what a gate needs before they hit it. On its own none of
 it is a control — anyone in grid view goes straight past it.
 
@@ -411,7 +411,7 @@ column to the left. Requiring all three shadow columns closes it, and it is why 
 `CorrectiveAction` must be a required column.
 
 **A note on the yes/no comparison.** Both this formula and formula 1 compare a yes/no column to the bare
-`TRUE`, not to the string `"Yes"`. Keep them consistent, and confirm the behaviour on your own tenant with a
+`TRUE`, not to the string `"Yes"`. Keep them consistent, and confirm the behavior on your own tenant with a
 single deliberate test before you trust either — a yes/no comparison that never evaluates equal turns this
 whole formula into a no-op that saves without error and looks identical from the form. `T09` is the test that
 catches it and it is the one people skip, because it needs two identities.
@@ -468,8 +468,9 @@ knowing either way — if it works, say so in an issue and this document gets be
 
 ### The flow that maintains `Closure_Ready`
 
-One yes/no column on `Inspection`, written by one flow and by nothing else. Triggered on changes to
-`Nonconformance` and `CorrectiveAction`, it sets the flag true only when all of the following hold for the
+One yes/no column on `Inspection`. **It is written by the `Inspection`-triggered flow and by nothing else** —
+read the warning below before you build this, because the obvious reading of this section produces three flows
+that all write it and disagree. It sets the flag true only when all of the following hold for **every**
 non-conformance linked to that inspection:
 
 - three causal levels present (already refused on the `Nonconformance` list, so this is a re-check rather
@@ -487,12 +488,48 @@ to No, and it is the only column on that list whose value means a human made a d
 
 Anything else, it sets the flag false.
 
+⚠ **"Every", not "the" — and one writer, not three. This paragraph used to say "the non-conformance linked to
+that inspection", and that singular article is a defect that was measured in the reference build on 11 September
+2026.** An inspection may carry any number of non-conformances, and this section also requires three trigger
+sources — `Nonconformance`, `CorrectiveAction` and `Inspection`, the last so that a childless inspection is
+visited at all. Built as it read, three trigger sources meant **three flows writing one column**, each resolving a
+different non-conformance and reaching a different verdict. On one inspection carrying two incomplete
+non-conformances and one complete one, approving a corrective action produced this:
+
+| UTC | Item version | `Closure_Ready` | Written by |
+|---|---|---|---|
+| 03:40:22 | — | — | a person set `Approved = Yes` on the corrective action |
+| 03:40:24 | 2968.0 | **Yes** | the `CorrectiveAction`-triggered flow, reading the action's own parent |
+| 03:40:59 | 2969.0 | **No** | the `Inspection`-triggered flow, reading the lowest-id non-conformance |
+
+Both runs reported **Succeeded**. Neither write was refused, so **nothing was logged**, and the only trace is the
+item's version history. The flag ends on whichever flow ran last. This is the failure the anchoring rule in
+`docs/02-hard-gate-pattern.md` §5 exists to defend against, arriving by a route that section does not cover: not
+a refused write, but two accepted ones.
+
+**Build it as one writer and two pokes.**
+
+1. The `Inspection`-triggered flow is the only one that writes `Closure_Ready`.
+2. The `Nonconformance`- and `CorrectiveAction`-triggered flows write nothing but a timestamp —
+   `Closure_Recheck_At` on the parent inspection. That touch is what makes the writer run; without it an edit to
+   a cause level never reaches the inspection and the flag goes stale.
+3. The writer's predicate is quantified over every non-conformance on the inspection. No loop is needed: two
+   `Get items` on `Nonconformance` (all of them, and those with a complete chain), one on `CorrectiveAction`, two
+   `Select` actions projecting ids, and `intersection()` to compare the sets.
+4. Give the reconciliation the matching check — see the F5 row in §4 — because a single writer still leaves the
+   flag wrong if its predicate is wrong, and only the reconciliation is outside the flow that could be wrong.
+5. **Write the ownership down before you build.** `docs/01-data-model.md` §*Who writes what* lists every
+   column against its one writer, and a specification that introduces a second one fails review there — on a
+   page, in a minute, before anything exists to debug. That is where this defect should have been caught. It
+   was not, because the requirement to re-evaluate the flag from three trigger sources and the sentence saying
+   the flag has one writer sat two paragraphs apart on **this** page, and both were correct.
+
 **On a record that has already closed, it cannot do that in one step, and the flow has to be written for it.**
 Clause 3 of formula 1 says a `Closed` record must carry `Closure_Ready = Yes`, so a bare write of `No` to a
 closed inspection is refused by the very rule the flag exists to serve — the flow errors, the flag stays Yes,
 and the record sits closed on evidence that has since been undone. Write both columns in one update instead:
 set `Stage` back to `Dispositioned` **and** `Closure_Ready` to `No` in the same action, which is a legal item
-and therefore saves. That is the flow-with-revert pattern of mechanism 3, and it is the honest behaviour —
+and therefore saves. That is the flow-with-revert pattern of mechanism 3, and it is the honest behavior —
 the record leaves the closed state because it no longer qualifies for it.
 
 Two things follow. The flow needs the list-owner connection for this, because closure has already made the
@@ -507,9 +544,24 @@ operates, and it is what you show when somebody asks how you know the cross-list
 ### Locking the closed record
 
 Validation cannot express "these fields may not change now", because it cannot see the previous value. So at
-closure, the flow calls **Stop sharing an item** and then **Grant access** with the **Visitors** role — read,
-not Members, which is edit — to the site's members group. The record becomes read-only to everyone but site
-owners.
+closure, the flow calls **Stop sharing an item** and then **Grant access** with read permission. The record
+becomes read-only to everyone but site owners.
+
+⚠ **`Grant access` cannot grant a SharePoint group. It takes e-mail addresses and nothing else.** Earlier
+drafts of this page told you to grant the site's **Visitors** group. The action's people picker returns
+*No results found* for `Visitors` and for the full group name, and typing the name into the field as dynamic
+content is refused on save with
+
+> Invalid parameter for 'Grant access to an item or a folder'. Error: Enter a valid email.
+
+There is no setting that changes this and no dynamic-content expression that works around it. Your choices
+are to name the individual addresses that must keep read access — which is what the reference build does, and
+which does not scale past a small team — or to drop `Grant access` and issue the grant yourself with **Send
+an HTTP request to SharePoint**, POSTing to
+`_api/web/lists(guid'…')/items(<id>)/roleassignments/addroleassignment(principalid=<group id>,roledefid=1073741826)`,
+where the group id comes from `_api/web/sitegroups`. The HTTP action has no people picker and no such
+restriction. **Decide which before you build the lock**, because discovering it afterward costs an hour and
+the error message names the wrong thing.
 
 This is the strongest single control available on this route and it is why closure is the right place to
 spend the permission-scope budget. Watch the count, and archive on a schedule.
@@ -523,12 +575,33 @@ a closure is reverted. It fails silently, at run time, against the records that 
 account a site owner on the sandbox first and confirm F3 can still revert a locked record before you do it on
 a live site.
 
-**A reverted closure leaves a record nobody can work on.** When F3 pushes a closed inspection back to
-`Dispositioned`, the item's permissions are still broken and everyone still holds read. The record now sits at
-a stage that requires user work, and the user cannot do it. **The revert has to re-grant edit as well as
-change the stage** — Grant access with the site members group in the `Members` role, restoring what closure
-took away — and the flow should log every revert, because a reverted closure is an event somebody should
-see.
+**A reverted closure leaves a record nobody can work on, and the fix is one action in the else branch.** When
+F3 pushes a closed inspection back to `Dispositioned`, the item's permissions are still broken and everyone
+still holds read. The record now sits at a stage that requires user work, and the user cannot do it.
+
+Re-granting edit is the obvious repair and it is the wrong one: you would be rebuilding, by hand and one
+principal at a time, the permission set the list already has. **Restore inheritance instead.** There is no
+"reset permissions" action in the SharePoint connector, so use **Send an HTTP request to SharePoint**:
+
+```
+POST  _api/web/lists(guid'<list id>')/items(<item id>)/resetroleinheritance
+```
+
+Put it in the **False** branch of the same condition that locks on `Closed`, so it runs on every transition
+that is not into `Closed`. On an item that already inherits it is a harmless no-op, which means you do not
+have to detect "was this locked?" first.
+
+Measured on the reference build, 11 September 2026: `HasUniqueRoleAssignments` went **false → true** at
+05:53:14 on closure, the record was successfully written **through** the lock by the flow's own connection at
+06:18:58 during a revert, and went **true → false** by 06:28 once the record moved to `Inspected`. All three
+transition stamps survived the cycle.
+
+⚠ **Test the unlock, not just the lock.** A build that locks correctly and never unlocks passes every test
+anyone thinks to write, because the failure only appears on the second stage change of a record that has been
+closed once — and most test plans close a record and stop. `docs/06-validation-and-test-plan.md` T22 is that
+test.
+
+The flow should log every revert, because a reverted closure is an event somebody should see.
 
 ## 4 · Build order on Lists
 
@@ -583,13 +656,13 @@ can run the grid tests and know whether the route holds.
 | 1 | Create the three lists on a SharePoint team site | Not personal lists — the settings below do not exist there |
 | 2 | Create every column with the **display name** used in `docs/01-data-model.md`, underscores included | Validation formulas take display names; matching the model means the formulas paste unchanged |
 | 3 | Set the column settings the formulas assume: **clear the default on every choice column** (`Result`, `Severity` — a default is not a decision, and a defaulted `Result` makes clause 1 decorative), leave `Draft` as the default on `Stage`, turn **fill-in choices off** on `Stage` so no value can sidestep the `="Closed"` test, switch **Enforce unique values** on for `Reference`, `NC_Reference` and `CA_Reference`, and make `Quantity_Received` and the `Nonconformance` lookup on `CorrectiveAction` **required** | Each of these is a hole in a formula rather than a preference. Formula 1 compares against `Quantity_Received`, and formula 3's raiser comparison is defeated by a corrective action with no parent |
-| 3b | Add the shadow columns (`*_Email`, `NC_Reference_Text`, `Closure_Ready`, `Stage_Last_Processed`) and hide them from forms. **Leave `Stage` visible and editable** — see the note below the table | Every formula in §3 depends on the shadow columns; `Stage_Last_Processed` is what lets F4 recognise its own write, and `docs/06-validation-and-test-plan.md` T14 assumes it exists |
+| 3b | Add the shadow and machinery columns (`*_Email`, `NC_Reference_Text`, `Closure_Ready`, `Stage_Last_Processed`, `Closure_Recheck_At`) and the two remaining transition stamps (`Dispositioned_On`, `Closed_On`), and hide them all from forms. **Leave `Stage` visible and editable** — see the note below the table | Every formula in §3 depends on the shadow columns; `Stage_Last_Processed` is what lets F4 recognize its own write, and `docs/06-validation-and-test-plan.md` T14 assumes it exists |
 | 4 | Build flows **F1** and **F2** below, **before** you write any formula | The formulas require columns only these flows fill; write the formulas first and nothing can be saved |
 | 5 | Paste **one** formula per list — the whole of formula 1 on `Inspection`, formula 2 on `Nonconformance`, formula 3 on `CorrectiveAction` | A list holds one formula. Adding gates one at a time overwrites the one before it |
 | 6 | Test each list's formula from the **grid**, not the form, and test every clause separately | The grid is the path that proves the rule is on the item; one formula means one message, so only clause-by-clause testing tells you all three gates are live |
-| 7 | Build flows **F3**, **F4** and **F5**, each with a trigger condition | The infinite-loop anti-pattern is real; constrain the trigger before you point it at anything |
-| 8 | Add the closure lock (stop sharing, then grant **Visitors**) under a list-owner connection | Needs owner rights; a member connection fails at run time, not at design time. `Members` would re-grant edit |
-| 9 | Set up the archive job before you need it — and carry the original `Created` and `Created By` into columns of your own | 5,000 unique scopes arrives sooner than you think. Archiving is a create-plus-delete, so the copy is stamped with the service account and today's date; `docs/05-rollout-runbook.md` §8 says those two columns are why the records were worth anything. Copy them into `Original_Created` and `Original_Created_By` before the delete, or the archive is typed data of no evidentiary value. The job needs owner rights to delete permission-locked items |
+| 7 | Build flows **F3**, **F4** and **F5**, each with a trigger condition. Then run `tools/check-column-writers.js` against `Inspection` | The infinite-loop anti-pattern is real; constrain the trigger before you point it at anything. And this is the first moment more than one flow can write one column, so it is the first moment T21 can find anything |
+| 8 | Add the closure lock — stop sharing, then grant read — **and the unlock in the same condition's else branch**, under a **site**-owner connection | Needs owner rights; a member connection fails at run time, not at design time. `Grant access` takes e-mail addresses only and cannot be handed a SharePoint group — see §3, *Locking the closed record*. Build the unlock at the same time or you will ship a build that locks correctly and never releases |
+| 9 | Set up the archive job before you need it — carry the original `Created` and `Created By` into columns of your own, **and store the whole source row as JSON** | 5,000 unique scopes arrives sooner than you think. Archiving is a create-plus-delete, so the copy is stamped with the service account and today's date; `docs/05-rollout-runbook.md` §8 says those two columns are why the records were worth anything. Copy them into `Original_Created` and `Original_Created_By` before the delete, or the archive is typed data of no evidentiary value. Add a multi-line text column `Record_Json` holding `@string(item())` — the archive's own column list is a guess about what a future reader will need, and the JSON is the hedge against that guess being wrong. Log on **FAILED *and* SKIPPED**: if the copy fails the delete never runs, and a run-after of FAILED alone logs nothing at all. The job needs owner rights to delete permission-locked items |
 | 10 | Re-run step 6 with a few thousand rows in the lists | Nothing above changes with volume, but anything you put in a canvas app does — see `docs/06-validation-and-test-plan.md` T16 |
 
 ### The sequence that actually worked
@@ -603,7 +676,7 @@ and a reader following the work instruction should both end up with the same sys
 |---|---|---|
 | A (pre-flight) | Tenant with SharePoint, billing off, three test identities, a **team site**, the flow owner made a **site owner** | Step 1, plus the warning at the top of this document. Every one of these is cheap to check first and expensive to discover at step 8 |
 | B · Build sheet | One list at a time — `Inspection`, then `Nonconformance`, then `CorrectiveAction`. For each: every column including the hidden shadow columns, the column settings, **then that list's formula**. Then the four flows F1a, F1b, F1c, F2a | Steps 2, 3, 3b and 5 done per list; step 4 done *after* the formulas rather than before. This works because clause 1 of every formula excuses `Draft`, so the lists accept Draft records while the flows do not yet exist. What you must not do is attempt any non-Draft save before F1 and F2 are running |
-| C · Predictions | Twelve written predictions of gate behaviour, each recorded **before** its test is run | Step 6, made honest. Write down what you expect the grid to refuse before you type into it |
+| C · Predictions | Twelve written predictions of gate behavior, each recorded **before** its test is run | Step 6, made honest. Write down what you expect the grid to refuse before you type into it |
 | D · Results | Screenshot every refusal, note the time, record what refuted you | Step 6's evidence. A refusal you remember is an anecdote; a refusal with a timestamp is what `docs/06-validation-and-test-plan.md` asks you to keep |
 | E · Workbook | Build log (the clock), predictions, cost record, outcome measures, scorecard | Nothing in the table above asks for this, and it should. The build-hours figure in this section exists only because the clock ran |
 | F · Release | Not part of the build | — |
@@ -636,16 +709,23 @@ and every one needs a trigger condition excluding the service identity, or it re
 
 ⚠ **This is a table of five *jobs*, not five flows.** A SharePoint item trigger binds to **one list on one
 site**, so any row below that names more than one list is that many separate flows sharing one definition.
-Built out, F1 is three flows, F2 is two, F3 is two — nine in total once F4 and F5 are added, plus the archive
-job in step 9. Copy the first one and change the list; the logic is identical. Budget for nine, not five,
-when you read the cost table at the top of this section — only four of them were in the timed build.
+Built out, F1 is three flows, F2 is two, **F3 is three** — ten in total once F4 and F5 are added, and
+**eleven** with the archive job in step 9, which is a flow like any other and is counted here because the
+reference build has now built it. Copy the first one and change the list; the logic is identical. Budget for
+eleven, not five, when you read the cost table at the top of this section — only four of them were in the
+timed build.
+
+**F3 is three, not two, and earlier drafts of this page said two.** The F3 row below requires a trigger on
+`Inspection` as well, for the reason its warning gives: an inspection with no non-conformance is otherwise never
+visited by anything. Drop that third flow and you have re-opened exactly the hole the warning describes, so it is
+the last one to cut, not the first.
 
 | # | Job | Trigger — one flow per list named here | What it writes | Why a gate needs it |
 |---|---|---|---|---|
 | F1 | **Resolve people, and stamp what nothing else stamps** | Item created or modified on all three lists | `Inspector_Email`, `Raised_By_Email`, `Owner_Email`, `Approved_By_Email` from the matching person column. **Also**, on creation: `Raised_By` from the built-in `Created By` and `Raised_On` from `Created`; and `Completed_On` when `Complete` becomes Yes | Formula 1 clause 1 and formula 3 read the shadow columns; nothing else writes any of these. ⚠ If F1 does not stamp `Raised_By`, `Raised_By_Email` resolves from nothing, F2 copies nothing down, and formula 3 then refuses **every** approval on **every** action, permanently |
 | F2 | **Link and copy down** | Item created or modified on `Nonconformance` and `CorrectiveAction` | `NC_Reference_Text` on the inspection from the linked non-conformance; the reverse `Inspection.Nonconformance` lookup; `Raised_By_Email` from the non-conformance onto each of its corrective actions | Formula 1 clause 2 and formula 3's raiser comparison |
-| F3 | **Maintain `Closure_Ready`** | Item created or modified on `Nonconformance` and `CorrectiveAction` — **and on `Inspection`**, or an inspection with no non-conformance is never visited at all (see the warning below) | `Closure_Ready` on the inspection — and, on a record that has already closed, `Stage` back to `Dispositioned` in the same update | Formula 1 clause 3 |
-| F4 | **Stamp transitions** | Item modified on `Inspection`, where `Stage` changed | `Inspected_On` and the other transition timestamps | Nothing refuses a blank timestamp — see the warning below |
+| F3 | **Maintain `Closure_Ready`** | Item created or modified on `Nonconformance` and `CorrectiveAction` — **and on `Inspection`**, or an inspection with no non-conformance is never visited at all (see the warning below) | **Only the `Inspection`-triggered one writes `Closure_Ready`** — and, on a record that has already closed, `Stage` back to `Dispositioned` in the same update. The other two write only a `Closure_Recheck_At` touch; see "Every, not the — and one writer, not three" | Formula 1 clause 3 |
+| F4 | **Stamp transitions, and lock or unlock the record** | Item modified on `Inspection`, where `Stage` changed | `Inspected_On`, `Dispositioned_On`, `Closed_On` — one per transition, each written **only if still blank** so it records the first time and not the latest — and `Stage_Last_Processed` as its own loop guard. Then: on the way into `Closed`, break inheritance and re-grant read; on any other transition, restore inheritance | Nothing refuses a blank timestamp — see the warning below. And a record that leaves `Closed` must become editable again, which no connector action does for you |
 | F5 | **Reconcile** | Scheduled, nightly | Nothing. Reports mismatches | Every column above is a copy, and a copy can drift |
 
 ⚠ **`Closure_Ready` is an ordinary yes/no column, and hiding it from the form does not protect it.** There is
@@ -668,6 +748,27 @@ blank, which is the condition the anchoring rule exists to defend against. **Giv
 instruction F3 gets: log every write it attempted and could not make, and make that log something a person
 reads.** A machinery column that is blank because a flow was refused looks exactly like one that is blank
 because the flow has not run yet, and only the log tells you which.
+
+⚠ **All three transition timestamps now exist, and the rule that makes them evidence is `if still blank`.**
+Earlier drafts of this page created `Inspected_On` and nothing else, so a flow written from the row above
+stamped one transition out of three. `docs/01-data-model.md` now carries `Dispositioned_On` and `Closed_On`
+as well. **Write each of them conditionally** — the reference build uses
+
+```
+if(and(equals(triggerOutputs()?['body/Stage/Value'],'Closed'),
+       empty(coalesce(triggerOutputs()?['body/Closed_On'],''))),
+   utcNow(),
+   triggerOutputs()?['body/Closed_On'])
+```
+
+— one clause per column, each naming its own stage. An unconditional `utcNow()` looks identical on the first
+save and is worthless: it re-stamps on every subsequent stage change, so the column ends up holding the date
+of the most recent transition rather than the date of the transition it is named after. Measured on the
+reference build, 11 September 2026: `Inspected_On` stamped 2026-09-09T03:49:02Z survived **four** later stage
+changes unchanged, and `Closed_On`, stamped at the first close, was preserved through a revert and a
+re-close.
+
+**A stamp that moves is worse than no stamp**, because it looks like evidence.
 
 ⚠ **F4 needs the same site-owner connection F3 does, for the same reason.** F4 stamps the `Inspection` row on
 every stage change — including the change *into* `Closed`, which is the same modification the closure lock
@@ -696,7 +797,7 @@ formula 1 in one go.
 **Step 6 is the one people skip and it is the whole point.** Open the list in grid view, type `Closed` into
 `Stage` on a half-empty record, and press enter. If it saves, your rule is in the form and you have built the
 thing this kit exists to warn about. If it refuses, the rule is on the item and you have a hard gate on a
-licence you already own. Then do it again for each clause: a record with a result but no inspector, a
+license you already own. Then do it again for each clause: a record with a result but no inspector, a
 non-Accept disposition with no non-conformance reference, a closure with `Closure_Ready` unset. One passing
 test proves one clause, not the formula.
 
@@ -852,17 +953,17 @@ The honest ceiling, in one place, so you can decide whether it is high enough.
 | Person columns unusable in formulas | Separation of duties rests on shadow text columns a grid user could edit | Live with it. Log changes to those columns and review them. |
 | Shadow columns are written after the save | A stage change and the person column it depends on need two saves | Live with it, or build the app and do both in one `Patch` — §2. |
 | 5,000 unique permission scopes recommended | Closure locking has a shelf life without archiving | Live with it, with an archive job — and do the arithmetic for the check table, not the inspection list. |
-| 6,000 Power Platform requests per user per 24 hours on the seeded licence | This design is flow-per-record. Every action inside every flow counts, and a background flow always draws on its **owner's** allowance, not the acting user's | Live with it, but count first — see below. |
+| 6,000 Power Platform requests per user per 24 hours on the seeded license | This design is flow-per-record. Every action inside every flow counts, and a background flow always draws on its **owner's** allowance, not the acting user's | Live with it, but count first — see below. |
 | No transition-order enforcement | A record with every field filled could jump `Draft` → `Closed` | Add a flow check if order matters; usually it does not. |
 
 **A word about the last row, because it is the one that bites a working shop rather than a pilot.** Microsoft
-documents 6,000 Power Platform requests per user per 24 hours for Microsoft 365 licences — currently 10,000
+documents 6,000 Power Platform requests per user per 24 hours for Microsoft 365 licenses — currently 10,000
 during a transition period, which is not a number to build against. Every action inside a flow counts, not
 every run, and retries and pagination count too. The part that catches people: automated and scheduled flows
 "always use the limits of the **owner** of the process, regardless of why the process started or which
 accounts are used for connections within the process". So all five flows above draw on one person's daily
 allowance, however many inspectors are working. There is also a five-minute ceiling of 100,000 requests
-independent of licence, and a flow throttled continuously for **14 days** is turned off altogether.
+independent of license, and a flow throttled continuously for **14 days** is turned off altogether.
 
 Count before you build at volume. A single check record that triggers F1, F4 and a closure lock is not one
 request, it is a dozen or more once you include the gets, the conditions and the updates. The high-volume
@@ -891,7 +992,7 @@ Derive it from what you actually built, not from this document.
 > two of its three levels the same — it can be saved with none, and what forces it to exist is the closure
 > gate rather than that rule. An action cannot be **marked** approved at a moment when the recorded approver
 > is the person who raised the non-conformance or the person who owns the action; it can be re-assigned
-> afterwards, and a nightly reconciliation compares the recorded approver against the value the rule tested
+> afterward, and a nightly reconciliation compares the recorded approver against the value the rule tested
 > and reports any disagreement. Conditions that span records are evaluated by an automated process which
 > maintains a flag on the record, and the record cannot close while that flag is unset; the flag's history is
 > logged, and because this platform has no column-level permission a user with grid access can also write
@@ -931,14 +1032,14 @@ thing in this document, and it is the first check in the work instruction, becau
 right and a rebuild to get wrong.
 
 **The order can flex; the dependency cannot.** The step table says flows before formulas; the work
-instruction did formulas with each list and the flows afterwards, and it worked, because every formula
+instruction did formulas with each list and the flows afterward, and it worked, because every formula
 excuses `Draft`. What does not flex is that no non-Draft save can succeed until F1 and F2 are running. Pick
 either order and respect that.
 
 **Measure it or you will not have measured it.** The build-hours figure exists because a clock was started
 before each task and stopped after it, with the automation switched off. The measurement workbook that
 accompanies the work instruction has a row for each task and asks for the prediction before the test. Fill
-it in the same sitting. A figure reconstructed afterwards is an estimate with a decimal point.
+it in the same sitting. A figure reconstructed afterward is an estimate with a decimal point.
 
 ### The column-name trap that hid inside the first build
 
@@ -994,6 +1095,86 @@ overlapping names — a list titled `Inspection` living at `/Lists/Inspection1`,
 `Inspection_01` at `/Lists/Inspection`. A first pass at the loop check read the wrong record and would have
 reported the loop as fixed on evidence from a list no flow touches. Take the table GUID from the flow
 definition and confirm the list from that.
+
+### What the second test session taught — 9 September 2026
+
+**A validation formula that compares a column to a string literal fails silently when the two drift apart.**
+The reference build's `Stage` column offered `Draft / Inpsected / Dispositioned / Closed` — a typo in the
+choice, not in the formula. Clause 2 of formula 1 reads `IF(OR(Stage="Draft",Stage="Inspected"),TRUE, …)`, so
+the exemption for a record sitting at `Inspected` **could never match**. Nothing anywhere reported it.
+Validation settings refuse to save a formula naming a column they cannot resolve, but a *value* the column
+cannot hold is not a resolution error and saves happily.
+
+Note the direction it failed in: the gate became **tighter** than the specification, not looser, so no test
+looking for an improper save would ever have found it. What it broke instead was the clean walk — a non-Accept
+record could not reach `Inspected` without already carrying a non-conformance reference, which is the wrong way
+round, and `docs/06-validation-and-test-plan.md` T01 was therefore not runnable for four days without anyone
+noticing that it had not been run.
+
+**The fix is a test, not proofreading.** Count the string literals in your formulas — six in the three formulas
+here — and write one test per literal that sets the column to that value and confirms the clause behaves as
+written. `T20` in `docs/06-validation-and-test-plan.md` is that test.
+
+**A run that ends in a handled failure reports success.** When a flow catches its own refused write and logs it,
+the 28-day run history shows a green tick against the run in which a control failed to hold. Two of the
+reference build's log rows record exactly that, six days apart, and neither was noticed until somebody read the
+log list. Run history tells you whether flows ran, never whether controls held. Make the log list something a
+named person opens on a named day, and say so in `docs/05-rollout-runbook.md`.
+
+**The designer will not accept values from automation.** Worth knowing before anyone plans to script this
+build: every dropdown in the Power Automate designer can be driven programmatically, but the parameter fields
+are a rich-text editor and nothing entered that way reaches the flow model — not a dynamic-content token, not an
+expression, not a typed literal. The legacy import route is blocked too, because both the export and import
+pages render inside a cross-origin iframe. **These flows are built by hand or not at all**, which is one more
+reason the per-flow minutes in §4 are worth recording honestly.
+
+### What the third test session taught — 11 September 2026
+
+The last six flows were built and tested on 11 September 2026, which took the reference build from four flows
+to eleven and closed every step of §4 including the archive job. Five things came out of it that are not
+findings about a flow but findings about the method.
+
+**The specification, not the flow, was the defect.** Building F3 as this page described it produced three
+flows writing one column. Approving a corrective action made one of them set `Closure_Ready` to Yes at
+03:40:24 and another set it to No at 03:40:59, on the same inspection, 35 seconds apart. **Both runs reported
+Succeeded. Neither write was refused. Nothing was logged.** The only record of the conflict anywhere in the
+tenant was the item's version history, which is why `docs/06-validation-and-test-plan.md` T21 reads version history rather than run
+history or the log list. A specification defect does not announce itself at build time; it announces itself as
+a pair of adjacent versions that disagree.
+
+**One writer, and the rest poke.** The correction is in §3 and §4: the `Inspection`-triggered flow is the sole
+writer of `Closure_Ready`, and the two child-list flows write a `Closure_Recheck_At` touch instead of a
+verdict. The touch is a date/time nothing reads for meaning; its only job is to modify the parent, which makes
+the sole writer run. Tested three ways — the original conflict sequence now produces two touches and no flag
+write; the sole writer sets the flag once the chain is genuinely complete; and re-linking a child fires the
+touch, which pokes the writer, which reverses the flag, with no human edit anywhere in the chain.
+
+**The residual gap `docs/02-hard-gate-pattern.md` §5 describes is now closed, and closing it cost one action.** Until this session
+a flow whose corrective write the gate refused would log the refusal and stop, leaving a record that still
+looked approved. F1c now carries a second action that runs **only on the failure of the first**: set
+`Approved` back to No. Measured — a corrective action was given an owner equal to its approver at 05:34:58,
+the shadow write was refused by formula 3 at 05:34:58, the un-approval returned 200 in the same run, and by
+05:35:30 the record showed `Approved` = No. The log row says so in one line: `un-approve status 200`.
+
+**The failure branch is where the design lives.** Every one of the six flows built in this session has more
+logic in its `runAfter` configuration than in its happy path, and that is the right proportion. Three rules,
+each learned the expensive way:
+
+- Configure `runAfter` from the action's **Settings** tab, not from the more-commands menu. It is the only
+  place the platform exposes `FAILED` and `SKIPPED` as separate conditions.
+- **A Scope whose last action succeeds reports Succeeded even if an action inside it failed.** This is the
+  mechanism behind the green ticks in the previous section, and it means a Scope is a *container*, never a
+  status.
+- Log on **SKIPPED** as well as **FAILED** wherever one action is conditional on another. The archive job is
+  the clear case: if the copy fails the delete never runs, so a run-after of FAILED alone on the delete logs
+  nothing and the operator learns nothing.
+
+**Build the OData filter as one expression, not as text with a token in it.** Typing
+`Closed_On lt '@{formatDateTime(…)}'` into a filter field produces a saved filter reading
+`… lt '2026-03-15T06:45:00Z '` — the editor inserts a space after the token, inside the datetime literal.
+Wrap the whole filter in a single `@concat(…)` with doubled quotes and the field becomes one token with
+nowhere for a stray character to land. The same artifact appeared twice on 11 September; in the filter it
+would have been silently wrong rather than obviously broken.
 
 ## What this document does not do
 

@@ -60,9 +60,9 @@ it.
 **A real gate refuses this**, by comparing the approver against the raiser and rejecting a match.
 
 **If it saved.** You do not have an approval control, you have an approval field. This one is worth fixing
-first because it is usually one condition to write and it is the failure an auditor recognises fastest.
+first because it is usually one condition to write and it is the failure an auditor recognizes fastest.
 
-**Then check how it compares.** If two people in your organisation share a display name, the comparison must
+**Then check how it compares.** If two people in your organization share a display name, the comparison must
 be on the directory identifier rather than the name. A name comparison fails both ways: it blocks two
 different people with the same name, and it permits genuine self-approval by anyone holding two accounts.
 
@@ -107,7 +107,7 @@ system is a filing cabinet. Real in-process use spreads across the working calen
 **The dwell check.** How long was each record open?
 
 **Without writing a query.** In the same export, add a column of `Modified − Created` and sort it ascending.
-Read the top of the list. Anything finished within seconds of being created was typed up afterwards.
+Read the top of the list. Anything finished within seconds of being created was typed up afterward.
 
 **Or, at the source:**
 
@@ -118,7 +118,7 @@ FROM     <your records table>
 ORDER BY dwell ASC
 ```
 
-*A bad result looks like* a large block of records with a dwell of seconds. Those were typed up afterwards
+*A bad result looks like* a large block of records with a dwell of seconds. Those were typed up afterward
 from something else — a notebook, a spreadsheet, somebody's memory. A healthy system shows records that stay
 open for as long as the job takes.
 

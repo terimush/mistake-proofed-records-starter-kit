@@ -9,7 +9,7 @@ assignees: ''
 Propose it here before writing it, so you do not spend an evening on something already in progress. The
 standard an example has to meet is in `CONTRIBUTING.md`.
 
-## The process being modelled
+## The process being modeled
 
 What it is, and where it sits in a shop. One paragraph. Say why it is worth an example — what it exercises
 that `examples/incoming-inspection-checklist.md` does not.
@@ -59,5 +59,5 @@ somebody need to adapt it?
 - [ ] All data in this example is fabricated. No real company, supplier, customer, product, part number or
       person appears in it.
 - [ ] Nothing in it is derived from an employer's system, procedure, form or record, and I have the right to
-      contribute it under the MIT licence.
+      contribute it under the MIT license.
 - [ ] I have walked a record through it, including the failing path.

@@ -1,7 +1,7 @@
 # Validation and test plan
 
 A way to find out whether the thing you built does what you think it does — before you point it at real work,
-and as evidence afterwards that you checked.
+and as evidence afterward that you checked.
 
 ---
 
@@ -174,7 +174,7 @@ levels where the first and third are the same word.
 
 **Expected — both routes.** Refused both times. Note *where* the refusal happens on Route A: formula 2 is a
 coherence rule, so the partial analysis cannot be saved **at all** — you never get as far as advancing the
-inspection. That is stricter than this test originally assumed, and it is the intended behaviour. The
+inspection. That is stricter than this test originally assumed, and it is the intended behavior. The
 same-word case is what the third comparison in formula 2 exists to catch.
 
 **If it differs.** Your gate is decorative. Return to `docs/02-hard-gate-pattern.md` §2 before anything else.
@@ -224,7 +224,7 @@ different one; testing it here will tell you your build is broken when it is not
 yourself and `Approved` to Yes in the *same* save, without pausing. That must also be refused. If it
 succeeds, your rule is keyed on the approver's shadow email being present rather than on `Approved`, the
 shadow column is blank at the moment of the save, and you have a gate that passes every self-approval made in
-one action while refusing the ones made in two. Open the record afterwards: if `Approved_By_Email` is still
+one action while refusing the ones made in two. Open the record afterward: if `Approved_By_Email` is still
 blank on an approved action, that is the signature of this fault.
 
 **If it differs.** This must hold on Route A too: the comparison is not running, `Raised_By` is not a resolved
@@ -322,7 +322,7 @@ is an expression over the item as it now stands, and the item does not carry its
 same limit that stops validation seeing it. So compare the modifying identity in the trigger condition, and
 detect "`Stage` has changed" inside the flow: keep a `Stage_Last_Processed` column that only the flow writes,
 terminate when it already matches `Stage`, and set it before you write anything else. That gives you the same
-two-runs-and-stop behaviour this test looks for, and it is why the test counts runs rather than inspecting the
+two-runs-and-stop behavior this test looks for, and it is why the test counts runs rather than inspecting the
 condition.
 
 **If it differs.** A run history that keeps growing after you stop touching the record is the loop, and it
@@ -431,6 +431,17 @@ sound "on creation only" guard that is loop-safe by construction, because the fl
 **Record the trigger output key list in the evidence column**, not just a tick. It is the thing the next
 person will need.
 
+**Measured, 11 September 2026 — and the finding is narrower than it first looked.** A record was created,
+then edited two minutes later with the shadow column deliberately cleared. The creation produced exactly one
+run and the shadow column was written 32 seconds later. The edit produced **no run at all** across two
+polling intervals, and the column stayed empty until it was filled in by hand.
+
+So `@equals(body/Modified, body/Created)` — the **positive** form — fires on creation and correctly stays
+silent on modification. It was the **negated** form, the guard waiting for a column to be empty, that never
+fired at all. Trigger conditions are not unreliable in general. **A trigger condition that asks whether
+something is absent is unreliable, because absence is how a null column arrives.** Write the guard as an
+assertion about a key that is always present, and it behaves.
+
 ### T19 · A stamp is written once and then preserved
 
 **Proves.** That a timestamp or shadow value the flow writes on a transition is not rewritten on every
@@ -454,6 +465,152 @@ here, and is what a correct guard gives you.
 Search the **whole** flow definition for the encoded form of that column name, not only the place the symptom
 appeared — a symptom-led fix leaves siblings behind, which is exactly how this one survived an earlier
 correction pass. Fix every hit, then run T19 again.
+
+### T20 · Every string literal in a formula names a value the column can hold
+
+**Proves.** That each clause comparing a column to a literal — `Stage="Inspected"`, `Result="Accept"` — can
+actually evaluate true. Run it once per literal, not once per formula.
+
+**Why it exists.** A validation formula naming a column that does not exist is refused at save time, so a
+mistyped *column* announces itself immediately. A mistyped *value* does not. On the kit's own build the `Stage`
+choice column offered `Inpsected` while formula 1 tested for `Inspected`, so the clause exempting a record at
+that stage could never match. Nothing reported it, and the direction of the failure is why no other test found
+it: the gate became **tighter** than the specification rather than looser, so every test looking for an improper
+save still passed. What it actually broke was T01, the clean walk, which was not runnable for four days.
+
+**Steps.** List every literal in every validation formula on every list. For each one, set that column to that
+value on a throwaway record and save. Then confirm the clause that names it behaves as written — if it is an
+exemption, the record that should now be excused is excused; if it is a requirement, the record that should now
+be caught is caught.
+
+**Expected — both routes.** Every literal is reachable, and every clause that names one changes behavior when
+you cross it.
+
+**If it differs.** Compare the literal against the column's configured choices character by character; do not
+read them side by side and trust your eyes, which is how the original typo survived a review. Correct the
+*column* if the formula and the documentation agree, and the formula if they do not. Then re-run T01, because a
+literal that never matched may have been holding a walk-through hostage.
+
+**A note on where this bites hardest.** A choice value can be renamed after records exist. Records keep the old
+string, so a rename repairs the formula and breaks the stored data in the same stroke. Check for stored uses
+first; if there are any, migrate them in the same change window.
+
+### T21 · No two flows write the same column
+
+**Why.** A flow's trigger binds to one list, so a rule that must be re-evaluated when three lists change becomes
+three flows. If each of them writes the answer, the column is owned by whichever ran last — and nothing anywhere
+reports a problem, because both writes succeed, neither is refused, and therefore neither is logged. In the
+reference build two flows wrote opposite values to `Closure_Ready` thirty-five seconds apart on a single edit,
+and the only trace was the item's version history.
+
+**How — three steps, and the first two are free.**
+
+**1 · On paper.** `docs/01-data-model.md` §*Who writes what* is the table: every column, keyed on list plus
+column, with its one writer. Any column named twice that is not in that section's declared exceptions fails
+this test, whatever the flows currently do. Read it **by column**, never by flow — a collision between two
+correct-looking flow specifications is invisible in the by-flow order and is a duplicate row in this one.
+
+**2 · Against the build, by machine.** `tools/check-column-writers.js` reads the list's version history over
+the REST API and reports, per column, which writes came from a flow and which from a person, and flags any two
+flow writes that disagreed within five minutes. Paste it into the browser console on Site Contents. It needs
+no install and issues only GETs. Run its own test first — `node tools/check-column-writers.js --self-test` —
+which replays the reference build's real conflict and asserts the detector finds it.
+
+**3 · Against a record you construct.** The first two find what is already there; this proves the fix holds.
+Pick a column with more than one writer, construct the case where they would disagree — for a rule quantified
+over children, an item with one child that satisfies it and one that does not — make the single edit that
+starts the chain, wait two poll intervals, and read the item's **version history**, not its current value. Two
+versions a few seconds apart with the column flipping is the failure.
+
+**What step 2 is worth, measured.** Run against the reference build's own `Inspection` list — a system
+whose history was already known, so every pair could be scored — it read 51 versions across 8 columns and
+produced 6 pairs to look at. Three were the real defect; three were a single flow correctly reversing its own
+verdict because a child record had changed. The two it ranked first were both the defect. **Treat it as
+triage, not as a verdict**: it is the difference between reading six pairs and reading fifty-one versions, and
+it does not tell you which three are real.
+
+**Step 2 has one limitation you must hold in mind, and it is not a bug.** SharePoint stamps every flow's write
+with the same application name, so the tool cannot tell *one* flow writing a column twice from *two* flows
+disagreeing. A column designed to hold the latest value — `Stage_Last_Processed`, `Closure_Recheck_At` — looks
+exactly like a collision. The tool lists those separately rather than hiding them, driven by a config list
+that is itself a claim the ownership table has to back. **Putting a column on that list without a matching row
+in the table is how you switch this check off while appearing to run it.**
+
+**What passing looks like.** One version, one writer, and the column's value still correct two poll intervals
+later. A pass here is not "the flows agree today"; it is "only one of them writes it".
+
+A clean report from step 2 is weaker evidence than it looks, for a reason worth stating: it only sees
+collisions that **actually happened**, on the rows sampled, inside the retained versions. A second writer that
+has never yet disagreed is invisible to it and visible on paper. That is the whole argument for running step 1
+as well — the table is the claim, the tool is the reading, and neither substitutes for the other.
+
+**What failing looks like.** Two versions. Note that the run histories of both flows say Succeeded and the log
+list is empty — that is the point of the test, and the reason it cannot be replaced by reading either of them.
+
+### T22 · A record that leaves `Closed` becomes editable again
+
+**Proves.** That the closure lock releases. T12 proves the lock applies; nothing in the suite proved it ever
+comes off, and the two are separate mechanisms with separate failure modes.
+
+**Why it exists.** This failure is invisible to every test that closes a record and stops, which is most of
+them. The lock breaks permission inheritance on the item; reverting the stage changes the stage and nothing
+else. The record then sits at a stage that requires user work, with permissions that allow only site owners
+to do it. It looks completely normal in every list view. The first person to meet it is an operator who has
+been asked to fix something and cannot type in the form, and the message they get will not mention
+permissions.
+
+There is a second-order trap inside it. The obvious repair — re-grant edit to the people who had it — means
+rebuilding the list's permission set by hand, one principal at a time, and it drifts the moment anyone joins
+the team. The correct repair is to **restore inheritance**, which no connector action does; it needs an HTTP
+call. `docs/09-microsoft-lists-build.md` §3, *Locking the closed record*, has the endpoint.
+
+**Steps.** Close a record so the lock applies. Confirm the lock: the item's `HasUniqueRoleAssignments` is
+true. Now move the record back to an earlier stage — by whatever route your build allows, including a flow's
+own corrective write. Wait two minutes. Read `HasUniqueRoleAssignments` again. Then sign in as an ordinary
+member and edit a field the stage requires.
+
+**Expected — both routes.** `HasUniqueRoleAssignments` returns to **false**, and the ordinary member can
+save. Every transition timestamp written before the revert is unchanged.
+
+**If it differs.** A record still carrying unique permissions after leaving `Closed` is the defect. Add the
+`resetroleinheritance` call to the **else** branch of the condition that locks, not to a separate flow — on
+an item that already inherits it is a harmless no-op, so it does not need to detect whether the item was
+locked.
+
+**Read the timestamps as part of this test, not afterward.** The revert-and-re-close path is exactly where a
+`Closed_On` written unconditionally gets overwritten, and T19 will not catch it because T19 never reverts.
+
+---
+
+### T23 · The archive keeps what the working list would have lost
+
+**Proves.** That archiving a record does not quietly downgrade it from evidence to typed data.
+
+**Why it exists.** Archiving on this platform is a create-plus-delete, and both halves lose something.
+`Created` and `Created By` on the archive copy are the **archiving** moment and the **service account** — the
+two fields `docs/05-rollout-runbook.md` §8 says are why the record was worth anything in the first place. And
+the archive list has whatever columns its designer thought to give it, which is a guess about what a reader
+five years from now will need.
+
+**Steps.** Put one record past the retention cutoff and one record inside it. Run the job. Then, on the
+archived copy: read the provenance columns, read the stored JSON, and confirm the in-window record is
+untouched.
+
+**Expected — both routes.**
+
+| Check | What you should see |
+|---|---|
+| Provenance survived | `Original_Created` and `Original_Created_By` hold the **source** row's values, not the archiving moment and not the service account |
+| Nothing was lost to the column list | `Record_Json` contains fields the archive list has no column for — the whole source row, including its content type and version number |
+| The cutoff is real | The in-window record is still in the working list |
+| Nothing was refused | No row in the log list from this run |
+
+**If it differs.** `Original_Created` equal to `Archived_On` means the copy was stamped after the delete, or
+from the wrong item — the value must be read from the source row inside the loop. An empty log with a missing
+record is worse than either: it means the delete ran and the copy did not, and the run-after on the delete is
+logging `FAILED` only. Add `SKIPPED`.
+
+---
 
 ## 5 · The results record
 
@@ -480,6 +637,10 @@ Fill this in as you go and keep it, headed with the environment name and the dat
 | T17 | | | | | | ← one row per flow tested |
 | T18 | | | | | | ← one row per flow tested; record the trigger output keys |
 | T19 | | | | | | ← one row per stamping flow tested |
+| T20 | | | | | | ← one row per string literal, not per formula |
+| T21 | | | | | | ← one row per column with more than one writer |
+| T22 | | | | | | ← record the `HasUniqueRoleAssignments` value before and after |
+| T23 | | | | | | ← name the archived record and the one that stayed |
 
 "Evidence" must point at something retrievable: a screenshot file name, an exported record, a flow run
 identifier. A tick in a box evidences only that someone had a pen.

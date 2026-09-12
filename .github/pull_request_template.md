@@ -7,8 +7,9 @@ One or two sentences. If it relates to an issue, link it.
 - [ ] **All data is fabricated.** No real company, supplier, customer, product, part number or person appears
       anywhere in this change. The kit's conventions are `Supplier Nine`, `BRACKET-A1`, `RC-2041`, `Person A`.
 - [ ] **Nothing is derived from an employer's systems, procedures, forms or records**, and I have the right to
-      contribute this under the MIT licence in `LICENSE`.
-- [ ] **British English** — licence (noun), organisation, recognise, analyse, behaviour. "-ise", never "-ize".
+      contribute this under the MIT license in `LICENSE`.
+- [ ] **US English** — license (noun), organization, recognize, analyze, behavior, artifact, center.
+      "-ize", never "-ise", except where "-ise" is correct in US English too (advertise, comprise, exercise).
 - [ ] **No claim of certification or compliance.** Nothing in this change states or implies that the kit, or
       anything built from it, makes anyone compliant with any standard or contract.
 - [ ] **The Route A / Route B distinction is stated wherever it is relevant** — on Route A, gate conditions
@@ -23,4 +24,4 @@ One or two sentences. If it relates to an issue, link it.
 
 ## Anything a reviewer should check
 
-Assumptions you made, platform behaviour you could not verify, or parts you are unsure about.
+Assumptions you made, platform behavior you could not verify, or parts you are unsure about.

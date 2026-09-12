@@ -90,7 +90,7 @@ blocks. On Route A that sentence says the *write* to `Stage` cannot be prevented
 refused by list validation, so the record does not land in a stage it has no evidence for; what remains open
 is altering a field after its stage has passed, until closure. In writing before an auditor asks, not during.
 
-**The manager who might be asked for a Route B licence.** State the difference as a consequence, not a
+**The manager who might be asked for a Route B license.** State the difference as a consequence, not a
 feature, and do not ask for money you do not need. Route A is included in what you already pay for and
 enforces the gate conditions themselves; what it cannot do is stop a field being altered between stages
 before closure. The question is therefore narrow: does anyone need to prove a record *was not changed*
@@ -147,7 +147,7 @@ evidence for this decision. Opinions collected in a meeting are not.
 **The distribution check.** Plot created-on timestamps by day. In-process use spreads across the working
 calendar. Clusters mean the work happened somewhere else.
 
-**The dwell check.** Elapsed time between created and last-modified. Records created and finalised within
+**The dwell check.** Elapsed time between created and last-modified. Records created and finalized within
 seconds were not filled in while the work was being done.
 
 Then one qualitative check. Ask an inspector, not a manager, whether a gate has ever stopped them doing
@@ -184,7 +184,7 @@ shop entering records into a system nobody reads.
 ## 9 · What this runbook cannot do for you
 
 **It cannot create management commitment.** If nobody above the quality function cares whether inspection
-records exist, gates get routed around and the routing is tolerated. That is an organisational problem and a
+records exist, gates get routed around and the routing is tolerated. That is an organizational problem and a
 rollout plan does not touch it.
 
 **It cannot fix an unmanaged quality system.** If your process is genuinely undefined — nobody knows who

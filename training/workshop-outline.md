@@ -1,6 +1,6 @@
 # Workshop outline — half day, hands-on
 
-A 3.5-hour workshop for a small-manufacturer audience: an MEP centre client group, a manufacturing
+A 3.5-hour workshop for a small-manufacturer audience: an MEP center client group, a manufacturing
 association, a professional-society section. Attendees leave having built a working gated record.
 
 **State this plainly when the session is booked.** The workshop cannot be delivered credibly without
@@ -82,7 +82,7 @@ unwind.
 
 **Say the one-formula rule out loud while they are typing it.** A SharePoint list holds a single validation
 formula. Attendees who go home and add gate 2 underneath gate 1 will replace it, and the test they run
-afterwards still refuses, so they will believe they have both. Ninety seconds now saves that.
+afterward still refuses, so they will believe they have both. Ninety seconds now saves that.
 
 **2:15 – 2:25 · Break.**
 
@@ -166,7 +166,7 @@ written.
 - **The repository link**, `https://github.com/terimush/mistake-proofed-records-starter-kit`, on the last slide and on the handout.
 - **Their own written gate**, on paper, from the exercise.
 - **The two analytical checks**, framed as the one thing they can do on Monday without building anything.
-- **APEX Accelerators and MEP centres** — free, publicly funded, and better first calls than any vendor if
+- **APEX Accelerators and MEP centers** — free, publicly funded, and better first calls than any vendor if
   they are unsure what their contracts actually require.
 - **The honest boundary**, said out loud at the end rather than left in a document: this is not validated
   software, it is not a quality management system, and it does not make anyone compliant with anything.

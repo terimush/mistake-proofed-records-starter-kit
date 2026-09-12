@@ -24,7 +24,7 @@ The task you were on when you hit it.
 - [ ] Neither — a different platform (say which)
 - [ ] Not building — reading only
 
-Route matters in most reports. Behaviour that is a defect on Route B is often the documented platform
+Route matters in most reports. Behavior that is a defect on Route B is often the documented platform
 limitation on Route A, and the two need different fixes. See `docs/03-implementation-guide.md`, "Choosing your
 platform".
 

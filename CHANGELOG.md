@@ -11,6 +11,267 @@ All notable changes to this kit are recorded here. The format follows
 
 Nothing yet.
 
+---
+
+## [2.0.0] — 2026-09-12
+
+Eleven flows built and measured against records, and the measurements found three things the kit had
+specified wrongly rather than three things built wrongly. See **Migration** at the end of this section
+before upgrading a live build.
+
+### Fixed
+
+- **Three files would have been regressed to an earlier, less accurate state, and the release script's hash
+  gate stopped it.** `README.md`, `START-HERE.md` and `docs/09-microsoft-lists-build.md` were edited directly
+  in the repository on 9 September 2026 to record the 8 September test session. That edit never reached the
+  working copy these releases are built from, so this release was carrying:
+
+  | | What the repository says | What this release was about to overwrite it with |
+  |---|---|---|
+  | `README.md`, `START-HERE.md` | "Four defects were found... all four flows now pass their checks" | "two defects were found and corrected" |
+  | `docs/09` F1a cost row | "Corrected 7 September and **5 of 5 on retest, 8 September**" | "Passed 4 of 5 checks" |
+  | `docs/09` F2a cost row | "Corrected and **4 of 4 on retest, 8 September**" | "1 of 4 checks... **the flow has still never run**" |
+
+  The last one contradicted this very changelog, which has recorded since v1.1.0 that *"the claim that F2a's
+  corrected wiring was untested is removed; F2a has now been tested end to end."* All three passages are
+  merged from the repository and then brought current: the kit now says the flows were run in **three**
+  sessions, that the third found the specification rather than a flow at fault, and that all **eleven** flows
+  pass.
+
+  The cause is worth more than the fix. The release script's list of expected file contents had been built
+  from a local zip, on the assumption that the repository held the same content for every file the release
+  does not deliberately change. That assumption was never tested, and it was false for three files. The list
+  is now **measured from the repository itself**, and the script says so, because a check derived from the
+  thing it is meant to be checking is not a check.
+
+- **`.zenodo.json`'s `notes` field carried an instruction to the maintainer into a published deposit.** It
+  read, in full: *"Documentation and worked examples only; no executable code. Sample data is fabricated
+  throughout. Before publishing, replace the placeholder ORCID with a real iD or remove the orcid field
+  entirely."* That last sentence is a note to self. It was written when the ORCID was a placeholder, the
+  ORCID became real, and the sentence stayed — in the one text in this repository that is published verbatim
+  on a permanent landing page and cannot be corrected afterwards.
+
+  The first half was wrong too, from the moment this release added `tools/check-column-writers.js`: the kit is
+  no longer "no executable code". `notes` now describes what actually ships, and `RELEASE-CHECKLIST.md` §2
+  gains a bullet saying to read that field out loud before **every** deposit rather than only the first.
+- **`DISCLAIMER.md` said the kit contains no executable code, and it now ships a script.** Corrected rather
+  than softened: the script is named, what it does is stated (reads a list's version history, issues only
+  `GET`s, writes nothing, becomes no part of what you build), and the absence of warranty is restated over it.
+  The deposit type stays `publication` / `technicalnote` — a technical note containing a diagnostic script is
+  still a technical note, and `software` on a permanent landing page would misdescribe eleven documents as a
+  program — but `RELEASE-CHECKLIST.md` §2 now says to re-examine that decision whenever a file with an
+  extension other than `.md` is added, because the old justification was "no executable code" and that
+  justification is what silently expired.
+- **Five relative paths in backticks named a directory prefix rather than a file** — `` `docs/02` ``,
+  `` `docs/06` ``, `` `docs/09` `` — which reads fine and fails the release checklist's rule that every
+  backticked path resolves. Expanded.
+
+- **`Closure_Ready` was specified as "written by one flow and by nothing else" and built as three writers that
+  disagree.** `docs/09-microsoft-lists-build.md` required the flag to be re-evaluated from three trigger
+  sources, and defined it over "**the** non-conformance linked to that inspection" — singular, on a model that
+  permits many. Built as written, that is three flows writing one column from three different readings. On 11
+  September 2026, in the reference tenant, approving a corrective action made one flow set the flag Yes at
+  03:40:24 and another set it No at 03:40:59, on the same inspection. Both runs reported Succeeded, neither
+  write was refused, nothing was logged, and the only trace was the item's version history. The section now
+  says **every** non-conformance, names the `Inspection`-triggered flow as the sole writer, gives the other two
+  a `Closure_Recheck_At` touch column instead of a verdict, and shows the loop-free way to quantify the
+  predicate over all children. A matching entry is added to `docs/08-troubleshooting-and-faq.md`.
+- **The F3 row in the §4 flow table said all three flows write the flag.** Corrected to name the single writer.
+
+- **The flow count was wrong: F3 is three flows, not two, and the total is ten, not nine.**
+  `docs/09-microsoft-lists-build.md` §4 required F3 to trigger on `Inspection` as well as on the two child
+  lists — otherwise an inspection with no non-conformance is never visited — and then counted F3 as two flows
+  two paragraphs later. Corrected, with a note that the third F3 flow is the one that closes the hole the
+  warning describes and is therefore the last to cut, not the first.
+- **The F4 row promised transition timestamps the column list does not create.** §2 creates `Inspected_On` and
+  no other; there is no `Dispositioned_On` and no `Closed_On`. The row now says so, and a warning added to §4
+  asks you to either add the columns or record in `docs/04-compliance-mapping.md` that two of the three
+  transitions are unstamped.
+- **`docs/02-hard-gate-pattern.md` §5 claimed a recovery the reference build does not have.** The section said
+  a flow whose corrective write is refused must un-approve the record in the same update. On the reference
+  build the flow logs the refusal and stops, which leaves a record that still looks approved. §5 now states the
+  requirement as a requirement, says plainly that the reference build did not meet it, and adds the residual
+  gap reproduced end to end on 9 September 2026 — a correctly approved action given a new owner, a save the
+  platform accepted, a corrective write the gate itself refused, and a record that is self-approved while every
+  shadow-column query reports it as properly separated.
+- **The over-determined refusal capture in `docs/02-hard-gate-pattern.md` §5 is replaced with an isolated one.** The 8 September
+  capture could not attribute the refusal to a single clause. §5 now describes the matched pair that does:
+  one record, all three shadow columns present, approver equal to owner — refused; approver changed to a third
+  person and nothing else — saved.
+- **The closure lock had no release, and `docs/09-microsoft-lists-build.md` §3 told you to build the wrong
+  repair.** The page said a reverted closure must "re-grant edit as well as change the stage". That rebuilds
+  the list's permission set by hand, one principal at a time, and it drifts the moment anyone joins the team.
+  It is now **restore inheritance** — a `resetroleinheritance` POST in the **else** branch of the same
+  condition that locks, which is a harmless no-op on an item that already inherits and therefore needs no
+  detection step. Measured on the reference build, 11 September 2026: `HasUniqueRoleAssignments` false → true
+  on closure at 05:53:14, and true → false by 06:28 once the record left `Closed`, with all three transition
+  stamps preserved through the cycle. `docs/06-validation-and-test-plan.md` T22 is the test, and it is the one
+  nobody writes, because the failure only appears on the *second* stage change of a record that has been
+  closed once.
+- **`Grant access` cannot be handed a SharePoint group, and step 8 told you to hand it one.** The action takes
+  e-mail addresses and nothing else: its people picker returns *No results found* for `Visitors` and for the
+  full group name, and typing the name as dynamic content is refused on save with `Invalid parameter for
+  'Grant access to an item or a folder'. Error: Enter a valid email.` The instruction as written could not be
+  followed. §3 and step 8 now give the two routes that work — name the individual addresses, or issue the
+  grant with an `addroleassignment` HTTP call — and `docs/08-troubleshooting-and-faq.md` carries the error
+  text so the next person finds it by searching for what they actually saw.
+- **The archive job's retention cutoff had nothing to measure from.** Step 9 filters on `Closed_On`, which §2
+  did not create. The two changes are the same change, and neither document said so.
+
+### Added
+
+- **T21 — no two flows write the same column.** A paper check against the flow list, then a live check that
+  reads the item's *version history* rather than its current value. It is the only test in the suite that
+  cannot be satisfied by reading run histories or the log list, because the failure it looks for produces
+  neither an error nor a log entry. `docs/06-validation-and-test-plan.md`.
+- **Three entries in `docs/08-troubleshooting-and-faq.md` on the flow designer's editing model**, written after
+  six flows were built through it: parameter fields accept insertion only, so a value is changed by removing
+  the whole parameter and retyping it; renames commit on Save rather than on blur; a token editor mounts
+  asynchronously and swallows anything typed in the first second or two; and the designer refuses to save a
+  `Select` whose Map is a bare expression, even though the definition it shows in Code view is valid.
+
+- **`docs/06-validation-and-test-plan.md` T20 — every string literal in a formula names a value the column can
+  hold.** Added after the reference build's `Stage` column was found offering `Inpsected` while formula 1
+  tested for `Inspected`, so that clause could never match. Validation refuses a formula naming a column it
+  cannot resolve; a *value* the column cannot hold is not a resolution error and saves silently. The direction
+  of the failure is why nothing found it — the gate became tighter than specified, not looser — and what it
+  actually broke was T01, the clean walk, which had been unrunnable for four days without anyone noticing it
+  had not been run. One row per literal, not per formula.
+- **`docs/09-microsoft-lists-build.md` §7 — *What the second test session taught*.** The string-literal trap
+  above; the fact that a run ending in a handled failure reports success, so run history is not a control
+  report; and a note that the Power Automate designer accepts no parameter value from automation and the
+  legacy import route is blocked, so these flows are built by hand or not at all.
+- **`docs/08-troubleshooting-and-faq.md` — two entries.** *A clause in my validation formula never seems to
+  fire, and the formula saved without complaint*; *A control failed, and the flow's run history shows a green
+  tick*.
+- **`docs/01-data-model.md` §*Who writes what*** — every column, keyed on **list plus column**, against its
+  one writer; the three conditions under which a second writer is permissible; and a review gate. This is the
+  artifact `docs/06-validation-and-test-plan.md` T21 has always told the reader to build and the kit never
+  supplied. It exists because reading the kit **by flow** — the order every other page uses — makes a
+  collision between two individually-correct flow specifications invisible, and reading it **by column** makes
+  the same collision a duplicate row. Same information, one checkable order.
+
+  The three conditions are the general result the reference build's defect paid for. A second writer is safe
+  if **nothing reads the value** (the touch pattern, and why it works), or if it **can only move the value
+  toward refusal, never toward passage** (`Approved` → No, `Stage` back out of `Closed`). `Closure_Ready`
+  satisfied neither: formula 1 clause 3 reads it, and all three writers could set it Yes.
+
+  Two exceptions the table surfaces that the prose never stated plainly: **`Stage` has two writers** — the
+  user, and F3 on a revert — and **`Approved` has two**, the user and F1c's new un-approve branch. Both are
+  now declared, with the reason each is safe, rather than being true and undocumented.
+- **`tools/check-column-writers.js`** — T21's paper step, mechanized. Reads a list's version history over the
+  REST API and reports per column which writes came from a flow and which from a person, using the `AppEditor`
+  field that SharePoint stamps on every version, then flags any two flow writes that disagreed inside five
+  minutes. No install, no module, GETs only; paste it into a browser console.
+
+  It carries its own regression test — `node tools/check-column-writers.js --self-test` — replaying a fixture
+  of twelve real versions from the reference build, including the pair 35 seconds apart that started all of
+  this. **17 checks**, several of which pin behavior that looks like a bug and is not: the oldest retained
+  version opens no finding, because nothing precedes it to diff against; a column designed to hold the latest
+  value is reported **separately** rather than counted; and findings are ranked with consecutive-version pairs
+  first, because a pair with other writes in between is as often one flow correctly changing its answer.
+
+  **It was then run against the live reference build, and that found two defects in it the fixture could not.**
+  First, every timestamp it printed was out by the reader's UTC offset: the versions endpoint returns `Created`
+  without a timezone designator and `Modified` with one, in the same object, and `new Date()` reads the
+  undesignated form as local time. The intervals stayed correct, so detection worked and only the evidence was
+  wrong — the worse failure. Second, latest-value columns produced 12 of 18 raw findings, which is what forced
+  the separate section and the ranking. Scored against a history that was already known, the run turned 51
+  versions across 8 columns into 6 pairs, of which 3 were the real defect, and **both pairs it ranked first
+  were the defect.**
+- **`docs/11-migrating-from-1.1.md`** — the migration notes this release requires. Five ten-minute checks that
+  tell a reader whether their build is affected, then the three required changes and one optional rename, with
+  what each costs, what to do about records that already exist, and the option of not migrating at all with an
+  honest account of what staying costs. `VERSIONING.md` promises migration notes with a MAJOR release; this is
+  that promise kept.
+- **`docs/06-validation-and-test-plan.md` T22 — a record that leaves `Closed` becomes editable again**, and
+  **T23 — the archive keeps what the working list would have lost.** T22 exists because T12 proves the lock
+  applies and nothing proved it comes off. T23 exists because archiving is a create-plus-delete and both
+  halves lose something: the copy is stamped with the service account and today's date, and the archive list
+  has only the columns its designer thought to give it.
+- **`docs/09-microsoft-lists-build.md` §7 — *What the third test session taught*.** The specification defect
+  that produced three writers; the one-writer-and-the-rest-poke correction with its three measurements; the
+  closing of the residual gap; the `runAfter` rules, including that a Scope whose last action succeeds reports
+  Succeeded whatever happened inside it; and the OData filter that must be built as one expression rather than
+  as text with a token in it.
+- **`Record_Json` on the archive list** — `@string(item())`, the whole source row, stored beside the named
+  columns. The archive's column list is a guess about what a reader five years from now will need, and the
+  JSON is the hedge against that guess being wrong. The reference build's single archived record carries
+  seven fields the archive list has no column for.
+- **A seventh entry in `docs/08-troubleshooting-and-faq.md`: a PowerShell script that cannot find text you can
+  see in the file.** Windows PowerShell 5.1 decodes a BOM-less file with the system ANSI code page, so a
+  UTF-8 em dash arrives as three characters and a pattern matching one of them fails. Writing that string back
+  out as UTF-8 double-encodes every non-ASCII character in the file. Found when the release script refused to
+  recognize a changelog heading that was plainly there.
+- **A sixth entry in `docs/08-troubleshooting-and-faq.md`: a console script that does nothing on a list page
+  and works on Site Contents.** A modern list page registers a service worker and replaces `window.fetch`;
+  requests issued there were observed never settling — no error, no rejection. Measured, with the test that
+  distinguishes the two pages.
+- **Five entries in `docs/08-troubleshooting-and-faq.md`**: `Grant access` refusing a group; a record that
+  left `Closed` and cannot be edited; the stray space inside a quoted OData date; an archive job that deleted
+  a record and logged nothing; and a Scope reporting Succeeded around a failed action.
+
+### Changed
+
+- **The residual gap `docs/02-hard-gate-pattern.md` §5 describes is closed, and §5 now says so with
+  measurements on both sides.** Until this release a flow whose corrective write the gate refused logged the
+  refusal and stopped, leaving a record that still looked approved — the kit stated the un-approval as a
+  requirement and admitted the reference build did not meet it. It is now built, as one action on the failure
+  branch. Measured 11 September 2026: an owner changed to equal the approver at 05:34:26, the corrective write
+  refused at 05:34:58, the un-approval returning `200` in the same run, and `Approved` = No by 05:35:30 —
+  **sixty-four seconds**. Against the same trap one day earlier without the branch: **one hour sixteen
+  minutes**, ended only by an unrelated write. The gate was identical in both cases. The difference is
+  entirely in what happens on the failure path.
+- **T18's finding is narrowed, and the weaker version is the true one.** The earlier text implied trigger
+  conditions are unreliable in general. Re-tested 11 September 2026 with a record created and then modified:
+  the creation produced exactly one run and the shadow column was written 32 seconds later; the modification
+  produced **no run** across two polling intervals. So `@equals(body/Modified, body/Created)` — the
+  **positive** form — works. It was the **negated** form, a guard waiting for a column to be empty, that never
+  fired. The rule is now stated as: *a trigger condition that asks whether something is absent is unreliable,
+  because absence is how a null column arrives.*
+- **The flow count is eleven, not ten.** The archive job in step 9 is a flow like any other and has now been
+  built, so it is counted. The cost note in §4 says budget for eleven, of which four were in the timed build.
+- **`docs/01-data-model.md` gains `Dispositioned_On`, `Closed_On` and `Closure_Recheck_At`**, and the
+  machinery-column note now distinguishes a column a flow keeps to recognize its own write
+  (`Stage_Last_Processed`) from one that lets a flow ask another flow to re-evaluate without writing the
+  column itself (`Closure_Recheck_At`).
+- **The kit is now written in US English.** It was British English throughout. 156 substitutions across 30
+  files, 33 distinct words — `licence` → `license`, `organisation` → `organization`, `behaviour` →
+  `behavior`, `artefact` → `artifact`, `centre` → `center`, `analyse` → `analyze`, `recognise` →
+  `recognize`, `defence` → `defense`, and the rest of that family. `CONTRIBUTING.md` and the pull-request
+  template carried the old rule as an explicit requirement; both now state the new one, with its exceptions.
+
+  **Two words are deliberately left alone**, and both would otherwise have been quiet mistakes. `Cancelled`
+  keeps its double L: it is a `Stage` choice value in `docs/08-troubleshooting-and-faq.md`, both spellings are
+  standard US usage, and `Cancelled` is the word Power Automate itself prints for a run status the kit quotes.
+  The file `LICENSE` keeps its conventional name.
+
+  **One word was a data-model change and is handled as one.** `Analysed` is a `Stage` choice value in
+  `examples/nonconformance-intake.md`, and `Analysed_On` is a column. Both are renamed, in the prose, the
+  diagram, the column table, the gate headings and the sample CSV together — because a literal in a formula
+  that no longer matches a value the column can hold is exactly the defect `docs/06-validation-and-test-plan.md`
+  T20 exists to catch, and a half-done spelling pass is the most likely way to create one. See the migration
+  notes.
+
+### Migration
+
+**This is a MAJOR release under the kit's own rule**, and the rule is worth quoting because applying it here
+cost a whole digit: *"A correction to something that was wrong in a way people built on is a MAJOR release,
+not a PATCH, even though the intent was only to fix an error. The test is what it does to an existing build,
+not what motivated the change."* (`VERSIONING.md`.) Three of the changes above meet that test — a reader who
+built to v1.1.0 has three flows racing on one column, two unstamped transitions, and closed-then-reverted
+records nobody can edit.
+
+**The validation formulas are unchanged.** All three are byte-for-byte what v1.1.0 published, and they still
+refuse exactly what they always refused. Everything that moved is in the machinery around them.
+
+`docs/11-migrating-from-1.1.md` is the migration path: five checks that take about ten minutes and tell you
+whether you are affected, then the three required changes and one optional rename, with what each costs. Check 2 is the one that matters and the
+one nobody runs, because the defect it looks for produces no error, no failed run and no log entry — the only
+trace is a pair of adjacent versions in the item's history.
+
+---
+
 ## [1.1.0] — 2026-09-09
 
 First release. Everything below the 1.0.0 import line was done between 20 August and 9 September 2026 and is tagged together as 1.1.0; the "Fixed" entries dated 8 September correct material that existed only in the unreleased draft.
@@ -129,7 +390,7 @@ First release. Everything below the 1.0.0 import line was done between 20 August
   the record then closes as an accepted receipt. `docs/03-implementation-guide.md` step 7 always said so;
   `docs/09-microsoft-lists-build.md` now agrees, and the ceiling table names the consequence.
 - **Nothing in the Lists build advanced a record**, while three other documents described a transition
-  mechanism that does not exist on that route. Resolved in favour of what the build actually does: on Route A
+  mechanism that does not exist on that route. Resolved in favor of what the build actually does: on Route A
   the user sets `Stage` and validation refuses illegal states. `docs/01-data-model.md`,
   `docs/03-implementation-guide.md` and `docs/09-microsoft-lists-build.md` now say the same thing, and
   `Stage` stays on the form.
@@ -196,7 +457,7 @@ Repository import. Not tagged and not released; first release is 1.1.0. Kept as 
 - **`docs/07-gate-self-test.md`** — a printable thirty-minute checklist for deciding whether the gates in a
   system you already run are real, usable on a build that did not come from this kit.
 - **`docs/08-troubleshooting-and-faq.md`** — the failures people hit while building this, written as symptom,
-  cause and fix, and the questions a sceptical quality manager or auditor actually asks.
+  cause and fix, and the questions a skeptical quality manager or auditor actually asks.
 - **`docs/09-microsoft-lists-build.md`** — the complete build on Microsoft Lists: the four enforcement
   mechanisms and their relative strength, the shadow-column technique that person, lookup and
   multiple-lines-of-text columns require, a table of which condition belongs on which list, the three
@@ -227,7 +488,7 @@ Repository import. Not tagged and not released; first release is 1.1.0. Kept as 
 - **`DISCLAIMER.md`** — no warranty, no compliance claim, and the specific position on what a Route A build
   can and cannot be described as.
 - **`CONTRIBUTING.md`** — what is useful to send back, the standard a worked example must meet, style rules,
-  and the licence position on contributions.
+  and the license position on contributions.
 - **`VERSIONING.md`** — what MAJOR, MINOR and PATCH mean for a documentation kit, how releases are archived
   and cited, and which properties of the pattern are stable commitments.
 - **`training/workshop-outline.md`** — a half-day hands-on workshop outline with a timed plan, the live
@@ -242,7 +503,7 @@ Repository import. Not tagged and not released; first release is 1.1.0. Kept as 
 - **`RELEASE-CHECKLIST.md`** — the maintainer's pre-flight, including every placeholder token and the two
   steps that are irreversible once a DOI is minted.
 - **`CITATION.cff`**, **`.zenodo.json`**, **`LICENSE`** — citation metadata, archive metadata, and the MIT
-  licence.
+  license.
 
 ### Notes
 
@@ -273,6 +534,7 @@ Repository import. Not tagged and not released; first release is 1.1.0. Kept as 
   assumption underneath it is unconfirmed and the body of the kit should not depend on it. Sample data and
   metadata were corrected to match.
 
-[Unreleased]: https://github.com/terimush/mistake-proofed-records-starter-kit/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/terimush/mistake-proofed-records-starter-kit/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/terimush/mistake-proofed-records-starter-kit/compare/v1.1.0...v2.0.0
 [1.1.0]: https://github.com/terimush/mistake-proofed-records-starter-kit/compare/5481729f1949a05d89e8af28d09a6adc7f0f929d...v1.1.0
 [1.0.0]: https://github.com/terimush/mistake-proofed-records-starter-kit/commit/5481729f1949a05d89e8af28d09a6adc7f0f929d

@@ -11,7 +11,7 @@ something from version X two years ago and needs to know whether version Y inval
 
 ## What the numbers mean here
 
-The kit uses semantic versioning — `MAJOR.MINOR.PATCH` — with the artefact being a pattern and a set of
+The kit uses semantic versioning — `MAJOR.MINOR.PATCH` — with the artifact being a pattern and a set of
 documents rather than a library.
 
 **MAJOR** — a change to the data model or to the gate definitions that would invalidate a build someone has
@@ -74,14 +74,14 @@ get at least one version in which both exist.
 
 ## What is deliberately not versioned
 
-Platform behaviour is not under this kit's control and does not follow its version numbers. Licensing tiers,
-column-security features, and flow trigger behaviour all change on the vendor's schedule. The kit describes
+Platform behavior is not under this kit's control and does not follow its version numbers. Licensing tiers,
+column-security features, and flow trigger behavior all change on the vendor's schedule. The kit describes
 them as they were understood when written, and the correction arrives whenever someone reports the drift —
 which is one of the more useful things you can send back. See `CONTRIBUTING.md`.
 
 The same applies to standards. ISO 9001 clause references, CMMC status and NIST SP 800-171 practice families
 move independently of this kit. `START-HERE.md` carries dated currency notes for that reason. Confirm your
-own obligations with your contracting officer or an APEX counsellor rather than with a versioned document.
+own obligations with your contracting officer or an APEX counselor rather than with a versioned document.
 
 ## Release cadence
 

@@ -11,15 +11,17 @@ low-code platform your business may already license.
 **What it is not.** Not a product, not a quality management system, not certification, and not a consultancy
 pitch. MIT licensed. There is nothing to buy and nobody to call.
 
-**It has been built.** Since the first edition, the kit has been built from its own instructions, by hand and
-with a stopwatch, in a personal Microsoft 365 tenant, and then rebuilt by the same process in a second tenant.
-The timings — the first working gate set took twice the hours the plan allowed, and the three validation
-formulas took about 40 % of that — are in `docs/09-microsoft-lists-build.md` §4. The flows that build produced
-were reviewed on 7 September 2026 and then run against records for the first time on 8 September. Four defects
-were found — three of them in trigger conditions this kit published — and all four flows now pass their
-checks, with the separation-of-duties gate observed refusing a save. The corrections are folded back into
-these documents rather than left in the tenant. One trap is worth knowing before you open the Lists app: **a
-list created under "My lists" has no Validation settings; the lists must be created on a SharePoint site.**
+**It has been built.** Since the first edition, the kit has been built from its own instructions, by hand
+and with a stopwatch, in a personal Microsoft 365 tenant, and then rebuilt by the same process in a second
+tenant. The timings — the first working gate set took twice the hours the plan allowed, and the three
+validation formulas took about 40 % of that — are in `docs/09-microsoft-lists-build.md` §4. The flows that
+build produced were reviewed on 7 September 2026 and then run against records in three sessions — 8, 9 and
+11 September. The first found four defects, three of them in trigger conditions this kit published; the last
+built the remaining flows and found that the **specification**, not any flow, made three of them write one
+column. All eleven now pass their checks, the separation-of-duties gate has been observed refusing a save, and
+the corrections are folded back into these documents rather than left in the tenant. One trap is
+worth knowing before you open the Lists app: **a list created under "My lists" has no Validation settings;
+the lists must be created on a SharePoint site.**
 
 ---
 
@@ -33,7 +35,7 @@ That file carries the whole idea: what a gate is, the three places you can enfor
 fail an audit, the three mistakes that make a gate decorative, and two checks you can run against a system
 you already have.
 
-If §2, on where to enforce a gate, does not describe a problem you recognise, the rest of the kit will not be
+If §2, on where to enforce a gate, does not describe a problem you recognize, the rest of the kit will not be
 useful to you, and you can stop there with a clear conscience.
 
 ### 30 minutes — find out where you stand, and leave with one thing to do
@@ -53,7 +55,7 @@ created-on column — then two checks are worth half an hour, and neither is fla
    spreads across the working calendar. If most were created on a handful of days, or a hundred appeared in
    one afternoon, the work happened somewhere else and the system is a filing cabinet.
 2. **The dwell check.** How long was each record open? Compare created against last-modified. Records created
-   and finalised within seconds were not filled in while the work was being done.
+   and finalized within seconds were not filled in while the work was being done.
 
 **How to run them without writing a query.** Export the records to a spreadsheet, keep the created and
 modified columns, and make a pivot table by date for the first check and a subtracted column sorted ascending
@@ -68,7 +70,7 @@ The honest answer for almost everyone reading this:
    `examples/incoming-inspection-checklist.md` is the walkthrough; the non-conformance intake is where the
    real value is, and it is the second thing to build, not the first.
 2. **On Microsoft Lists**, which is almost certainly included in the subscription you already pay for. No new
-   software, no new licence. `docs/09-microsoft-lists-build.md` is the build.
+   software, no new license. `docs/09-microsoft-lists-build.md` is the build.
 3. **Check one thing before you start:** whether you can create a SharePoint **team site**, or whether
    someone else has to make one for you. That is usually the only part of this you cannot do yourself, and
    finding out takes one email. Everything else is settings on a list.
@@ -88,7 +90,7 @@ someone who builds software.
 Read in this order:
 
 1. **`docs/03-implementation-guide.md` → "Choosing your platform"** — read this *first*, before anything
-   else in the build. Short version: build it on Microsoft Lists, which is included in the licence you
+   else in the build. Short version: build it on Microsoft Lists, which is included in the license you
    already have and enforces more than its reputation suggests. Dataverse is an upgrade with exactly one
    trigger, and that guide names it.
 2. **`docs/01-data-model.md`** — three tables, about twenty minutes to recreate.
@@ -151,7 +153,7 @@ MIT licensed, so you can deliver any of it as your own without asking.
 ## If you are checking it against a standard
 
 **`docs/04-compliance-mapping.md`** maps the pattern to ISO 9001:2015 clauses and is deliberately explicit
-about what it does *not* cover — most of clauses 4, 5, 6, 7.1.5, 7.2, 9.2 and 9.3 are organisational
+about what it does *not* cover — most of clauses 4, 5, 6, 7.1.5, 7.2, 9.2 and 9.3 are organizational
 questions this does not touch.
 
 The CMMC and NIST SP 800-171 section is deliberately narrow and conservative. Read it before assuming any
@@ -163,7 +165,7 @@ Two currency notes as of August 2026, since standards move:
   in the mapping are to the 2015 edition and should be checked against the current text.
 - **CMMC Phase 2 was suspended in July 2026.** Phase 1 self-assessment requirements remain in force. If your
   contracts carry CMMC obligations, confirm current status with your contracting officer or an APEX
-  counsellor rather than any third-party summary, this one included.
+  counselor rather than any third-party summary, this one included.
 
 ---
 

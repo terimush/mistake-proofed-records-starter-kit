@@ -18,7 +18,7 @@ Draft ──▶ Inspected ──▶ Dispositioned ──▶ Closed
      gate 1        gate 2            gate 3
 ```
 
-**Where the gate lives decides whether it is real.** A greyed-out button is a suggestion — anyone who opens
+**Where the gate lives decides whether it is real.** A grayed-out button is a suggestion — anyone who opens
 the underlying table bypasses it. Validation on save is tied to the screen — another form or an import writes
 straight past it. Only enforcement **on the data, at the transition** holds, whichever client wrote the
 record. All three look identical from the form. The difference shows up in an audit.
@@ -55,7 +55,7 @@ Both are a single query against a system you already have. Neither is flattering
   in-process use spreads across the working calendar. If most records appeared on a handful of days — or a
   hundred in one afternoon — the work happened somewhere else and the system is a filing cabinet.
 - **The dwell check.** Measure elapsed time between created and last-modified on each record. Records created
-  and finalised within seconds were not filled in while the work was being done.
+  and finalized within seconds were not filled in while the work was being done.
 
 ## Where to get the kit
 
@@ -64,7 +64,7 @@ Free, MIT licensed, no sign-up, nothing to buy and nobody to call: `https://gith
 Start with `START-HERE.md`. If you have 15 minutes, read `docs/02-hard-gate-pattern.md` and nothing else.
 
 **Free help on contract obligations.** APEX Accelerators (U.S. Department of Defense funded, formerly PTACs,
-a centre serving every state) and MEP centres counsel small businesses at no charge — better first calls than
+a center serving every state) and MEP centers counsel small businesses at no charge — better first calls than
 any vendor.
 
 **The boundary.** This is a records pattern. It is not a quality management system, not validated software,

@@ -32,7 +32,7 @@ could have been a validation formula is a gate you will lose the first time some
 |---|---|---|---|
 | **Permissions** | Who can write at all | Who holds Contribute on each list; the closure lock at the end of the record's life | Anything conditional — permissions cannot see a record's contents |
 | **List validation** | Conditions over one record's own columns | Required fields per stage; causal depth and distinctness; approver ≠ raiser via shadow columns, on the list where the approval happens; a flow-maintained flag or counter standing in for a cross-list condition | Anything reading a second list *directly*; anything needing a field's previous value; anything reading a lookup, a person column or a multiple-lines-of-text column |
-| **Flow** | Cross-list conditions; elevated writes | "A corrective action exists with an owner"; the closure lock; system timestamps | Anything list validation can express — you would be moving a control upwards for no reason |
+| **Flow** | Cross-list conditions; elevated writes | "A corrective action exists with an owner"; the closure lock; system timestamps | Anything list validation can express — you would be moving a control upward for no reason |
 | **Canvas app** | The user's experience of the gate; composite checks before submission | Refusal messages; showing what is missing; guided stage sequence; pre-submission cross-list checks | The only copy of any rule that matters |
 
 **Duplicate deliberately, and know which copy is the control.** The app should check what validation checks,
@@ -49,7 +49,7 @@ repeatedly that a refusal naming what is missing saves a support call that "Vali
 and the list layer structurally cannot do that. **The app is where per-gate refusal messages live**, and that
 alone justifies building one.
 
-**Refusal before submission instead of reversion afterwards.** The cross-list conditions that
+**Refusal before submission instead of reversion afterward.** The cross-list conditions that
 `docs/09-microsoft-lists-build.md` hands to a flow-with-revert can be evaluated by the app *before* the write.
 The user is told no, at the moment they act, with a reason. That is a materially better experience than a
 record that silently reverts eight seconds later, and better experience is not cosmetic here — a gate people
@@ -213,7 +213,7 @@ validation can see, so the coverage gate moves out of the canvas app and into
 document's own rule paying off: a gate you could not put low enough became one you could, by changing the
 data rather than the query.
 
-The cost is a denormalised number that can drift. Manage it deliberately:
+The cost is a denormalized number that can drift. Manage it deliberately:
 
 - The flow is the **only** writer of the counter. Never the app, never a person.
 - A scheduled job recomputes the counts and flags mismatches — counting the same rows the gate means, or the

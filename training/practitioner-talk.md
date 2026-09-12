@@ -21,7 +21,7 @@ practitioners can smell a sales deck from the second slide, and once they have, 
 Open with the asymmetry, because everyone in the room has lived it.
 
 A small manufacturer supplying a regulated customer carries substantially the same documentation and
-traceability obligations as a large one. The standard does not scale its requirements to headcount. Defence
+traceability obligations as a large one. The standard does not scale its requirements to headcount. Defense
 customers add their own on top. Large firms answer this with dedicated quality-management platforms priced
 for large firms, and the small shop answers it with paper, spreadsheets and memory.
 
@@ -55,7 +55,7 @@ run, and it is the reason to give the talk at all.
 
 There are three places you can enforce a gate, and they are not equivalent.
 
-**Hide or disable the button.** The advance control is greyed out until the fields are filled. This is the
+**Hide or disable the button.** The advance control is grayed out until the fields are filled. This is the
 version most people build. It is a suggestion. Anyone who can open the underlying table can set the status
 directly and the gate never runs.
 
@@ -116,12 +116,12 @@ the form — on the item. So it holds whichever client wrote the record, includi
 grid. That is the demonstration you just gave in step 5, and it is the reason this talk is worth giving.
 
 **What it does not do.** There are no column-level permissions on that tier. So a field its earlier stage
-required can still be altered afterwards, until the record is locked at closure — and locking at closure is
+required can still be altered afterward, until the record is locked at closure — and locking at closure is
 available, through a flow that stops sharing the item. Conditions that have to read a second list are
 checked and reverted rather than refused. Those are the limits, and they are narrower than "the gates are
 advisory".
 
-**Where the paid step comes in.** Dataverse and a premium licence buy per-column, per-record,
+**Where the paid step comes in.** Dataverse and a premium license buy per-column, per-record,
 stage-conditional locking — the ability to prove a record *was not altered between stages*, rather than that
 it was complete at each stage. Say the licensing step exists and say exactly what it buys. A talk that omits
 it is selling something; a talk that overstates it is selling something else.
@@ -136,7 +136,7 @@ MIT licensed, free, no sign-up, nothing to buy and nobody to call. It is at
 `https://github.com/terimush/mistake-proofed-records-starter-kit`.
 
 If your contracts carry obligations you are unsure about, **APEX Accelerators** — U.S. Department of Defense
-funded, formerly PTACs, with a centre serving every state — and **MEP centres** provide free counselling.
+funded, formerly PTACs, with a center serving every state — and **MEP centers** provide free counselling.
 Better first calls than any vendor, and better than this talk.
 
 Close on the two checks, because they are the thing anyone can do tomorrow without building anything: pull
@@ -172,6 +172,6 @@ certification against anything.
 **"What does it cost?"** The documents are free. The build costs the time — about two working days for the
 first working gate set, which is a measured figure rather than a guess: 8.78 hours, stopwatch-timed, one
 build, against a plan that allowed 4.36 — plus an afternoon adapting the stages. Nothing else, on the
-licence most shops already hold. Per-column locking costs a premium licence, which you should price
+license most shops already hold. Per-column locking costs a premium license, which you should price
 for your own tenant rather than take from me. Do not quote a figure from the stage; licensing changes, and a
 wrong number said with confidence is worse than no number.

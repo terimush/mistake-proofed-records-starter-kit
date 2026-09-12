@@ -1,7 +1,7 @@
 # Troubleshooting and FAQ
 
-Two halves. The failures you will hit while building this, and the questions a sceptical quality manager or
-an auditor will ask — answered honestly rather than favourably.
+Two halves. The failures you will hit while building this, and the questions a skeptical quality manager or
+an auditor will ask — answered honestly rather than favorably.
 
 Route A means SharePoint lists + Power Apps + Power Automate; Route B means Dataverse. Read "Choosing your
 platform" in `docs/03-implementation-guide.md` first — several answers turn on which one you are running.
@@ -30,7 +30,7 @@ pointed at the new lists in any case.
 
 **Data you have already entered.** Two honest options. If it is test data, discard it; you were about to
 run `docs/06-validation-and-test-plan.md` against a fresh list anyway. If it is real data, export the
-personal list to Excel, create the site lists, and import — but read the note in `docs/09` *"Why this
+personal list to Excel, create the site lists, and import — but read the note in `docs/09-microsoft-lists-build.md` *"Why this
 document exists"* first: bulk-import paths are documented to behave differently from ordinary writes, so
 records that would fail validation may land anyway. Import them all at `Draft`, which every formula excuses,
 and let the users advance each one through the gate; and treat the personal-list period as unvalidated in
@@ -93,7 +93,7 @@ that resolves inside an action can still resolve to null in a trigger condition*
 parent's Id on the run that finally happened. Do not reason about which paths "should" work — two flows in
 this kit disagree about that in the same tenant, and the reason was never established.
 
-**Fix.** Isolate the guard before you theorise. Remove the trigger condition, save, make the change again,
+**Fix.** Isolate the guard before you theorize. Remove the trigger condition, save, make the change again,
 and see whether the flow runs. If it does, the condition was the fault and the body of the flow is fine.
 Now open that run's trigger output and read which keys are actually present. Write the new guard against
 keys that are always there — `Modified` and `Created` are, and `@equals(body/Modified, body/Created)` is a
@@ -179,7 +179,7 @@ inspected tomorrow.
 
 **Cause.** Almost always this is correct data displayed badly. The platform stores date/time values in UTC
 and renders them in the viewer's time zone — reliably so on SharePoint, and on Dataverse depending on the
-column's date/time behaviour, which is fixed when the column is created and awkward to change afterwards.
+column's date/time behavior, which is fixed when the column is created and awkward to change afterward.
 Where the conversion applies, a record stamped at 14:00 local shows as 18:00 or 19:00 in an
 export. That looks wrong and is not.
 
@@ -212,7 +212,7 @@ around a gate they find arbitrary far sooner than one they understand.
 
 **Fix.** Every refusal names the missing evidence in the inspector's vocabulary — *"Cannot mark inspected —
 record the quantity checked, the result, and who inspected it"* rather than a rule identifier. The messages
-in `examples/incoming-inspection-checklist.md` are written to be copied. Build the courtesy layer too: grey
+in `examples/incoming-inspection-checklist.md` are written to be copied. Build the courtesy layer too: gray
 out the advance control and show what is still needed, so a refusal is rarely a surprise.
 
 ### Records advance but the locked fields are still editable
@@ -292,7 +292,7 @@ first.
 
 **Is this validated software?**
 No. It is a documented pattern in markdown files. Nothing here has been validated for any purpose and no
-validation evidence comes with it. If your sector requires computerised-system validation, that obligation
+validation evidence comes with it. If your sector requires computerized-system validation, that obligation
 falls on what you build. See `DISCLAIMER.md` in the repository root.
 
 **What do I tell an auditor this system does?**
@@ -310,7 +310,7 @@ describe it accurately and can produce the test results from `docs/06-validation
 
 What Route A cannot do is stop a field being altered *between* stages, because there are no column-level
 permissions on that tier. So the question is: does anyone need to prove a record was not changed mid-process,
-as opposed to proving it was complete at each stage? If yes, that is a premium licence — Dataverse on the
+as opposed to proving it was complete at each stage? If yes, that is a premium license — Dataverse on the
 Microsoft stack, or any platform with server-side rules and field-level permissions. If no, there is nothing
 to buy.
 
@@ -344,15 +344,129 @@ reason, never an edit over the top of the old one.
 If you need this often, the finding is not about the software. Retrospective entry is what the distribution
 and dwell checks detect, and the failure the pattern exists to prevent.
 
+**A clause in my validation formula never seems to fire, and the formula saved without complaint.**
+Check the *values*, not the column names. Validation settings refuse to save a formula naming a column they
+cannot resolve, so a mistyped column announces itself immediately. A literal the column cannot hold —
+`Stage="Inspected"` where the choice was created as `Inpsected` — is not a resolution error and saves happily.
+The clause then evaluates false for ever, and which way the gate breaks depends on where the clause sits: an
+exemption that never matches makes the gate *tighter* than you specified, which no test looking for an improper
+save will find. Read every literal against the column's configured choices character by character, and run T20
+in `docs/06-validation-and-test-plan.md`. If you have to rename a choice value, check for stored uses first —
+existing records keep the old string, so the rename repairs the formula and breaks the data in one stroke.
+
+**A control failed, and the flow's run history shows a green tick.**
+That is what a handled failure looks like. If the flow catches its own refused write and logs it — which is what
+`docs/09-microsoft-lists-build.md` asks every flow to do — the run completes successfully, because the failure
+was handled. The run history is telling you the truth about the *flow*; it says nothing about the *control*.
+Two consequences. Read the log list, not the run history, and give that a named owner and a named day in
+`docs/05-rollout-runbook.md`. And check that your flow does more than log: when a corrective write to a shadow
+column is refused, the flow must write the record back out of the approved state in the same update, so the item
+becomes legal and visibly un-approves itself. A refusal that is logged and left is a record that still looks
+approved, and it will query clean against the shadow columns for ever.
+
+**Two of my flows write the same column and one keeps undoing the other.**
+Count the writers before you count the bugs. A flow's trigger binds to one list, so any rule that has to be
+re-evaluated when three different lists change becomes three flows — and if each of them writes the answer, the
+column is owned by whichever ran last. Nothing fails: both runs report Succeeded, neither write is refused, so
+neither is logged, and the only place the fight is visible is the item's version history. This is not a rare
+race; it happens on every edit. **One column, one writer.** Give the other flows a timestamp column to touch
+instead, and let the single writer recompute from it. `docs/09-microsoft-lists-build.md` works this through for
+`Closure_Ready`, which is where it was found.
+
+**A field in the flow designer will not let me clear or edit what is already in it.**
+It is not you. The parameter editors accept insertion and nothing else — Backspace, Delete, Ctrl+A and
+Shift+Arrow selection are all ignored, and typing always inserts at the caret. To change a value, remove the
+whole parameter and retype it: use the token chip's own **Delete** button inside the field, the per-parameter
+**Remove parameter 'X' and its value** button, or, in a condition row, the row's **More commands → Delete**. A
+removal only sticks after a real focus *and* blur — click in, type, press Tab. Two more that waste an evening:
+renames commit on **Save**, not on blur, so an expression naming an action has to be written against the
+post-save name; and a token editor mounts asynchronously, so click, wait about two seconds, then type, or the
+keystrokes vanish and the save fails on a required parameter that looks filled in.
+
+**The designer refuses to save a `Select` whose Map is an expression.**
+In text mode the Map is validated as JSON, so `@item()?['ID']` — legal for `select` in the underlying
+definition, and shown correctly in Code view the whole time — fails at save with "Enter a valid JSON", and the
+field cannot be switched back to key/value mode while it holds that value, so the action has to be deleted and
+rebuilt. Use key/value mode with a single key. The output is then `[{"id":1}]` rather than `[1]`, which is
+fine — `intersection()` compares those objects structurally.
+
+**`Grant access` will not accept a SharePoint group. It says "Enter a valid email".**
+It takes e-mail addresses and nothing else. The people picker returns *No results found* for `Visitors`, for
+`Members`, and for the full group name; switching the field to dynamic content and typing the name is refused
+on save with `Invalid parameter for 'Grant access to an item or a folder'. Error: Enter a valid email.` No
+setting changes this. Either name the individual addresses — fine for a small team, and what the reference
+build does — or drop the action and issue the grant yourself with **Send an HTTP request to SharePoint**,
+POSTing to `…/items(<id>)/roleassignments/addroleassignment(principalid=<group id>,roledefid=1073741826)`
+with the group id from `_api/web/sitegroups`. `roledefid` 1073741826 is **Read**; 1073741827 is Contribute,
+which is not what a closed record wants.
+
+**A record left `Closed` and now nobody can edit it.**
+The lock broke permission inheritance on the item and nothing put it back. Changing the stage changes the
+stage; it does not touch permissions. Check `HasUniqueRoleAssignments` on the item — if it is still true, that
+is the whole problem. The fix is to restore inheritance rather than to re-grant edit: there is no "reset
+permissions" action in the connector, so POST to `…/items(<id>)/resetroleinheritance` with **Send an HTTP
+request to SharePoint**, and put that call in the **else** branch of the same condition that locks, so it runs
+on every transition that is not into `Closed`. On an item that already inherits it is a harmless no-op.
+`docs/06-validation-and-test-plan.md` T22 is the test that would have caught this.
+
+**My OData filter has a stray space inside a quoted date and returns nothing.**
+Typing `Closed_On lt '@{formatDateTime(…)}'` into a filter field gives you a saved filter reading
+`… lt '2026-03-15T06:45:00Z '`. The editor inserts a space after an inserted token, and it lands inside the
+literal. The filter is then malformed in a way that reads as "no matching rows" rather than as an error.
+Build the whole filter as **one** expression — `@concat('Stage eq ''Closed'' and Closed_On lt ''', formatDateTime(…), '''')`
+with doubled single quotes — so the field holds a single token and there is nowhere for a stray character to
+go. Check any existing filter field that was built by typing around a token.
+
+**My archive job ran, a record is gone, and there is nothing in the log.**
+The delete's run-after is set to `FAILED` only. If the copy into the archive fails, the delete is **skipped**,
+not failed, so a `FAILED`-only run-after logs nothing and the run reports Succeeded. Set the run-after on the
+logging action to `FAILED` **and** `SKIPPED`, and word the message to say plainly that the archive copy may
+exist without the original having been removed — that is the state a half-finished run leaves behind, and it
+is what the operator has to check before re-running.
+
+**A Scope shows Succeeded but something inside it failed.**
+A Scope reports the status of its **last** action. Put a logging step at the end of a Scope, as every flow in
+this kit does, and the Scope succeeds whenever the logging succeeds — which is always. This is by design and
+it is why the log list exists, but it means **a Scope is a container, never a status**. Do not build a
+run-after on a Scope and expect it to mean "everything inside worked".
+
+**Timestamps I read from the version history are out by my UTC offset.**
+The `/items(N)/versions` endpoint returns `Created` **without** a timezone designator and `Modified` **with**
+one, in the same object: `"Created": "2026-09-11T02:58:05"` next to `"Modified": "2026-09-11T02:58:05Z"`.
+JavaScript's `new Date()` reads an undesignated string as **local** time, so anything built on `Created` is
+shifted by the reader's offset — four hours, measured, on a browser at UTC−4. Intervals between two versions
+stay correct because both ends shift together, which is what makes this expensive: the arithmetic is right
+and only the evidence is wrong, so you go to the run history at the wrong hour, find nothing, and blame the
+script. Append `Z` when the string carries no designator. `tools/check-column-writers.js` has the helper.
+
+**A PowerShell script says my file does not contain text I can see in it.**
+Windows PowerShell 5.1's `Get-Content -Raw` decodes a file that has no byte-order mark using the system ANSI
+code page rather than UTF-8. Every markdown file in this kit is UTF-8 without a BOM, and `.gitattributes`
+pins the checkout that way deliberately, so an em dash (`E2 80 94`) arrives in your variable as the three
+characters `â€"`. A pattern written against what you can see in the file will not match what PowerShell read.
+It is worse than it looks: if you then write that string back out as UTF-8, every non-ASCII character is
+**double-encoded**, and the file is quietly corrupted rather than obviously broken. Read the bytes and decode
+them yourself — `[System.IO.File]::ReadAllText($path, (New-Object System.Text.UTF8Encoding($false)))` — and,
+before trusting any pattern, assert that a character you know is in the file survived the read. PowerShell 7
+defaults to UTF-8 and does not have this problem, which is how it stays hidden.
+
+**A script in the browser console does nothing on a list page, and works on Site Contents.**
+A modern list page (`/Lists/<name>/AllItems.aspx`) registers a service worker and replaces `window.fetch` with
+a wrapper of its own — `/native code/.test(String(window.fetch))` returns **false** there and **true** on
+`/_layouts/15/viewlsts.aspx`. Requests issued from the console on that page were observed not completing at
+all: no error, no rejection, the promise simply never settles, which reads as "my script is broken" rather
+than "I am standing in the wrong place". Use `XMLHttpRequest` rather than `fetch`, and run console work from
+**Site Contents**. `tools/check-column-writers.js` does both.
+
 **Who supports this?**
 Nobody. No company, no support desk, no service level, no roadmap with dates on it. It is a document set
 released by one person in a personal capacity, in evenings, under no obligation to anyone. Issues and pull
 requests are welcome and may be answered slowly or not at all. For free help on your obligations, `README.md`
-points to APEX Accelerators and MEP centres, both publicly funded.
+points to APEX Accelerators and MEP centers, both publicly funded.
 
 **Can I use this commercially, or inside a product I sell?**
-Yes. MIT licence — see `LICENSE`. Use it commercially, modify it, ship it inside your own tooling, no
-attribution beyond the licence text. No warranty; validating what you build is your responsibility.
+Yes. MIT license — see `LICENSE`. Use it commercially, modify it, ship it inside your own tooling, no
+attribution beyond the license text. No warranty; validating what you build is your responsibility.
 
 ---
 
@@ -365,5 +479,5 @@ It cannot tell you whether your build is correct. Only build step 7 in `docs/03-
 by attempting each cheat and recording which succeeded.
 
 And it is not advice on your obligations. Nothing here interprets a standard, a contract clause or a
-flow-down requirement. Confirm those with your certification body, contracting officer or an APEX counsellor
+flow-down requirement. Confirm those with your certification body, contracting officer or an APEX counselor
 rather than any third-party summary, this one included.

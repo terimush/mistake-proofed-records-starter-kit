@@ -7,13 +7,19 @@ disclaimer someone actually reads is worth more than one they skip.
 
 ## This is documentation, not validated software
 
-The kit is a set of markdown documents describing a pattern. It contains no executable code, no installer
-and no configuration you can deploy. Anything running in your business is something you built, on a platform
-you licensed, configured by you. It has not been validated, qualified or tested against your process by
-anyone.
+The kit is a set of markdown documents describing a pattern. There is no installer and no configuration you
+can deploy. Anything running in your business is something you built, on a platform you licensed, configured
+by you. It has not been validated, qualified or tested against your process by anyone.
 
-There is no warranty of any kind. The licence text in `LICENSE` says this in the usual legal form; this page
-says it in ordinary words. The documents may contain errors. Platform behaviour described here may have
+**One file is an exception and it is worth naming rather than glossing.** `tools/check-column-writers.js` is a
+diagnostic script: you paste it into a browser console and it reads the version history of a list you already
+own and prints a report. It issues only `GET` requests, writes nothing anywhere, and becomes no part of what
+you build — delete it and your system is unchanged. It carries the same absence of warranty as everything
+else here, and you should read it before you run it, which is why it is short and commented rather than
+minified.
+
+There is no warranty of any kind. The license text in `LICENSE` says this in the usual legal form; this page
+says it in ordinary words. The documents may contain errors. Platform behavior described here may have
 changed since it was written. Standards referenced may have been revised. You are responsible for checking
 all of it against current sources before you rely on it.
 
@@ -42,19 +48,19 @@ of the four cheats your build actually blocks. That sentence is the honest descr
 
 ## If you operate under a regulated obligation
 
-If your contracts carry obligations you are not certain about — defence flow-downs, CMMC status, customer
+If your contracts carry obligations you are not certain about — defense flow-downs, CMMC status, customer
 quality clauses — do not resolve them from this kit or any other third-party summary. Free, publicly funded
 help exists for exactly this.
 
 **APEX Accelerators** are funded by the U.S. Department of Defense, were formerly known as PTACs, and provide
-free counselling to small businesses on federal contracting obligations, with a centre serving every state.
-**Manufacturing Extension Partnership (MEP) centres** do the equivalent on the manufacturing side. Either is
+free counselling to small businesses on federal contracting obligations, with a center serving every state.
+**Manufacturing Extension Partnership (MEP) centers** do the equivalent on the manufacturing side. Either is
 a better first call than a vendor, and better than this document. Your contracting officer is better still
 for what a specific contract requires of you.
 
 ## Independence
 
 This kit was written and released by Tererai Mushangwe in a personal capacity. It is not derived from,
-endorsed by, or associated with any employer, and no proprietary material of any organisation is included in
-it. All sample data is fabricated. No organisation stands behind this material, and you should not present it
+endorsed by, or associated with any employer, and no proprietary material of any organization is included in
+it. All sample data is fabricated. No organization stands behind this material, and you should not present it
 as though one does.

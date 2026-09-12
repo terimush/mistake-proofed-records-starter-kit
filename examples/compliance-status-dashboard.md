@@ -1,7 +1,7 @@
 # Worked example — compliance-status dashboard
 
-The one artefact in this kit that enforces nothing. Fabricated throughout; no real supplier, part, customer
-or organisation appears anywhere in this kit.
+The one artifact in this kit that enforces nothing. Fabricated throughout; no real supplier, part, customer
+or organization appears anywhere in this kit.
 
 ---
 
@@ -50,7 +50,7 @@ SPLIT BY record type
 Display as a simple column chart, one column per working day.
 
 **Group by creation, not by gate passage.** `Inspected_On` and its equivalents are stamped when a gate passes,
-which can be days after the record was created. Plotting those manufactures the very Friday-spike artefact
+which can be days after the record was created. Plotting those manufactures the very Friday-spike artifact
 this panel exists to detect. If you also want the gate-passage view, make it a second series and label it as
 such.
 
@@ -193,7 +193,7 @@ top of the page rather than at the bottom where dashboards usually put their cav
 
 ## What to change for your shop
 
-**Add a supplier or work-centre breakdown** to panels 3 and 4 if you have enough volume for it to mean
+**Add a supplier or work-center breakdown** to panels 3 and 4 if you have enough volume for it to mean
 anything. Below roughly thirty non-conformances a quarter it will be noise.
 
 **Add repeat-cause detection**, which is the highest-value addition to this page: group closed
@@ -216,7 +216,7 @@ refresh on every open is a good way to throttle your tenant for no benefit.
 
 **Access.** Read-only to everyone whose work appears on it, including the people whose names are on panels 4
 and 5. A dashboard about people, visible only to their managers, will be experienced as surveillance and
-will change behaviour in the direction of fewer records.
+will change behavior in the direction of fewer records.
 
 **Export.** Give yourself a dated export of the underlying query results, not just the picture. When someone
 asks in eleven months what the dashboard said in August, a screenshot is a screenshot and a dated export is

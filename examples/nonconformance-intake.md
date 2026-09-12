@@ -1,7 +1,7 @@
 # Worked example — non-conformance intake
 
 A non-conformance record that will not close without causal analysis somebody actually did. Fabricated
-throughout; no real supplier, part, customer or organisation appears anywhere in this kit.
+throughout; no real supplier, part, customer or organization appears anywhere in this kit.
 
 This is the second worked example. `examples/incoming-inspection-checklist.md` gates an inspection and
 raises a non-conformance as a consequence. This one treats the non-conformance as the record in its own
@@ -25,7 +25,7 @@ problem was fixed.
 The gate that matters here is not "did you fill in the boxes". It is **"is the analysis deep enough to be
 worth anything, and did a second person agree"**.
 
-## The process being modelled
+## The process being modeled
 
 Something is found to be wrong — by anyone, from any source. It is contained so it stops getting worse.
 The cause is worked to a depth that reaches something you can actually change. One or more corrective
@@ -33,7 +33,7 @@ actions are agreed, owned and dated. Evidence is gathered that the action worked
 Only then does the record close.
 
 ```
-Raised ──▶ Contained ──▶ Analysed ──▶ Actioned ──▶ Closed
+Raised ──▶ Contained ──▶ Analyzed ──▶ Actioned ──▶ Closed
       gate 1        gate 2       gate 3       gate 4
 ```
 
@@ -52,8 +52,8 @@ to `Nonconformance` so the record can stand alone rather than hanging off an ins
 | `Inspection` | lookup → `Inspection` | Now **optional**. Populated only when `Source = Incoming inspection`. |
 | `Quantity_Affected` | number | How many units are implicated. Gate 1 requires it; enter 0 if genuinely none. |
 | `Cause_Level_4`, `Cause_Level_5` | text | Required only when `Severity = Critical`. Gate 2 enforces that. |
-| `Stage` | choice | `Raised` · `Contained` · `Analysed` · `Actioned` · `Closed`. Read-only to users on Route B; **user-set on Route A**, where validation refuses any item illegal at the stage it claims — see `docs/09-microsoft-lists-build.md` §4. |
-| `Contained_On`, `Analysed_On`, `Actioned_On`, `Closed_On` | date/time | One per transition, each **system-set** when its gate passes. Never user-typed. |
+| `Stage` | choice | `Raised` · `Contained` · `Analyzed` · `Actioned` · `Closed`. Read-only to users on Route B; **user-set on Route A**, where validation refuses any item illegal at the stage it claims — see `docs/09-microsoft-lists-build.md` §4. |
+| `Contained_On`, `Analyzed_On`, `Actioned_On`, `Closed_On` | date/time | One per transition, each **system-set** when its gate passes. Never user-typed. |
 
 `CorrectiveAction` gains one column:
 
@@ -108,7 +108,7 @@ zero are not always distinguishable in a formula, and this gate depends on the d
 record with the field empty, then one with `0`, and see which is refused. `docs/06-validation-and-test-plan.md`
 T05 does the same test from the other direction.
 
-### `Contained` → `Analysed` · Gate 2
+### `Contained` → `Analyzed` · Gate 2
 
 This is the gate the whole example exists for.
 
@@ -125,7 +125,7 @@ IF   Severity = Critical
      REQUIRE Cause_Level_4  is not blank
          AND Cause_Level_5  is not blank
 
-ON PASS  set Analysed_On = now()
+ON PASS  set Analyzed_On = now()
          lock Cause_Level_1..5
 ```
 
@@ -149,7 +149,7 @@ instrument aimed at the specific failure of a one-word third level, and it shoul
 remove if your people find it insulting. Do not apply it to every field; a genuinely short first-level
 observation ("burr on face") is often exactly right.
 
-### `Analysed` → `Actioned` · Gate 3
+### `Analyzed` → `Actioned` · Gate 3
 
 ```
 REQUIRE  at least one CorrectiveAction exists
@@ -175,7 +175,7 @@ condition in this example is safe to write as a statement about which states are
 `docs/09-microsoft-lists-build.md` §3 recommends, and the reason those rules hold on every write path. This
 one is not, because its truth changes on its own. Write `Due >= today` into a state rule and a record at
 `Actioned` becomes retrospectively illegal the day its action falls overdue, through nobody's action: the
-next write to it is refused, or a revert flow pushes it back to `Analysed`, and it can never reach `Closed`.
+next write to it is refused, or a revert flow pushes it back to `Analyzed`, and it can never reach `Closed`.
 Evaluate it in the flow that performs the transition, and leave it out of the validation formula.
 
 ### `Actioned` → `Closed` · Gate 4
@@ -221,7 +221,7 @@ action. That ordering is impossible if the work happened as described.
 3. Causal levels entered: *"sealing face scored during transfer"* → *"parts transferred in an open tote with
    no separators"* → *"tote specification was never defined for this part after the fixture change"*.
    Each differs from the one above; the third is a system cause, which is where useful corrective action
-   lives. Gate 2 passes; the levels lock. Stage `Analysed`.
+   lives. Gate 2 passes; the levels lock. Stage `Analyzed`.
 4. One corrective action created with an owner and a due date two weeks out. Gate 3 passes. Stage
    `Actioned`.
 5. The owner marks it complete and attempts to approve it themselves. **Refused** — owner and approver must
@@ -251,7 +251,7 @@ Same split as everywhere else in this kit, and it bites harder here because this
   whether the approver's shadow email is present.** The second shape fails open, silently, for the reason
   `docs/09-microsoft-lists-build.md` §3 formula 3 sets out. Read that before you write this one. Note where the
   refusal lands: it stops the approval being *recorded*, rather than stopping the non-conformance closing
-  afterwards. That is the stronger control and the more accurate sentence.
+  afterward. That is the stronger control and the more accurate sentence.
 - **The comparisons run on shadow text columns**, because a validation formula cannot compare person columns.
   A determined grid user could edit those columns, which raises the cost of defeating the check without
   making it impossible. Say the true version.
@@ -287,7 +287,7 @@ theirs — arguing about severity mapping during an audit is a waste of everyone
 Some shops want five for major as well. Very few should go below three.
 
 **A customer-notification stage.** If you have contractual notification obligations, they belong between
-`Contained` and `Analysed`, with a gate requiring the notification reference and the date it was sent —
+`Contained` and `Analyzed`, with a gate requiring the notification reference and the date it was sent —
 system-stamped, obviously.
 
 **A disposition or scrap-value approval.** If scrapping above a threshold needs sign-off, that is a gate on

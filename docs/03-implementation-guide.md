@@ -12,7 +12,7 @@ stages to how your shop actually works, which matters more than the build.
 
 **Start on Lists.** It is included in most Microsoft 365 business subscriptions and it enforces more than its
 reputation suggests — `docs/09-microsoft-lists-build.md` is the complete build. Read "Choosing your platform"
-below first anyway, because what you can honestly claim afterwards depends on where you put the rules, and
+below first anyway, because what you can honestly claim afterward depends on where you put the rules, and
 that difference is not visible from the form.
 
 ---
@@ -20,7 +20,7 @@ that difference is not visible from the form.
 ## Choosing your platform
 
 The pattern needs three things: a table store, a forms layer, and somewhere to run a rule when a record
-changes. Two common Microsoft routes exist. **Start on Route A.** It is included in the licence you already
+changes. Two common Microsoft routes exist. **Start on Route A.** It is included in the license you already
 have and it will take you further than its reputation suggests.
 
 ### Route A — Microsoft Lists + Power Apps + Power Automate · start here
@@ -96,7 +96,7 @@ stage-conditional locking and rules that can read across tables without a revert
 ### Deciding
 
 **Start on Route A.** Not as a pilot to be thrown away — as the build. Most small manufacturers will never
-need more, and a working gated record on a licence you already own beats a better one you have not bought.
+need more, and a working gated record on a license you already own beats a better one you have not bought.
 
 **There is exactly one symptom that means you have outgrown it**, and it is worth stating precisely because
 "we should probably upgrade" is otherwise a conversation with no end. Move when you need to prove a record
@@ -104,7 +104,7 @@ need more, and a working gated record on a licence you already own beats a bette
 per-record, stage-conditional lock, and no amount of cleverness produces it on Lists.
 
 Everything else — cross-list conditions, the permission-scope ceiling, person columns in formulas — has a
-documented workaround in `docs/09-microsoft-lists-build.md`. Reach for the licence when you hit the one
+documented workaround in `docs/09-microsoft-lists-build.md`. Reach for the license when you hit the one
 thing that has none.
 
 Anything with a table store, a forms layer, server-side rules and field-level permissions will work. The
@@ -170,7 +170,7 @@ platform choice above.**
 - *Route A (Lists):* **nothing advances the record.** The user sets `Stage`, and the list's single validation
   formula refuses any item that is not legal at the stage it claims. The flows on this route are not
   transition rules; they maintain the machinery columns the formula reads, and stamp the timestamps
-  afterwards. One formula and one message per list — so the per-field message above is a Route B luxury, and
+  afterward. One formula and one message per list — so the per-field message above is a Route B luxury, and
   on Route A it lives in the canvas app or nowhere. `docs/09-microsoft-lists-build.md` §3 and §4 are the
   build, and there are nine flows in it rather than five, because a SharePoint trigger binds to one list.
 
@@ -190,7 +190,7 @@ Column security is still worth applying to `Stage` itself, which nobody should e
 On SharePoint you can only remove the fields from the form once the stage advances, which an editor can work
 around.
 
-**5 · Build the form.** Show the user which stage they are in, what the current gate needs, and grey out the
+**5 · Build the form.** Show the user which stage they are in, what the current gate needs, and gray out the
 advance control until it is satisfiable. This is courtesy, not enforcement — the rules in step 3 are the
 enforcement, and they must work even if someone bypasses this form entirely.
 
@@ -264,5 +264,5 @@ doesn't.
 
 After a month, run the two checks in `02-hard-gate-pattern.md` §5 — the distribution of created dates, and
 the dwell time between created and last-modified. They will tell you honestly whether the system is being
-used while the work happens or filled in afterwards. If it is the latter, the problem is the process design
+used while the work happens or filled in afterward. If it is the latter, the problem is the process design
 or the training, not the software, and no amount of additional gating will fix it.

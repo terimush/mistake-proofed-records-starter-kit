@@ -1,5 +1,8 @@
 # Mistake-Proofed Quality Records
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.22669744.svg)](https://doi.org/10.5281/zenodo.22669744)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Starter kit — records that can’t be skipped, on the software you already own.**
 
 A free, low-code pattern for enforceable quality records in small manufacturing. The pattern itself is what practitioners call a *hard gate*; that term is used throughout the documents.
@@ -15,7 +18,7 @@ per-seat quality-system subscription.
 
 A small manufacturer supplying a regulated customer carries substantially the same documentation and
 traceability obligations as a large one. ISO 9001 wants evidence that inspections happened, that
-non-conformances were investigated to root cause, and that records are controlled. Defence customers add
+non-conformances were investigated to root cause, and that records are controlled. Defense customers add
 requirements of their own on top.
 
 Large firms answer this with dedicated quality-management platforms. Those platforms are priced for large
@@ -42,15 +45,16 @@ documentation is written so it can be rebuilt anywhere with a forms layer and a 
 **One thing to know before you start.** You can build this on **Microsoft Lists**, on the subscription you
 almost certainly already have, and the gates will be genuinely enforced — Lists evaluates validation on the
 server when the item is saved, so a correctly written rule holds whichever client wrote the record, including
-someone typing into the grid. That is the central claim of this kit, on a standard licence.
+someone typing into the grid. That is the central claim of this kit, on a standard license.
 `docs/09-microsoft-lists-build.md` has the formulas. The kit has been built from its own instructions, by
-hand; the flows that build produced were reviewed on 7 September 2026 and then run against records for the
-first time on 8 September. Four defects were found — three of them in trigger conditions this kit published —
-and all four flows now pass their checks, with the separation-of-duties gate observed refusing a save. The
-corrections are folded back into these documents.
+hand, and the flows that build produced have been run against records in three test sessions — 8, 9 and
+11 September 2026. The first found four defects, three of them in trigger conditions this kit published. The
+last built the remaining flows and found that the **specification**, not any flow, made three of them write
+one column. All eleven flows now pass their checks, the separation-of-duties gate has been observed refusing a
+save, and the corrections are folded back into these documents.
 
 What Lists cannot do is lock one column against one user, so a field can be altered between stages until the
-record is locked at closure. Dataverse fixes that and costs a premium licence.
+record is locked at closure. Dataverse fixes that and costs a premium license.
 `docs/03-implementation-guide.md` names the single symptom that means you have outgrown Lists; until you hit
 it, the free route is the right route.
 
@@ -79,9 +83,11 @@ rather than someone who builds software.
 | `docs/05-rollout-runbook.md` | Getting from a built pilot to how the shop actually works: the first process, the parallel run and its time limit, and what to do when a gate gets routed around. |
 | `docs/06-validation-and-test-plan.md` | A test suite for finding out whether what you built does what you think it does, with the expected result stated separately for each platform. |
 | `docs/07-gate-self-test.md` | A printable thirty-minute check on a system you already run, even if it did not come from this kit. |
-| `docs/08-troubleshooting-and-faq.md` | The failures people hit while building this, and the questions a sceptical quality manager or auditor actually asks. |
-| `docs/09-microsoft-lists-build.md` | **The build, on the licence you already have.** What Lists genuinely enforces, the validation formulas gate by gate, the closure lock, and the ceiling in one table. |
+| `docs/08-troubleshooting-and-faq.md` | The failures people hit while building this, and the questions a skeptical quality manager or auditor actually asks. |
+| `docs/09-microsoft-lists-build.md` | **The build, on the license you already have.** What Lists genuinely enforces, the validation formulas gate by gate, the closure lock, and the ceiling in one table. |
 | `docs/10-canvas-app-gates.md` | Why a gate in the app is the weakest of the three, which gate belongs in which layer, what the app layer genuinely adds that the list cannot, the delegation limit that makes a counting gate silently wrong past 500 rows, and a ranked set of workarounds — separated from the popular ones that only hide the warning. |
+| `docs/11-migrating-from-1.1.md` | **Only if you built from v1.1.0 or earlier.** Five ten-minute checks that tell you whether your build is affected, then the three changes v2.0.0 requires — plus one optional rename — and what each one costs. Includes the option of not migrating, and what staying costs. |
+| `tools/check-column-writers.js` | **The one test in the suite you can run by machine.** Reads a list's version history and reports which columns a flow writes, which a person writes, and whether two flow writes ever disagreed — the failure that produces no error, no failed run and no log entry. Paste into a browser console; `node tools/check-column-writers.js --self-test` replays the reference build's real conflict and proves the detector finds it. |
 
 ### Worked examples
 
@@ -94,7 +100,7 @@ The dashboard is the exception: it has no gates and enforces nothing, by design.
 | `examples/incoming-inspection-checklist.md` | Incoming material inspection. The easiest first build. |
 | `examples/nonconformance-intake.md` | A non-conformance record that will not close without causal analysis somebody actually did. **Build this second, and only ever build this if you build one.** Highest value, harder than the inspection. |
 | `examples/production-hard-gate-checklist.md` | In-process production checks, with the condition that makes retrospective entry visible in the record, though not impossible. The hardest of the three, because it touches people paid to make parts rather than to fill in records. |
-| `examples/compliance-status-dashboard.md` | Six read-only panels. The only artefact here that enforces nothing — half of it exists to show you how your own records might be worthless. |
+| `examples/compliance-status-dashboard.md` | Six read-only panels. The only artifact here that enforces nothing — half of it exists to show you how your own records might be worthless. |
 | `examples/*.csv` | Fabricated sample records for every table, including records left mid-stage so you can see what a populated system looks like. Every shipped row is *legal* at the stage it sits at — to watch a gate refuse, create a record yourself and try to cheat, per `docs/03-implementation-guide.md` step 7. |
 
 | Reference | What it is |
@@ -132,7 +138,7 @@ says this properly and is worth the two minutes.
 
 **One more boundary, stated here because it is the one people most want to blur.** On Lists there are no
 column-level permissions. Gate conditions are still enforced — the server refuses an item that does not
-satisfy its stage — but a field its earlier stage required can be altered afterwards, until the record is
+satisfy its stage — but a field its earlier stage required can be altered afterward, until the record is
 locked at closure. A rule that needs to read a second list becomes a flag a flow maintains on the record
 itself, which validation then refuses on: the refusal is real, but what it refuses on is the flow's answer,
 so the flow's log is part of your evidence. And each list holds one formula and one message, so per-gate
@@ -145,21 +151,21 @@ the pattern is capable of.
 
 Free, publicly funded assistance exists for exactly this. **APEX Accelerators** (formerly PTACs) are funded
 by the U.S. Department of Defense and provide free counselling to small businesses on government contracting,
-including compliance obligations; there is a centre serving every state. **Manufacturing Extension
-Partnership (MEP)** centres offer similar help on the manufacturing side. If you are unsure what your
+including compliance obligations; there is a center serving every state. **Manufacturing Extension
+Partnership (MEP)** centers offer similar help on the manufacturing side. If you are unsure what your
 contracts actually require of you, those are better first calls than any vendor — including this document.
 
 Requirements and timelines change. Confirm your current obligations with your contracting officer or an
-APEX counsellor rather than relying on any third-party summary, this one included.
+APEX counselor rather than relying on any third-party summary, this one included.
 
-## Licence and contributions
+## License and contributions
 
 MIT — see `LICENSE`. Use it commercially, modify it, ship it inside your own tools, no attribution required
-beyond the licence text. If you build something better, or find something here that is wrong, an issue or a
+beyond the license text. If you build something better, or find something here that is wrong, an issue or a
 pull request is welcome.
 
 ## About
 
 Written and released by **Tererai Mushangwe**, a quality engineering practitioner in Ohio, as a contribution
 to the small-manufacturer community. Released in a personal capacity. Nothing here is derived from, endorsed
-by, or associated with any employer, and no proprietary material of any organisation is included.
+by, or associated with any employer, and no proprietary material of any organization is included.

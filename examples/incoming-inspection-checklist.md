@@ -1,11 +1,11 @@
 # Worked example — incoming material inspection
 
-A complete, concrete instance of the pattern. Fabricated throughout; no real supplier, part or organisation
+A complete, concrete instance of the pattern. Fabricated throughout; no real supplier, part or organization
 appears anywhere in this kit.
 
 ---
 
-## The process being modelled
+## The process being modeled
 
 Material arrives from a supplier. Someone checks it against the purchase requirement. If it passes, it is
 released to stores. If it fails, it is quarantined, a non-conformance is raised, the cause is worked, and a
@@ -134,7 +134,7 @@ Microsoft Lists validation formulas.
 cannot be closed without a result, an inspector, and a non-conformance reference where the result was not
 Accept" is true on both routes. "A closed inspection cannot be altered **by an ordinary user**" is true on
 both, once the closure lock is in place — say those four words, because a site owner or tenant administrator
-can still write to it and an auditor who finds that out afterwards will discount everything else you said.
+can still write to it and an auditor who finds that out afterward will discount everything else you said.
 "Nothing in the record changed between inspection and closure" is true only on Route B. Run
 `docs/06-validation-and-test-plan.md` and describe what your build actually blocks.
 
