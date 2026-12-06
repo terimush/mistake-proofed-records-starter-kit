@@ -111,3 +111,62 @@
     [].slice.call(document.querySelectorAll("[data-compare]")).forEach(compare);
   });
 })();
+
+/* Home animation: a made-up record moves along the stage bar, each gate checks it, and Gate 3 refuses the save.
+   The final frame is shown at once for visitors who prefer reduced motion. Pause and Replay are provided. No network requests. */
+(function () {
+  "use strict";
+  var NAMES = ["Draft", "Inspected", "Dispositioned", "Closed"];
+  var CH = [["Quantity checked", "Result recorded", "Named inspector"], ["Non-conformance linked to the non-Accept result"], ["Three causal levels recorded", "Action has an owner", "Approver differs from raiser and owner"]];
+  var GN = ["Quantity, result and inspector present", "A non-Accept result has a linked non-conformance", "Three causal levels, an action with an owner, a different approver"];
+  function frames() {
+    var f = [{ stage: 0, gate: -1, gp: 0, n: 0, res: null, say: "Made-up record RC-2041 is a Draft.", ms: 1500 }];
+    for (var g = 0; g < 3; g++) {
+      var c = CH[g];
+      f.push({ stage: g, gate: g, gp: g, n: 0, res: null, say: "Gate " + (g + 1) + " checks the record.", ms: 900 });
+      for (var k = 1; k <= c.length; k++) f.push({ stage: g, gate: g, gp: g, n: k, res: null, bad: g === 2 && k === 3, say: "Gate " + (g + 1) + ": " + c[k - 1] + (g === 2 && k === 3 ? " - not met." : " - present."), ms: 900 });
+      if (g < 2) {
+        f.push({ stage: g, gate: g, gp: g + 1, n: c.length, res: "pass", say: "Gate " + (g + 1) + " passed.", ms: 900 });
+        f.push({ stage: g + 1, gate: -1, gp: g + 1, n: 0, res: null, say: "RC-2041 moves to " + NAMES[g + 1] + ".", ms: 1100 });
+      } else f.push({ stage: 2, gate: 2, gp: 2, n: 3, res: "fail", bad: true, say: "Save refused at Gate 3. The record stays Dispositioned.", ms: 6000 });
+    }
+    return f;
+  }
+  function init(root) {
+    var FR = frames(), idx = 0, timer = null, paused = false, reduce = false;
+    try { reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    var $ = function (s) { return root.querySelector(s); }, $$ = function (s) { return root.querySelectorAll(s); };
+    var pp = $(".ua-pp"), rp = $(".ua-rp");
+    function render(fr) {
+      $(".ua-say").textContent = fr.say;
+      $(".ua-refuse").classList.toggle("on", fr.res === "fail");
+      var ns = $$(".ua-node"), i;
+      for (i = 0; i < 4; i++) { ns[i].className = "ua-node" + (i < fr.stage ? " done" : (i === fr.stage ? " cur" : "")); ns[i].textContent = i < fr.stage ? "\u2713" : String(i + 1); }
+      for (var g = 0; g < 3; g++) $(".ua-sb[data-b='" + g + "']").className = "ua-sb" + (g < fr.gp ? " open" : "") + (g === fr.gate && fr.res === "fail" ? " fail" : "");
+      var pos = fr.stage / 3 * 100;
+      if (fr.gate >= 0) { pos = (fr.gate * 2 + 1) / 6 * 100; if (fr.res === "pass") pos = (fr.gate * 2 + 2) / 6 * 100; if (fr.res === "fail") pos -= 4; if (fr.res === null && fr.n === 0) pos = fr.stage / 3 * 100; }
+      $(".ua-tok").style.left = pos + "%"; $(".ua-tok").className = "ua-tok" + (fr.res === "fail" ? " bump" : "");
+      $(".ua-sf").style.width = pos + "%";
+      var g2 = fr.gate >= 0 ? fr.gate : Math.min(fr.stage, 2), cp = $(".ua-cp");
+      cp.className = "ua-cp" + (fr.res === "pass" ? " pass" : fr.res === "fail" ? " fail" : "");
+      $(".ua-ct").textContent = "Gate " + (g2 + 1) + (fr.gate < 0 ? " (next)" : "") + ": " + NAMES[g2] + " to " + NAMES[g2 + 1];
+      $(".ua-cr").textContent = GN[g2];
+      var h = "";
+      for (var k = 0; k < CH[g2].length; k++) {
+        var shown = fr.gate >= 0 && k < fr.n, bad = shown && fr.bad && k === fr.n - 1 && g2 === 2;
+        h += '<li class="' + (shown ? "on " + (bad ? "no" : "ok") : "") + '"><span class="ua-mk">' + (shown ? (bad ? "\u2715" : "\u2713") : "") + "</span>" + CH[g2][k] + "</li>";
+      }
+      $(".ua-cl").innerHTML = h;
+    }
+    function show(i) { idx = i; render(FR[i]); }
+    function step() {
+      clearTimeout(timer); if (paused) return;
+      timer = setTimeout(function () { if (paused) return; if (idx < FR.length - 1) { show(idx + 1); step(); } else if (!reduce) { show(0); step(); } }, FR[idx].ms);
+    }
+    function setP(p) { paused = p; pp.textContent = p ? "Play" : "Pause"; pp.setAttribute("aria-label", p ? "Play animation" : "Pause animation"); if (!p) step(); else clearTimeout(timer); }
+    pp.addEventListener("click", function () { setP(!paused); });
+    rp.addEventListener("click", function () { paused = false; pp.textContent = "Pause"; pp.setAttribute("aria-label", "Pause animation"); show(0); step(); });
+    if (reduce) { paused = true; pp.textContent = "Play"; pp.setAttribute("aria-label", "Play animation"); show(FR.length - 1); } else { show(0); step(); }
+  }
+  document.addEventListener("DOMContentLoaded", function () { [].slice.call(document.querySelectorAll("[data-pipe]")).forEach(init); });
+})();
