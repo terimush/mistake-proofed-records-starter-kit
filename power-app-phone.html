@@ -15,13 +15,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#eceef6}
 #pa-bar .seg a{padding:7px 16px;border-radius:999px;color:#556070}
 #pa-bar .seg a.on{background:#5b5bd6;color:#fff}
 #pa-bar .dl{border:1px dashed #a0a9bd;border-radius:999px;padding:6px 12px;color:#556070;font-weight:600}
-#pa-hold{position:absolute;top:52px;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:flex-start;overflow:hidden}
-#pa-fit{transform-origin:0 0;width:390px;height:844px;background:#fff;box-shadow:0 10px 40px rgba(28,36,51,.18)}
+#pa-hold{position:fixed;top:52px;left:0;right:0;bottom:0;overflow:hidden}
+#pa-fit{position:absolute;left:0;top:0;transform-origin:0 0;width:390px;height:844px;background:#fff;box-shadow:0 10px 40px rgba(28,36,51,.18)}
+#pa-fit.fluid #root>div{width:var(--lw)!important;height:var(--lh)!important}
 @media (max-width:760px){#pa-bar .dl,#pa-bar .tag{display:none}}
 </style></head><body>
 <div id="pa-bar"><a href="app.html">&larr; The Power App: all screens</a><a href="index.html">Site home</a><span class="tag">MOCKUP: NOT THE RELEASED APP</span><a class="dl" href="get-it.html#app-download" style="font-weight:600">Download: not yet available</a>
-<div class="seg" role="group" aria-label="Screen size"><a href="power-app.html" class="" aria-current="false" data-size>Tablet</a><a href="power-app-phone.html" class="on" aria-current="true" data-size>Phone</a></div></div>
-<div id="pa-hold"><div id="pa-fit"><div id="root"></div></div></div>
+<div class="seg" role="group" aria-label="Screen size"><a href="power-app.html?size=tablet" class="" aria-current="false" data-size>Tablet</a><a href="power-app-phone.html" class="on" aria-current="true" data-size>Phone</a></div></div>
+<div id="pa-hold"><div id="pa-fit" class=""><div id="root"></div></div></div>
 <template id="tpl">
 <div style="position:relative;width:390px;height:844px;display:flex;flex-direction:column;background:#f6f7fb;overflow:hidden">
 
@@ -1470,15 +1471,27 @@ class Component extends DCLogic {
   Object.keys(ROUTES).forEach(function (k) { REV[ROUTES[k]] = k; });
   REV.record = "inspections"; REV.ncrrec = "ncr"; REV.report = null;
   var comp = window.mountDC({ root: document.getElementById("root"), template: document.getElementById("tpl"), code: document.getElementById("code").textContent });
+  var FLUID = "phone" === "tablet";
   function fit() {
     var f = document.getElementById("pa-fit"), hold = document.getElementById("pa-hold");
-    var k = Math.min(1, window.innerWidth / W, (window.innerHeight - 52) / H);
-    f.style.transform = "scale(" + k + ")"; hold.style.alignItems = "flex-start";
-    f.style.marginRight = (-(W - W * k)) + "px"; f.style.marginBottom = (-(H - H * k)) + "px";
-    f.style.position = "relative";
-    hold.style.paddingLeft = "0";
+    var aw = hold.clientWidth, ah = hold.clientHeight, k, lw = W, lh = H;
+    if (FLUID) {
+      /* the layout is made wider or taller to match the window, so it fills any shape of screen */
+      if (aw / ah > W / H) { k = ah / H; lw = aw / k; } else { k = aw / W; lh = ah / k; }
+      k = Math.max(0.2, k);
+      f.style.width = lw + "px"; f.style.height = lh + "px";
+      f.style.setProperty("--lw", lw + "px"); f.style.setProperty("--lh", lh + "px");
+      f.style.transform = "scale(" + k + ")"; f.style.left = "0px"; f.style.top = "0px";
+      return;
+    }
+    k = Math.max(0.2, Math.min(aw / W, ah / H));
+    f.style.transform = "scale(" + k + ")";
+    f.style.left = Math.max(0, (aw - W * k) / 2) + "px";
+    f.style.top = Math.max(0, (ah - H * k) / 2) + "px";
   }
-  fit(); window.addEventListener("resize", fit);
+  fit(); window.addEventListener("resize", fit); window.addEventListener("orientationchange", function () { setTimeout(fit, 200); });
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", fit);
+  if ("phone" === "tablet" && window.innerWidth < 700 && !/size=tablet/.test(location.search)) { location.replace("power-app-phone.html" + location.hash); return; }
   function name() { var s = comp.A && comp.A.screen; return REV[s] || null; }
   function fromHash() { var h = (location.hash || "").replace("#", ""); return ROUTES[h] || null; }
   var first = fromHash(); if (first && first !== comp.A.screen) comp.go(first);
