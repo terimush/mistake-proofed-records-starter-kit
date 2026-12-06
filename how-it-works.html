@@ -36,16 +36,7 @@
 
 <h2>A gate</h2>
 <p>A record moves through stages. Between stages sits a gate: a condition that must be true first.</p>
-<div class="stages" role="group" aria-label="Four stages with a gate between each pair">
-<div class="stage">Draft</div><div class="gate"><strong>Gate 1</strong><span>Quantity, result and inspector present</span></div>
-<div class="stage">Inspected</div><div class="gate"><strong>Gate 2</strong><span>A non-Accept result has a linked non-conformance</span></div>
-<div class="stage">Dispositioned</div><div class="gate"><strong>Gate 3</strong><span>Three causal levels, an action with an owner, a different approver</span></div>
-<div class="stage">Closed</div></div>
-<ul>
-<li><strong>Gate 1:</strong> quantity checked is present and not above quantity received; a result is chosen; an inspector is named.</li>
-<li><strong>Gate 2:</strong> if the result is not Accept, a linked non-conformance record exists.</li>
-<li><strong>Gate 3:</strong> a linked non-conformance has at least three causal levels, a corrective action with an owner and due date, and an approver who differs from the person who raised it.</li>
-</ul>
+<ol class="gc-grid" aria-label="Three gates, between four stages: Draft, Inspected, Dispositioned, Closed"><li class="gc-card"><div class="gc-n" aria-hidden="true">1</div><div class="gc-m" aria-hidden="true"><div class="gc-bar"><i class="c"></i><i class=""></i><i class=""></i><i class=""></i></div><div class="gc-ends"><span>Draft</span><span>Inspected</span></div></div><h3>Gate 1</h3><p class="gc-short">Quantity, result and inspector present</p><p>Quantity checked is present and not above quantity received; a result is chosen; an inspector is named.</p></li><li class="gc-card"><div class="gc-n" aria-hidden="true">2</div><div class="gc-m" aria-hidden="true"><div class="gc-bar"><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i></div><div class="gc-ends"><span>Inspected</span><span>Dispositioned</span></div></div><h3>Gate 2</h3><p class="gc-short">A non-Accept result has a linked non-conformance</p><p>If the result is not Accept, a linked non-conformance record exists.</p></li><li class="gc-card"><div class="gc-n" aria-hidden="true">3</div><div class="gc-m" aria-hidden="true"><div class="gc-bar"><i class="d"></i><i class="d"></i><i class="c"></i><i class=""></i></div><div class="gc-ends"><span>Dispositioned</span><span>Closed</span></div></div><h3>Gate 3</h3><p class="gc-short">Three causal levels, an action with an owner, a different approver</p><p>A linked non-conformance has at least three causal levels, a corrective action with an owner and due date, and an approver who differs from the person who raised it.</p></li></ol>
 <p>This is the pattern in plain form (<a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/docs/02-hard-gate-pattern.md">docs/02</a>). The exact Microsoft Lists formulas are in <a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/docs/09-microsoft-lists-build.md">docs/09</a>, section 3, and differ in detail.</p>
 
 <h2>Three tables</h2>

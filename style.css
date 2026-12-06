@@ -385,3 +385,12 @@ button#save{background:var(--btn);color:var(--onbtn);font-weight:700}
 .ua-ctl{display:flex;gap:.6rem;margin-top:1rem}.ua-ctl button{font:inherit;font-weight:700;font-size:.9rem;padding:.5rem 1.1rem;border-radius:999px;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer;min-height:2.75rem}
 .ua-ctl button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 @media (max-width:40rem){.ua-lab{font-size:.74rem}}
+
+/* How it works: three gate cards */
+.gc-grid{list-style:none;margin:1.4rem 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.gc-card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:1.4rem;box-shadow:0 18px 44px var(--shB);display:flex;flex-direction:column;gap:.7rem}
+.gc-n{font-size:3.2rem;font-weight:800;line-height:1;color:var(--accsoft2);-webkit-text-stroke:2px var(--btn)}
+.gc-bar{display:flex;gap:6px}.gc-bar i{flex:1;height:8px;border-radius:99px;background:var(--panel2)}.gc-bar i.d{background:var(--ok)}.gc-bar i.c{background:var(--btn)}
+.gc-ends{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;color:var(--muted)}
+.gc-card h3{margin:0;font-size:1.15rem}.gc-card p{margin:0;font-size:.95rem}.gc-card .gc-short{color:var(--acc2);font-weight:700}
+@media (max-width:50rem){.gc-grid{grid-template-columns:1fr}}
