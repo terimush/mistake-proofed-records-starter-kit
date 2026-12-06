@@ -47,6 +47,11 @@ is a better experience and a clearer refusal message. `docs/10-canvas-app-gates.
 
 **Front end.** The screen a person actually uses. Could be the built-in list form, could be a canvas app.
 
+**Settings list and settings log.** In the worked canvas app, a **settings list** holds the few values an
+administrator may change without opening Studio (a label, a web address), and a **settings log** records each change
+with the old value, the new value and a reason. Neither holds anything a gate reads. Who may change a setting is
+decided by SharePoint permission on those lists, not by the page. `docs/13-app-settings-and-admin.md` covers both.
+
 **Power Automate / flow.** Power Automate is the tool for building automations. A **flow** is one automation:
 *when this happens, do these things.* This kit uses flows to fill in columns a validation formula cannot reach
 by itself, to stamp timestamps, and to lock a record at closure.

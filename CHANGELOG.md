@@ -9,7 +9,14 @@ All notable changes to this kit are recorded here. The format follows
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- **`docs/13-app-settings-and-admin.md`** — what a canvas app's admin pages may let an administrator change without
+  Studio and what never belongs on a settings page, how to change each protected item (stage names, choice values,
+  causal depth, who may approve, required columns, validation, permissions, flows) deliberately, how a settings change
+  and its restore are logged, and why who may change a setting is a SharePoint permission on the settings lists and not
+  a page. It describes one worked build made and tested by one person in one tenant; the app package is not in the
+  repository, and the document says so, with a tested / not-tested table.
 
 ---
 
