@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get it | Mistake-Proofed Quality Records</title>
+<meta name="description" content="A free, low-code pattern for quality records that cannot advance without the evidence each stage requires. MIT licensed.">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topnav"><div class="topnav-in">
+<a class="brand" href="index.html"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="12" class="mark-bg"></rect><path d="M10 18.5l5.5 5.5L26 12.5" class="mark-fg" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Mistake-Proofed Quality Records</span></a>
+<nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="see-it.html">See it</a></li><li><a href="get-it.html" aria-current="page">Get it</a></li><li><a href="tested.html">What has been tested</a></li><li><a href="reviewers.html">For reviewers</a></li><li><a href="about.html">About and contact</a></li><li><a href="whats-new.html">What’s new</a></li></ul></nav>
+<button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span id="theme-label">Switch to dark theme</span></button>
+</div></header>
+<main id="main">
+
+<h1>Get it</h1>
+<section class="show mini" data-carousel data-interval="7000" aria-roledescription="carousel" aria-label="Facets of this page">
+<div class="slide-item" data-label="What you need" role="group" aria-roledescription="slide" aria-label="1 of 3"><div class="stext"><h2>What you need</h2><p>A Microsoft 365 subscription that includes Lists, and a SharePoint site. No premium license for the Lists route.</p><div class="srcline">Source: START-HERE.md</div></div></div>
+<div class="slide-item" data-label="What it took" role="group" aria-roledescription="slide" aria-label="2 of 3"><div class="stext"><h2>What it took</h2><p>The working Gate 1 set took 8.78 hours against 4.36 planned. Timed and self-reported, on one build.</p><div class="srcline">Source: docs/09, section 4</div></div></div>
+<div class="slide-item" data-label="Releases and archive records" role="group" aria-roledescription="slide" aria-label="3 of 3"><div class="stext"><h2>Releases and archive records</h2><p>Version 2.0.0 and 1.1.0, each with a DOI on Zenodo, and a concept DOI that always points to the latest.</p><div class="srcline">Source: CITATION.cff; Zenodo records</div></div></div>
+</section>
+
+
+<h2>What you need</h2>
+<p>A Microsoft 365 subscription that includes Lists. The Lists route needs no premium license. Dataverse is the paid upgrade, and you do not need it to start. Create the lists on a SharePoint site, not under “My lists”: personal lists have no Validation settings.</p>
+
+<h2>How long it took</h2>
+<p>The working Gate 1 set took 8.78 hours, stopwatch-timed and self-reported, on one build. The plan had allowed 4.36 hours. The three validation formulas took 211 minutes of that, against 31 planned. The build was three lists, three formulas and four flows. It is one person’s build, not the cost of everything in the kit. Source: <a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/docs/09-microsoft-lists-build.md">docs/09</a>, section 4.</p>
+
+<figure class="chart"><figcaption>Whole Gate 1 build, hours</figcaption><div class="bar"><span class="bl">Planned</span><span class="track"><span class="fill plan" style="width:49.7%"></span></span><span class="bv">4.36 h</span></div><div class="bar"><span class="bl">Actual</span><span class="track"><span class="fill act" style="width:100.0%"></span></span><span class="bv">8.78 h</span></div><figcaption class="gap">The three validation formulas, minutes</figcaption><div class="bar"><span class="bl">Planned</span><span class="track"><span class="fill plan" style="width:14.7%"></span></span><span class="bv">31 min</span></div><div class="bar"><span class="bl">Actual</span><span class="track"><span class="fill act" style="width:100.0%"></span></span><span class="bv">211 min</span></div><p class="src">Source: docs/09, section 4. One person’s build. One build is one data point.</p></figure>
+
+<h2>The thirty-minute path</h2>
+<ol>
+<li>Ask: do your records live in a system that stamps its own dates? If not, you already have your answer, and there is nothing to run.</li>
+<li>If so, run the distribution check and the dwell check (<a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/docs/07-gate-self-test.md">docs/07</a>).</li>
+<li>Build incoming inspection, on Lists. Check beforehand whether you can create a SharePoint team site.</li>
+</ol>
+<p>Full guide: <a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/START-HERE.md">START-HERE.md</a>.</p>
+
+<h2>Who it does not suit</h2>
+<p>Anyone who needs to prove a record was not altered between stages, who needs certification, or who needs a supported product. See <a href="tested.html">What has been tested</a>.</p>
+
+<h2>Releases and DOIs</h2>
+<table>
+<caption>Releases and their archive records</caption>
+<thead><tr><th scope="col">Release</th><th scope="col">Tag date</th><th scope="col">DOI</th><th scope="col">Zenodo record dated</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://github.com/terimush/mistake-proofed-records-starter-kit/releases/tag/v2.0.0">v2.0.0</a></th><td>12 September 2026</td><td><a href="https://doi.org/10.5281/zenodo.22730370">10.5281/zenodo.22730370</a></td><td>13 September 2026</td></tr>
+<tr><th scope="row"><a href="https://github.com/terimush/mistake-proofed-records-starter-kit/releases/tag/v1.1.0">v1.1.0</a></th><td>9 September 2026</td><td><a href="https://doi.org/10.5281/zenodo.22669745">10.5281/zenodo.22669745</a></td><td>9 September 2026</td></tr>
+<tr><th scope="row">All versions</th><td></td><td><a href="https://doi.org/10.5281/zenodo.22669744">10.5281/zenodo.22669744</a></td><td></td></tr>
+</tbody></table>
+<p>A version DOI points to one exact release. The “all versions” (concept) DOI points to the kit across all releases and will move to the newest one. Both records are listed on Zenodo as a technical note.</p>
+<p>Changes between releases: <a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/CHANGELOG.md">CHANGELOG.md</a>. If you built from v1.1.0 or earlier: <a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/docs/11-migrating-from-1.1.md">docs/11</a>.</p>
+
+<h2>Licence</h2>
+<p>MIT. Use it commercially, modify it, ship it inside your own tools. See the <a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/LICENSE">licence text</a> and the <a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/DISCLAIMER.md">disclaimer</a>.</p>
+
+</main>
+<footer>
+<p>Written and released by Tererai Mushangwe in a personal capacity. MIT licence.
+Kit version 2.0.0, released 12 September 2026. This site first published 6 December 2026.
+<a href="https://github.com/terimush/mistake-proofed-records-starter-kit">Repository</a>.</p>
+</footer>
+<script src="motion.js" defer></script>
+</body>
+</html>

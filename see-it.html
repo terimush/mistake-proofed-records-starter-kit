@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>See it | Mistake-Proofed Quality Records</title>
+<meta name="description" content="A free, low-code pattern for quality records that cannot advance without the evidence each stage requires. MIT licensed.">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topnav"><div class="topnav-in">
+<a class="brand" href="index.html"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="12" class="mark-bg"></rect><path d="M10 18.5l5.5 5.5L26 12.5" class="mark-fg" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Mistake-Proofed Quality Records</span></a>
+<nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="see-it.html" aria-current="page">See it</a></li><li><a href="get-it.html">Get it</a></li><li><a href="tested.html">What has been tested</a></li><li><a href="reviewers.html">For reviewers</a></li><li><a href="about.html">About and contact</a></li><li><a href="whats-new.html">What’s new</a></li></ul></nav>
+<button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span id="theme-label">Switch to dark theme</span></button>
+</div></header>
+<main id="main">
+
+<h1>See it</h1>
+<section class="show mini" data-carousel data-interval="7000" aria-roledescription="carousel" aria-label="Facets of this page">
+<div class="slide-item" data-label="A recorded refusal" role="group" aria-roledescription="slide" aria-label="1 of 3"><div class="stext"><h2>A recorded refusal</h2><p>On the reference build, a self-approved corrective action was refused with the list’s own message. Changing only the approver let the same save through.</p><div class="srcline">Source: docs/02, section 5</div></div></div>
+<div class="slide-item" data-label="Try the rule" role="group" aria-roledescription="slide" aria-label="2 of 3"><div class="stext"><h2>Try the rule</h2><p>A small demonstration below runs one list’s rule on an invented record. Change the stage and the fields and press Save.</p><div class="srcline">Source: docs/09, Formula 1</div></div></div>
+<div class="slide-item" data-label="What the demo is not" role="group" aria-roledescription="slide" aria-label="3 of 3"><div class="stext"><h2>What the demo is not</h2><p>It is written for this page. It is not the kit, it models one rule in simplified form, and nothing is saved.</p><div class="srcline">Source: This page</div></div></div>
+</section>
+
+
+<h2>The refusal the kit has recorded</h2>
+<p>On the kit’s reference build, the approver of a corrective action was set to the same person as its owner, and the action was then marked approved. The list refused the save and showed this message:</p>
+<blockquote><p>An approved corrective action needs the owner, raiser and approver e-mails all present, and the approver must differ from both the raiser and the owner.</p></blockquote>
+<p>To tie the refusal to one rule, the same record was then saved with the approver changed to a third person and nothing else. That save succeeded. Source: <a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/docs/02-hard-gate-pattern.md">docs/02</a>, section 5.</p>
+<p>All sample data in the kit is fabricated.</p>
+
+<h2>Screenshots</h2>
+<p>Screenshots of the reference build are not yet on this page. They will be added with a dated note in <a href="whats-new.html">What’s new</a>.</p>
+
+<h2 id="demo-h">Try the rule</h2>
+<p class="notice"><strong>A demonstration of the rule, written for this page. It is not the kit, and nothing here is saved.</strong></p>
+<p>This models only the Inspection list rule (Formula 1 in <a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/docs/09-microsoft-lists-build.md">docs/09</a>, section 3), in simplified form, on an invented record. Pick a stage, fill in the fields and press Save.</p>
+
+<form id="demo" aria-labelledby="demo-h" novalidate>
+<p class="record">Invented record: Supplier Nine, BRACKET-A1, RC-2041.</p>
+<div class="grid">
+<label for="stage">Stage</label>
+<select id="stage"><option>Draft</option><option>Inspected</option><option>Dispositioned</option><option>Closed</option></select>
+
+<label for="qr">Quantity received</label>
+<input id="qr" type="number" value="100" min="0">
+
+<label for="qc">Quantity checked</label>
+<input id="qc" type="number" min="0">
+
+<label for="result">Result</label>
+<select id="result"><option value=""></option><option>Accept</option><option>Reject</option><option>Use-as-is</option><option>Rework</option></select>
+
+<label for="insp">Inspector</label>
+<input id="insp" type="text" placeholder="e.g. Person A">
+
+<label for="nc">Non-conformance reference</label>
+<input id="nc" type="text" placeholder="e.g. NC-0001">
+
+<label for="cr">Closure flag</label>
+<span><input id="cr" type="checkbox"> <span class="small">Yes. In the kit a flow sets this and the rule reads it. Here you set it by hand.</span></span>
+</div>
+<p class="buttons">
+<button type="button" id="save">Save</button>
+<button type="button" id="preset">Load: a rejected record at Dispositioned</button>
+<button type="button" id="reset">Reset</button>
+</p>
+<div id="out" role="status" aria-live="polite" tabindex="-1"></div>
+</form>
+
+<h3>A change the kit cannot stop</h3>
+<p>Press <em>Load: a rejected record at Dispositioned</em>, then change Result to Accept and Stage to Closed, and Save. The demo allows it. So does Microsoft Lists, because validation cannot see a field’s previous value. The record then closes as an accepted receipt, without the closure evidence a rejection would need. This is one of the limits listed on <a href="tested.html">What has been tested</a>.</p>
+
+<h3>What the demo does not model</h3>
+<p>The other two lists’ rules, flows, permissions, the closure lock and the helper columns. It makes no network requests and stores nothing.</p>
+<p class="notice"><strong>A demonstration of the rule, written for this page. It is not the kit, and nothing here is saved.</strong></p>
+
+<h2>The Power Apps interface</h2>
+<p>The Power Apps interface is not yet released.</p>
+
+</main>
+<footer>
+<p>Written and released by Tererai Mushangwe in a personal capacity. MIT licence.
+Kit version 2.0.0, released 12 September 2026. This site first published 6 December 2026.
+<a href="https://github.com/terimush/mistake-proofed-records-starter-kit">Repository</a>.</p>
+</footer>
+<script src="motion.js" defer></script>
+<script src="demo.js"></script>
+</body>
+</html>

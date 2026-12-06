@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works | Mistake-Proofed Quality Records</title>
+<meta name="description" content="A free, low-code pattern for quality records that cannot advance without the evidence each stage requires. MIT licensed.">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topnav"><div class="topnav-in">
+<a class="brand" href="index.html"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="12" class="mark-bg"></rect><path d="M10 18.5l5.5 5.5L26 12.5" class="mark-fg" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Mistake-Proofed Quality Records</span></a>
+<nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="how-it-works.html" aria-current="page">How it works</a></li><li><a href="see-it.html">See it</a></li><li><a href="get-it.html">Get it</a></li><li><a href="tested.html">What has been tested</a></li><li><a href="reviewers.html">For reviewers</a></li><li><a href="about.html">About and contact</a></li><li><a href="whats-new.html">What’s new</a></li></ul></nav>
+<button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span id="theme-label">Switch to dark theme</span></button>
+</div></header>
+<main id="main">
+
+<h1>How it works</h1>
+<section class="show mini" data-carousel data-interval="7000" aria-roledescription="carousel" aria-label="Facets of this page">
+<div class="slide-item" data-label="A gate" role="group" aria-roledescription="slide" aria-label="1 of 3"><div class="stext"><h2>A gate</h2><p>A condition that must hold before a record moves on. Four stages, three gates, each written as a plain condition over the record’s own fields.</p><div class="srcline">Source: docs/02, section 1</div></div></div>
+<div class="slide-item" data-label="Where the rule lives" role="group" aria-roledescription="slide" aria-label="2 of 3"><div class="stext"><h2>Where the rule lives</h2><p>Four layers, strongest first: permissions, list validation, flows, then the app. Put every gate as low as it will go.</p><div class="srcline">Source: docs/10, section 2</div></div></div>
+<div class="slide-item" data-label="Every door, one rule" role="group" aria-roledescription="slide" aria-label="3 of 3"><div class="stext"><h2>Every door, one rule</h2><p>The form, the grid, an import, another app and the API all reach the same list. The rule has to live where they all arrive.</p><div class="srcline">Source: docs/09, section 1</div></div></div>
+</section>
+<section class="show pipe" aria-label="Animation: a made-up record travels the stages and is refused at a gate">
+<div class="eyebrow">A record travels. A gate decides.</div>
+<div class="ptrack"><div class="pstage">Draft</div><div class="pgate"><span>G1</span></div><div class="pstage">Inspected</div><div class="pgate"><span>G2</span></div><div class="pstage">Dispositioned</div><div class="pgate"><span>G3</span></div><div class="pstage">Closed</div><div class="token" aria-hidden="true">RC-2041</div></div>
+<div class="refuse"><strong>Save refused at Gate 3.</strong> An approved corrective action needs the owner, raiser and approver e-mails all present, and the approver must differ from both the raiser and the owner.</div>
+<p class="cap">Animation of a made-up record. The refusal wording is the kit’s own (docs/02, section 5).</p>
+<div class="sky" aria-hidden="true"><i style="height:30px"></i><i style="height:54px"></i><i style="height:40px"></i><i style="height:78px"></i><i style="height:48px"></i><i style="height:64px"></i><i style="height:34px"></i><i style="height:90px"></i><i style="height:56px"></i><i style="height:42px"></i><i style="height:72px"></i><i style="height:38px"></i><i style="height:60px"></i><i style="height:50px"></i><i style="height:82px"></i><i style="height:40px"></i></div>
+</section>
+
+
+<h2>A gate</h2>
+<p>A record moves through stages. Between stages sits a gate: a condition that must be true first.</p>
+<div class="stages" role="group" aria-label="Four stages with a gate between each pair">
+<div class="stage">Draft</div><div class="gate"><strong>Gate 1</strong><span>Quantity, result and inspector present</span></div>
+<div class="stage">Inspected</div><div class="gate"><strong>Gate 2</strong><span>A non-Accept result has a linked non-conformance</span></div>
+<div class="stage">Dispositioned</div><div class="gate"><strong>Gate 3</strong><span>Three causal levels, an action with an owner, a different approver</span></div>
+<div class="stage">Closed</div></div>
+<ul>
+<li><strong>Gate 1:</strong> quantity checked is present and not above quantity received; a result is chosen; an inspector is named.</li>
+<li><strong>Gate 2:</strong> if the result is not Accept, a linked non-conformance record exists.</li>
+<li><strong>Gate 3:</strong> a linked non-conformance has at least three causal levels, a corrective action with an owner and due date, and an approver who differs from the person who raised it.</li>
+</ul>
+<p>This is the pattern in plain form (<a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/docs/02-hard-gate-pattern.md">docs/02</a>). The exact Microsoft Lists formulas are in <a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/docs/09-microsoft-lists-build.md">docs/09</a>, section 3, and differ in detail.</p>
+
+<h2>Three tables</h2>
+<p>Inspection, Nonconformance and CorrectiveAction (<a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/docs/01-data-model.md">docs/01</a>).</p>
+
+<h2>Where the rule lives</h2>
+<p>There are four layers. Put every gate as low as it will go (<a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/docs/10-canvas-app-gates.md">docs/10</a>, section 2).</p>
+<ol class="layers" aria-label="Four layers, strongest first">
+<li class="l1"><span class="n">1</span><span><strong>Permissions</strong>Who can write at all, and the lock at closure.</span></li>
+<li class="l2"><span class="n">2</span><span><strong>List validation</strong>Conditions over one record, checked by the server on save.</span></li>
+<li class="l3"><span class="n">3</span><span><strong>Flows</strong>Conditions across lists, and elevated writes.</span></li>
+<li class="l4"><span class="n">4</span><span><strong>The app</strong>The experience of the gate. Never the sole copy of a rule that matters.</span></li>
+</ol>
+
+<h2>A disabled button is not a control</h2>
+<div class="cols">
+<div class="card no"><h3>A greyed-out button</h3><p>Anyone who can open the underlying table can change the status directly, and the gate never runs. A gate that lives only in an app is this weakest kind, by default.</p></div>
+<div class="card ok"><h3>A rule checked on save</h3><p>Lists checks validation on the server when the item is saved. A correctly written rule holds whichever client wrote the record, including someone typing into the grid.</p></div>
+</div>
+
+<h2>Every door leads to the same rule</h2>
+<p>A record can be written through the form, the grid, an import, another app, a flow or the API. The rule has to live where all of them arrive.</p>
+<figure class="fig"><div class="flowrow"><div class="fcol "><div class="box ">The form</div><div class="box ">The grid view</div><div class="box ">An import</div><div class="box ">Another app, a flow or the API</div></div><div class="arr" aria-hidden="true">&rarr;</div><div class="fcol "><div class="box dark">The list&rsquo;s validation rule<span class="sub">Checked on the server when the item is saved</span></div></div><div class="arr" aria-hidden="true">&rarr;</div><div class="fcol "><div class="box bad">Illegal save: refused<span class="sub">The list shows its message. Nothing is saved.</span></div><div class="box ok">Legal save: accepted<span class="sub">The item is saved.</span></div></div></div><figcaption>Every way in reaches the same rule, so the rule holds whichever client wrote the record. A rule that lives only in a screen is on one door only. Source: docs/09, section 1; docs/10, section 1.</figcaption></figure>
+
+<h2>On Microsoft Lists</h2>
+<p>Lists checks validation on the server when the item is saved. A correctly written rule therefore holds whichever client wrote the record, including someone typing into the grid. That has limits, which are stated on <a href="tested.html">What has been tested</a>.</p>
+
+<h2>What happens on a save</h2>
+<p>Two things happen, in order. The list judges the item. Then a flow tidies the copies the next judgment needs.</p>
+<figure class="fig"><div class="flowrow"><div class="fcol "><div class="box ">1. A person saves the item</div></div><div class="arr" aria-hidden="true">&rarr;</div><div class="fcol "><div class="box dark">2. The list checks its validation formula<span class="sub">On the server</span></div></div><div class="arr" aria-hidden="true">&rarr;</div><div class="fcol "><div class="box bad">Refused<span class="sub">The user sees the message. Nothing is saved.</span></div><div class="box ok">Accepted<span class="sub">The item is saved.</span></div></div><div class="arr" aria-hidden="true">&rarr;</div><div class="fcol "><div class="box ">3. A flow copies each person&rsquo;s e-mail into a helper column<span class="sub">After the save, not before</span></div></div><div class="arr" aria-hidden="true">&rarr;</div><div class="fcol "><div class="box ">4. The next save can be judged against the copy</div></div></div><figcaption>The copy is written after the save, so it is briefly blank. That is why a stage change and the person it depends on take two saves on Lists, and why no rule may be satisfied by a helper column being empty. Source: docs/09, sections 2 and 3.</figcaption></figure>
+
+<h2>Corrections, not overwrites</h2>
+<p>Once a record closes, it is not edited in place.</p>
+<figure class="fig"><div class="flowrow"><div class="fcol "><div class="box ">A closed record<span class="sub">Locked at closure. It stays as it was.</span></div></div><div class="arr" aria-hidden="true">&rarr;</div><div class="fcol "><div class="box soft">A new record, with a reason<span class="sub">Linked to the original</span></div></div><div class="arr" aria-hidden="true">&rarr;</div><div class="fcol "><div class="box dark">The same gates apply<span class="sub">Draft to Closed</span></div></div><div class="arr" aria-hidden="true">&rarr;</div><div class="fcol "><div class="box ok">Both records are kept<span class="sub">The history shows what changed and why</span></div></div></div><figcaption>A genuine correction is a new versioned record with a reason, not an overwrite. Source: docs/02, section 3.</figcaption></figure>
+
+<h2>Dedicated platforms</h2>
+<p>Large firms answer these duties with dedicated quality-management platforms. Those platforms are priced for large firms. This kit makes no claim to match what they do.</p>
+
+</main>
+<footer>
+<p>Written and released by Tererai Mushangwe in a personal capacity. MIT licence.
+Kit version 2.0.0, released 12 September 2026. This site first published 6 December 2026.
+<a href="https://github.com/terimush/mistake-proofed-records-starter-kit">Repository</a>.</p>
+</footer>
+<script src="motion.js" defer></script>
+</body>
+</html>

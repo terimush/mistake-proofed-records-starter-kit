@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For reviewers | Mistake-Proofed Quality Records</title>
+<meta name="description" content="A free, low-code pattern for quality records that cannot advance without the evidence each stage requires. MIT licensed.">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topnav"><div class="topnav-in">
+<a class="brand" href="index.html"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="12" class="mark-bg"></rect><path d="M10 18.5l5.5 5.5L26 12.5" class="mark-fg" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Mistake-Proofed Quality Records</span></a>
+<nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="see-it.html">See it</a></li><li><a href="get-it.html">Get it</a></li><li><a href="tested.html">What has been tested</a></li><li><a href="reviewers.html" aria-current="page">For reviewers</a></li><li><a href="about.html">About and contact</a></li><li><a href="whats-new.html">What’s new</a></li></ul></nav>
+<button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span id="theme-label">Switch to dark theme</span></button>
+</div></header>
+<main id="main">
+
+<h1>For reviewers</h1>
+<section class="show mini" data-carousel data-interval="7000" aria-roledescription="carousel" aria-label="Facets of this page">
+<div class="slide-item" data-label="Thirty minutes" role="group" aria-roledescription="slide" aria-label="1 of 3"><div class="stext"><h2>Thirty minutes</h2><p>Read the pattern, read the ceiling and the auditor sentence, look at the refusals, and optionally run the self-test.</p><div class="srcline">Source: START-HERE.md; docs/07</div></div></div>
+<div class="slide-item" data-label="Questions, not answers" role="group" aria-roledescription="slide" aria-label="2 of 3"><div class="stext"><h2>Questions, not answers</h2><p>Does the rule hold if someone bypasses the form? What can still change after a stage passes? Where would it not fit?</p><div class="srcline">Source: This page</div></div></div>
+<div class="slide-item" data-label="What has not been done" role="group" aria-roledescription="slide" aria-label="3 of 3"><div class="stext"><h2>What has not been done</h2><p>No installation by anyone other than the author is recorded, and no organization is using it.</p><div class="srcline">Source: This site</div></div></div>
+</section>
+
+
+<h2>What this is, in four lines</h2>
+<p>A free, MIT-licensed pattern for inspection and non-conformance records that cannot advance without the evidence each stage requires.<br>
+Written by Tererai Mushangwe, a quality engineering practitioner in Ohio.<br>
+Released in a personal capacity.<br>
+Version 2.0.0, 12 September 2026.</p>
+
+<h2>A thirty-minute path</h2>
+<ol>
+<li>Read <a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/docs/02-hard-gate-pattern.md">docs/02-hard-gate-pattern.md</a> (about 15 minutes).</li>
+<li>Read the ceiling and the auditor sentence: <a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/docs/09-microsoft-lists-build.md">docs/09</a>, sections 5 and 6.</li>
+<li>Look at the <a href="see-it.html">refusal and the demonstration</a>.</li>
+<li>Optional: apply <a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/docs/07-gate-self-test.md">docs/07-gate-self-test.md</a> to any system you already run. It does not need this kit.</li>
+<li>Optional: run the self-test of the diagnostic script, <code>node tools/check-column-writers.js --self-test</code>.</li>
+</ol>
+
+<h2>Things worth checking for yourself</h2>
+<ul>
+<li>Does the rule hold if someone bypasses the form?</li>
+<li>What can still be changed after a stage passes?</li>
+<li>What would this cost you to build and keep running?</li>
+<li>Where would it not fit your operation?</li>
+<li>What is missing?</li>
+</ul>
+
+<h2>What has not been done</h2>
+<ul>
+<li>No installation by anyone other than the author is recorded.</li>
+<li>No organization is using it.</li>
+<li>The Power Apps interface is not yet released.</li>
+</ul>
+
+<h2>How to respond</h2>
+<p>Use the repository’s <a href="https://github.com/terimush/mistake-proofed-records-starter-kit/issues">issue page</a>. The templates include a problem report and “this would not work here”. Critical feedback is wanted. An issue is public. If you install it, please report how long it took, good or bad.</p>
+
+<p><strong>If you are writing about this kit for any purpose, please describe only what you looked at yourself.</strong></p>
+
+</main>
+<footer>
+<p>Written and released by Tererai Mushangwe in a personal capacity. MIT licence.
+Kit version 2.0.0, released 12 September 2026. This site first published 6 December 2026.
+<a href="https://github.com/terimush/mistake-proofed-records-starter-kit">Repository</a>.</p>
+</footer>
+<script src="motion.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What has been tested | Mistake-Proofed Quality Records</title>
+<meta name="description" content="A free, low-code pattern for quality records that cannot advance without the evidence each stage requires. MIT licensed.">
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topnav"><div class="topnav-in">
+<a class="brand" href="index.html"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="12" class="mark-bg"></rect><path d="M10 18.5l5.5 5.5L26 12.5" class="mark-fg" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Mistake-Proofed Quality Records</span></a>
+<nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="see-it.html">See it</a></li><li><a href="get-it.html">Get it</a></li><li><a href="tested.html" aria-current="page">What has been tested</a></li><li><a href="reviewers.html">For reviewers</a></li><li><a href="about.html">About and contact</a></li><li><a href="whats-new.html">What’s new</a></li></ul></nav>
+<button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span id="theme-label">Switch to dark theme</span></button>
+</div></header>
+<main id="main">
+
+<h1>What has been tested, and what has not</h1>
+<p class="notice">Everything below was run by the author. No one independent has checked it.</p>
+<section class="show mini" data-carousel data-interval="7000" aria-roledescription="carousel" aria-label="Facets of this page">
+<div class="slide-item" data-label="Six dated sessions" role="group" aria-roledescription="slide" aria-label="1 of 3"><div class="stext"><h2>Six dated sessions</h2><p>From a timed build on 28 August to a third test session on 11 September, all run by the author.</p><div class="srcline">Source: docs/09, section 7</div></div></div>
+<div class="slide-item" data-label="Defects in its own specification" role="group" aria-roledescription="slide" aria-label="2 of 3"><div class="stext"><h2>Defects in its own specification</h2><p>Three flows were specified to write one column and disagreed. Both runs reported success. The kit corrected itself in v2.0.0.</p><div class="srcline">Source: CHANGELOG 2.0.0</div></div></div>
+<div class="slide-item" data-label="The ceiling of Lists" role="group" aria-roledescription="slide" aria-label="3 of 3"><div class="stext"><h2>The ceiling of Lists</h2><p>A field can change between stages until the record is locked at closure. If you need to prove it did not, you have outgrown Lists.</p><div class="srcline">Source: docs/09, section 5</div></div></div>
+</section>
+
+
+<h2>Test sessions</h2>
+<ol class="timeline" aria-label="Dated sessions on the reference build">
+<li><span class="d">28 Aug to 1 Sep</span><strong>Timed build</strong>8.78 h against 4.36 h planned</li>
+<li><span class="d">5 Sep</span><strong>Flows rebuilt</strong>79.2 minutes, instrumented</li>
+<li><span class="d">7 Sep</span><strong>Review</strong>Two defects corrected</li>
+<li><span class="d">8 Sep</span><strong>Session 1</strong>Four defects found</li>
+<li><span class="d">9 Sep</span><strong>Session 2</strong>A misspelled choice value hid a clause</li>
+<li><span class="d">11 Sep</span><strong>Session 3</strong>The specification made three flows write one column; all eleven flows pass</li>
+</ol>
+<table>
+<caption>Dated work on the reference build</caption>
+<thead><tr><th scope="col">Date (2026)</th><th scope="col">What was done</th><th scope="col">What was found</th></tr></thead>
+<tbody>
+<tr><td>28 Aug to 1 Sep</td><td>Timed build of Gate 1</td><td>8.78 hours against 4.36 planned</td></tr>
+<tr><td>5 Sep</td><td>Second, instrumented build of the four flows and a log list</td><td>79.2 minutes in total</td></tr>
+<tr><td>7 Sep</td><td>Review of the running flows</td><td>Two defects, corrected: trigger conditions used encoded column names, and one flow’s write was wired to the wrong value</td></tr>
+<tr><td>8 Sep</td><td>Initial test session on the flows</td><td>Four defects, three of them in trigger conditions the kit had published. An initial refusal by the separation-of-duties gate was captured, but it could not be tied to one rule</td></tr>
+<tr><td>9 Sep</td><td>Second session</td><td>A choice value was misspelled (“Inpsected”) while a formula tested for “Inspected”, so one clause could never match, and nothing reported it. This led to a test for every string in a formula</td></tr>
+<tr><td>11 Sep</td><td>Third session; remaining flows built</td><td>The specification, not any flow, made three flows write one column. All eleven flows now pass their checks</td></tr>
+</tbody></table>
+<p>Sources: <a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/README.md">README.md</a>, <a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/CHANGELOG.md">CHANGELOG.md</a>, <a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/docs/09-microsoft-lists-build.md">docs/09</a> section 7, <a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/docs/02-hard-gate-pattern.md">docs/02</a> section 5.</p>
+
+<h2>Defects the kit found in itself</h2>
+<p>Version 2.0.0 corrected:</p>
+<ul>
+<li>A closure flag written by three flows that disagreed. On 11 September one set it to Yes at 03:40:24 and another set it to No at 03:40:59. Both runs reported success and nothing was logged.</li>
+<li>A closure lock with no release, and a repair that rebuilt permissions by hand.</li>
+<li>An instruction to use a “Grant access” action with a group, which that action cannot accept.</li>
+<li>A gap where a refused correction left a record that still looked approved. After the fix, an illegal state was visibly un-approved 64 seconds after it was accepted. Before the fix, the same trap stood for 1 hour 16 minutes.</li>
+</ul>
+
+<h2>The machine-run check</h2>
+<p><code>tools/check-column-writers.js</code> reads a list’s version history and reports which columns a flow writes and whether two flow writes disagreed. It sends only GET requests and writes nothing. Its self-test replays twelve real versions from the reference build and runs 17 checks. Read the script before you run it (<a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/DISCLAIMER.md">DISCLAIMER.md</a>).</p>
+
+<h2>Two flows, one column</h2>
+<p>The clearest defect the kit found in its own specification, and its correction.</p>
+<figure class="fig"><div class="two"><div class="panel bad"><h3>As first specified: three writers</h3><div class="fcol tight"><div class="box ">Flow F3 on Inspection</div><div class="box ">Flow F3 on Nonconformance</div><div class="box ">Flow F3 on CorrectiveAction</div></div><div class="down" aria-hidden="true">&darr;</div><div class="box bad">Closure_Ready<span class="sub">One column, three writers</span></div><ul><li>03:40:24: one flow set it to Yes.</li><li>03:40:59: another set it to No.</li><li>Both runs reported Succeeded. Nothing was refused or logged.</li></ul></div><div class="panel ok"><h3>Corrected: one writer, the rest poke</h3><div class="fcol tight"><div class="box ">Flow on Nonconformance</div><div class="box ">Flow on CorrectiveAction</div></div><div class="down" aria-hidden="true">&darr;</div><div class="box ">Closure_Recheck_At<span class="sub">A touch. Nothing reads it for meaning.</span></div><div class="down" aria-hidden="true">&darr;</div><div class="box dark">The Inspection flow, the sole writer</div><div class="down" aria-hidden="true">&darr;</div><div class="box ok">Closure_Ready<span class="sub">One column, one writer</span></div></div></div><figcaption>The conflict showed only in the item&rsquo;s version history, which is why the kit&rsquo;s test T21 reads version history and not run history. Source: CHANGELOG 2.0.0; docs/09, sections 3 and 4.</figcaption></figure>
+
+<h2>The ceiling of the Lists route</h2>
+<p>From <a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/docs/09-microsoft-lists-build.md">docs/09</a>, section 5:</p>
+<ul>
+<li>No column-level permissions. A field can be changed between stages until the record is locked at closure.</li>
+<li>Validation cannot see a field’s previous value. Result can be changed from Reject to Accept on a dispositioned record, and the record then closes as an accepted receipt.</li>
+<li>Validation cannot read another list. Cross-list rules use a flag that a flow maintains, and a grid user can also write that flag.</li>
+<li>One formula and one message per list.</li>
+<li>Person columns cannot be used in formulas, so separation of duties rests on text columns that a grid user could edit.</li>
+<li>Platform request limits apply to flows.</li>
+</ul>
+<p>If you need to prove a record was not altered between stages, rather than that it was complete at each stage, the kit says you have outgrown Lists.</p>
+
+<h2>What this is not</h2>
+<p>It is not a quality management system and not certification. It will not make you ISO 9001 certified or CMMC compliant. There is no warranty. See <a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/DISCLAIMER.md">DISCLAIMER.md</a> and <a href="https://github.com/terimush/mistake-proofed-records-starter-kit/blob/v2.0.0/docs/04-compliance-mapping.md">docs/04</a>.</p>
+
+<h2>What has not been done</h2>
+<ul>
+<li>No installation by anyone other than the author is recorded.</li>
+<li>No organization is using it.</li>
+<li>The Power Apps interface is not yet released.</li>
+</ul>
+
+</main>
+<footer>
+<p>Written and released by Tererai Mushangwe in a personal capacity. MIT licence.
+Kit version 2.0.0, released 12 September 2026. This site first published 6 December 2026.
+<a href="https://github.com/terimush/mistake-proofed-records-starter-kit">Repository</a>.</p>
+</footer>
+<script src="motion.js" defer></script>
+</body>
+</html>
