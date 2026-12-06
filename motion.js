@@ -90,8 +90,24 @@
     paint();
   }
 
+
+  function compare(root) {
+    var items = [].slice.call(root.querySelectorAll(":scope > .cmp-item"));
+    if (items.length < 2) return;
+    var wrap = el("div", "cmp-switch"), grp = el("div"); grp.setAttribute("role", "group"); grp.setAttribute("aria-label", "Choose a view");
+    var bs = items.map(function (it, i) {
+      var b = btn(it.getAttribute("data-label"), "", ""); b.className = "";
+      b.addEventListener("click", function () { go(i); });
+      grp.appendChild(b); return b;
+    });
+    wrap.appendChild(grp); root.insertBefore(wrap, root.firstChild); root.classList.add("js");
+    function go(k) { items.forEach(function (it, i) { it.hidden = i !== k; }); bs.forEach(function (b, i) { b.setAttribute("aria-pressed", i === k ? "true" : "false"); }); }
+    go(0);
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     [].slice.call(document.querySelectorAll("[data-carousel]")).forEach(carousel);
     [].slice.call(document.querySelectorAll("[data-stepper]")).forEach(stepper);
+    [].slice.call(document.querySelectorAll("[data-compare]")).forEach(compare);
   });
 })();
