@@ -248,6 +248,7 @@ by one person. This is evidence about this build. It is not a statement that the
 | Approve with the action's owner named as approver, a different person having raised the non-conformance | Refused by the list; nothing was written |
 | Approve with the raiser named as approver, a different person owning the action | Refused by the list; nothing was written |
 | Move a non-conformance from Analyzed to Actioned, then Closed, once its action was complete, verified and approved | The list accepted both moves; flows stamped each and the gate passed; the record then showed no further stage |
+| Add a corrective action with the e-mail box, in the published app, as the owner | The list accepted it; about 30 seconds later a flow resolved the owner and the screen showed the owner's e-mail |
 | Raise a non-conformance and move it Raised, Contained, Analyzed through the app | Accepted by the list each time; flows stamped each stage. A save with an empty cause level 2 was refused by the list |
 
 **Not tested, and not claimed:**
@@ -256,14 +257,18 @@ by one person. This is evidence about this build. It is not a statement that the
   report that the list refuses; very long text in a report.
 - The floating button on every one of the screens (seen on the Home, record and report screens, and in the published
   app on a few more).
-- The corrective-action tests above were run in the Studio preview, as the owner only, and not in the published app.
+- The corrective-action, refusal and stage tests above were run in the Studio preview, as the owner only. In the
+  published app only one thing was done: a corrective action was added with the
+  e-mail box, the list accepted it, and a flow resolved the owner about 30 seconds later. Completing, evidence and
+  approving, and all three refusals, were not repeated there.
   Nobody other than the owner pressed any button. In particular the list did not require the named approver to be the
   person who pressed Approve, and it did not require the action's owner to be the person who pressed Mark complete, even
   though the screen calls completing the owner's own act. So the record shows who was named, not who clicked. That is
   how this build behaves; it is not described here as a control.
 - The people pickers for owner and approver. A drop-down search box showed no names when used in the preview, so the
-  working draft replaces them with a box for the person's e-mail address, looked up through the Office 365 Users
-  connection. That change is in the draft; it was used in the preview and is not in the published app.
+  build now uses a box for the person's e-mail address, looked up through the Office 365 Users connection. That box is
+  in the published app and was used there once, to add an action; it has not been used to name an approver in the
+  published app, and the pickers were not fixed, only replaced.
 - What the app shows when the list refuses a save: in two cases the text was not the list's plain message (one showed a
   formula error from the app's own text cutting, the others showed request identifiers). The refusals themselves held.
 - The app lets "Record approver" save a person it has just warned about (the raiser, or the action's owner); only the
