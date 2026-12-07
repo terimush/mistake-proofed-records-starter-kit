@@ -394,3 +394,5 @@ button#save{background:var(--btn);color:var(--onbtn);font-weight:700}
 .gc-ends{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;color:var(--muted)}
 .gc-card h3{margin:0;font-size:1.15rem}.gc-card p{margin:0;font-size:.95rem}.gc-card .gc-short{color:var(--acc2);font-weight:700}
 @media (max-width:50rem){.gc-grid{grid-template-columns:1fr}}
+
+.pa-shot{margin:1.2rem 0}.pa-shot img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px var(--shB)}.pa-shot figcaption{margin:.5rem 0 0;font-size:.92rem;color:var(--muted)}
