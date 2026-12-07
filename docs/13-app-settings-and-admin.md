@@ -243,6 +243,12 @@ by one person. This is evidence about this build. It is not a statement that the
 | The same account pressing Save in the published app | The list refused the log line; the page showed the error in red; neither list changed |
 | Guide search, in the Studio preview | A word in a title left that topic; a word found only inside a topic's text left that topic; a word found nowhere left none and showed "No topic matches that search." |
 | Bug report sent from the Studio preview and from the published app, as the owner | One row written to `BugReports`; the form cleared and said it was sent; the report showed on the Bug reports page with the screen it came from |
+| Corrective action added, completed, given evidence and approved, in the Studio preview, signed in as the owner, with a second synthetic test account named as approver (nobody signed in as that account) | The list accepted each write. Flows filled in the owner and approver e-mail copies and stamped completion and verification, about 20 to 120 seconds later. Evidence saved before the completion stamp had landed was not stamped as verified; saved again afterwards, it was |
+| Approve with the raiser named as approver (the same person was also the owner) | Refused by the list ("List data validation failed"); nothing was written |
+| Approve with the action's owner named as approver, a different person having raised the non-conformance | Refused by the list; nothing was written |
+| Approve with the raiser named as approver, a different person owning the action | Refused by the list; nothing was written |
+| Move a non-conformance from Analyzed to Actioned, then Closed, once its action was complete, verified and approved | The list accepted both moves; flows stamped each and the gate passed; the record then showed no further stage |
+| Raise a non-conformance and move it Raised, Contained, Analyzed through the app | Accepted by the list each time; flows stamped each stage. A save with an empty cause level 2 was refused by the list |
 
 **Not tested, and not claimed:**
 
@@ -250,11 +256,20 @@ by one person. This is evidence about this build. It is not a statement that the
   report that the list refuses; very long text in a report.
 - The floating button on every one of the screens (seen on the Home, record and report screens, and in the published
   app on a few more).
-- Corrective actions written from the app (add, complete, add evidence, choose an approver, approve, and the two
-  separation refusals). The screens render and show their gate checklists. One save with an unresolvable person was
-  refused by the list with its own message and nothing was written; that is a single case, not the planned tests.
-- The people pickers for owner and approver: the user search works in the app, but the pickers have not been used by
-  hand.
+- The corrective-action tests above were run in the Studio preview, as the owner only, and not in the published app.
+  Nobody other than the owner pressed any button. In particular the list did not require the named approver to be the
+  person who pressed Approve, and it did not require the action's owner to be the person who pressed Mark complete, even
+  though the screen calls completing the owner's own act. So the record shows who was named, not who clicked. That is
+  how this build behaves; it is not described here as a control.
+- The people pickers for owner and approver. A drop-down search box showed no names when used in the preview, so the
+  working draft replaces them with a box for the person's e-mail address, looked up through the Office 365 Users
+  connection. That change is in the draft; it was used in the preview and is not in the published app.
+- What the app shows when the list refuses a save: in two cases the text was not the list's plain message (one showed a
+  formula error from the app's own text cutting, the others showed request identifiers). The refusals themselves held.
+- The app lets "Record approver" save a person it has just warned about (the raiser, or the action's owner); only the
+  list's refusal at Approve stopped the approval.
+- A record opened straight after raising it showed its fields correctly in the last run; an earlier blank-fields case
+  was not explained.
 - Opening a link when the record number does not exist, or the person cannot see that record.
 - Any person other than the owner and the synthetic test accounts.
 - A site administrator who is not the owner.
