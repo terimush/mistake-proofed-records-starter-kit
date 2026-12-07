@@ -9,7 +9,12 @@ All notable changes to this kit are recorded here. The format follows
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+
+- **A draft Power App**, `app/QMS_App.msapp`, with `app/README.md`. It is a draft with 15 screens, built by
+  its author in a personal tenant with synthetic data, and it has not been reviewed or tested by anyone but
+  its author. The SharePoint site address and IDs in this copy are placeholders, so its data sources point
+  nowhere until you re-point them. It is not part of version 2.0.0.
 
 ---
 
