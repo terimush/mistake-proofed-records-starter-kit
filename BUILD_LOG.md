@@ -1795,3 +1795,13 @@ With your yes, I ran the first test saves in Studio's preview of the draft app, 
 - Read-only look at the 16 cloud flows (not 11) and Microsoft's public pages. The site address and list are typed into the flow steps looked at.
 - The default environment has no Dataverse database, and the database form could not be completed (its currency and language lists were empty). No solution was created, so whether the flows can be added to a solution, and whether an ordinary maker can import one, are untested.
 - Nothing was changed in the tenant. Nothing was committed or pushed.
+
+### 9 Dec 2026 04:59 (computer clock) - app name changed to "Quality Records App"
+
+- With the owner's yes. The Apps list rejects a case-only change as a duplicate of the same app, so the name was changed in two steps through a temporary name; the last save gave "Quality Records App", confirmed after a reload. The test-copy app was not touched.
+- The header text inside the app still reads "Quality Records app" and the app was not republished. Nothing committed or pushed.
+
+### 9 Dec 2026 05:07 (computer clock) - header text changed to "Quality Records App" and republished
+
+- With the owner's yes. The 15 screen headers now read "Quality Records App". The first publish attempt did not create a version (the version list still ended at the 7 Dec publish); the second reported "Publish successful".
+- Published app after Refresh: the header behind the data-access prompt reads "Quality Records App". The prompt was NOT accepted, so nothing else was checked in the published app. Docs and the website still use the lowercase "app". Nothing committed or pushed.
