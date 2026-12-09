@@ -249,7 +249,7 @@ by one person. This is evidence about this build. It is not a statement that the
 | Approve with the raiser named as approver, a different person owning the action | Refused by the list; nothing was written |
 | Move a non-conformance from Analyzed to Actioned, then Closed, once its action was complete, verified and approved | The list accepted both moves; flows stamped each and the gate passed; the record then showed no further stage |
 | Add a corrective action with the e-mail box, in the published app, as the owner | The list accepted it; about 30 seconds later a flow resolved the owner and the screen showed the owner's e-mail |
-| Approve with the raiser named as approver, in the published app, as the owner, after the refusal text was changed (7 December) | Refused by the list; the screen showed the list's "List data validation failed" message and a sentence on what the list checks, with no request identifiers; the action still read as not approved |
+| Approve with the raiser named as approver, in the published app, as the owner, after the refusal text was changed (7 December) | Refused by the list; the screen showed the list's "List data validation failed" message and a sentence on what the list checks, with no request identifiers; the action still read as not approved. The text showed in red (the corrective-action message labels were changed to show a refusal in red; checked in the published app the same day) |
 | Raise a non-conformance and move it Raised, Contained, Analyzed through the app | Accepted by the list each time; flows stamped each stage. A save with an empty cause level 2 was refused by the list |
 
 **Not tested, and not claimed:**
@@ -274,7 +274,7 @@ by one person. This is evidence about this build. It is not a statement that the
 - What the app shows when the list refuses a save. Earlier, one screen showed a formula error from the app's own text
   cutting and others showed request identifiers. The text was changed in 15 places; only the approval refusal has been
   run since. The list's own custom message does not reach the app, which shows "List data validation failed". The
-  approval refusal text appears in the same dark green as the "Done" lines, so it can read as success.
+  red colour was seen on the approval refusal only; the other refusal screens were not run since the colour change.
 - The app lets "Record approver" save a person it has just warned about (the raiser, or the action's owner); only the
   list's refusal at Approve stopped the approval.
 - A record opened straight after raising it showed its fields correctly in the last run; an earlier blank-fields case

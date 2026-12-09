@@ -1775,3 +1775,23 @@ With your yes, I ran the first test saves in Studio's preview of the draft app, 
 - Republished at 1:10 AM on 7 Dec (header and refusal-text changes). The first load showed a cached older version with a refresh banner. The data-access prompt was allowed with the owner's yes (clicked through the page, because the button was outside the narrow pane).
 - Published app after Refresh, as the owner: name and header correct. Approve on a corrective action whose approver is the raiser was refused by the list, with no IDs or formula error; the action still read not approved. Other refusal screens not re-run. The refusal text shows in dark green; not changed.
 - docs/13 section 9 updated to match. Nothing deleted; nothing pushed.
+
+### 7 Dec 2026 09:20 (computer clock) - refusal text made red in the draft (saved, NOT published)
+- With the owner's request. The two corrective-action message labels turned red only for "Not saved"; they now also do for "The list refused". Other screens already did. Checked in the Studio preview: the approval refusal (raiser as approver) showed in red; nothing written. Compile showed warnings only. Draft saved via the Publish dialog, which was closed without publishing. This log entry is not committed.
+
+### 7 Dec 2026 11:23 (computer clock) - draft with red refusal text republished
+
+- Published from Studio after confirming the saved draft matched the working copy; Studio reported "Publish successful".
+- The published app has not been opened or checked since this publish.
+
+### 7 Dec 2026 13:20 (computer clock) - published app checked: refusal text is red
+
+- With the owner's yes, the data-access prompt was allowed. As the owner, Approve on CA-35-01 was refused by the list; the message showed in red with no IDs or formula error, and the action still read not approved. Other refusal screens were not run.
+- Earlier in the same check, the first load showed "This app isn't working" after opening Non-conformances. After reloading, it did not recur; cause not known.
+- docs/13 not yet updated; nothing committed or pushed.
+
+### 9 Dec 2026 04:29 (computer clock) - A0 feasibility check run; solution route not testable
+
+- Read-only look at the 16 cloud flows (not 11) and Microsoft's public pages. The site address and list are typed into the flow steps looked at.
+- The default environment has no Dataverse database, and the database form could not be completed (its currency and language lists were empty). No solution was created, so whether the flows can be added to a solution, and whether an ordinary maker can import one, are untested.
+- Nothing was changed in the tenant. Nothing was committed or pushed.
