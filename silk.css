@@ -193,4 +193,6 @@ body:not(.home) .topnav-in{justify-content:space-between}.menu-js body:not(.home
 
 /* the way in to the draft app */
 .appgo{display:flex;flex-wrap:wrap;gap:.6rem;margin:.9rem 0 0}
-.silk .appcard{margin-top:14px}
+.silk .appcard{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.3rem;align-items:center;margin-top:14px}
+.silk .apppic img{display:block;width:100%;height:auto;border:1px solid var(--gline);border-radius:14px}
+@media (max-width:860px){.silk .appcard{grid-template-columns:1fr}}
