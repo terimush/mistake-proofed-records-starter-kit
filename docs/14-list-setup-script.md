@@ -57,8 +57,9 @@ Tried by the author only, in one tenant, on 9 and 10 December 2026.
 | Run against the hand-built site | No differences, changed nothing |
 | Records that break each formula, and a repeated reference | Refused |
 | Preparation page, with a test site's setup code | Made both files; refused text that is not a setup code |
+| App file made by the page | Opened from file in Studio after the two connections were allowed. Without re-adding any list it showed the test site's record, the eleven guide topics from `AdminGuide` and the list counts on the Health check. It was not saved or published, and nothing was written through it |
 | `AllFlows.zip` | A copy with test names imported all sixteen at once, they switched on, and one flow was seen to run. The file made by the page was accepted at upload and not imported |
 
 **Not tried:** a person without permission to create lists; another tenant; pasting into the console by hand (the file
 was run in the page by a tool); saving the files from the page by hand; the full gate self-test in
-`docs/07-gate-self-test.md`; the app file made by the page (see `app/README.md`).
+`docs/07-gate-self-test.md`; saving, publishing or writing records with the app file made by the page.
