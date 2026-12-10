@@ -35,7 +35,7 @@ client other than the form you normally use. Set the status of a blank record to
 finish a record that contains nothing. This is usually fixable without changing platform: state the rule as a
 condition the *record* must satisfy at each stage and put it in the data layer's own validation, rather than
 as a check the form performs before submitting. On Microsoft Lists that is list validation settings, and
-`docs/09-microsoft-lists-build.md` §3 shows the formula shape.
+[Building it on Microsoft Lists](09-microsoft-lists-build.md) §3 shows the formula shape.
 
 ### B · Edit a field after the stage that required it has passed
 
@@ -82,14 +82,14 @@ recorded as it happened rests on it, so this is not a small finding.
 
 ## 2 · The two queries
 
-From `docs/02-hard-gate-pattern.md` §5. Both run against records you already hold, and neither is flattering.
+From [The hard-gate pattern](02-hard-gate-pattern.md) §5. Both run against records you already hold, and neither is flattering.
 
 **The distribution check.** When were your records actually created?
 
 **Without writing a query.** Export the records to a spreadsheet and keep the created and modified columns.
 Insert a pivot table, put the created date in rows and a count of references in values, and group the rows by
 day. That histogram is the whole check. If you have no created-date column to export, you do not need the
-check — see `START-HERE.md`, "30 minutes".
+check — see [Start here](../START-HERE.md), "30 minutes".
 
 **If you or your IT provider would rather query the source directly:**
 
@@ -159,7 +159,7 @@ should be told the system does.
 **None refused.** *"These are records of what people typed, at whatever point they got round to typing it."*
 
 No score here is certification of anything, and none of it is software validation in the regulated sense —
-see `docs/06-validation-and-test-plan.md` §1, which is the longer version of this page.
+see [Validation and test plan](06-validation-and-test-plan.md) §1, which is the longer version of this page.
 
 ---
 

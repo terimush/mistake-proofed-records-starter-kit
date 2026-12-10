@@ -31,7 +31,7 @@ There is no support arrangement attached to them and none is implied.
 
 **No claim about what you build from them.** Nothing built from this pattern is thereby compliant with ISO
 9001, CMMC, NIST SP 800-171, a customer's flow-down clauses, or any other standard or contract. The kit does
-not deliver certification and cannot. `docs/04-compliance-mapping.md` is deliberately explicit about the
+not deliver certification and cannot. [Compliance mapping](docs/04-compliance-mapping.md) is deliberately explicit about the
 boundary — it maps where the pattern helps you produce evidence, and lists at length what it does not touch.
 Qualification, validation and regulatory compliance remain entirely yours.
 
@@ -39,8 +39,8 @@ Qualification, validation and regulatory compliance remain entirely yours.
 are no column-level permissions. Gate conditions written as list validation *are* enforced by the server on
 save, so a record cannot reach a stage without the evidence that stage requires — but a field can still be
 altered after its stage has passed, until the record is locked at closure, and rules that must read a second
-list are reverted after the fact rather than refused. `docs/09-microsoft-lists-build.md` states the full
-ceiling in one table and `docs/03-implementation-guide.md` describes the platform choice. Describing a Route A
+list are reverted after the fact rather than refused. [Building it on Microsoft Lists](docs/09-microsoft-lists-build.md) states the full
+ceiling in one table and [Implementation guide](docs/03-implementation-guide.md) describes the platform choice. Describing a Route A
 build as though nothing in a record could be altered would be inaccurate. Route B (Dataverse, a paid
 licensing step) is where
 enforcement on the data becomes true. If you are unsure which you have, run build step 7 and write down which

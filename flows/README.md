@@ -2,13 +2,13 @@
 
 `AllFlows.zip` holds the kit's sixteen Power Automate flows (F1a to F11) in one package, with placeholders for your
 site address and list identifiers. Do not import it as it is: fill it in with `tools/prepare.html` first. The steps
-are in `docs/14-list-setup-script.md`. The single-flow zips beside it are what the package is built from
+are in [Quick setup](../docs/14-list-setup-script.md). The single-flow zips beside it are what the package is built from
 (`tools/build-flow-package.py`); you do not need them.
 
 These flows are for Route A (SharePoint lists). On Route A, gate conditions are enforced by list validation on every
 write path, but there are no column-level permissions, so a field can be altered after its stage has passed until
 closure. Route B is where per-column, per-record, stage-conditional locking becomes available. See
-`docs/03-implementation-guide.md`.
+[Implementation guide](../docs/03-implementation-guide.md).
 
 ## What was tried
 

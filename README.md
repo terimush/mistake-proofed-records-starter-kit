@@ -14,6 +14,19 @@ per-seat quality-system subscription.
 
 ---
 
+## Pick your route
+
+| I want to… | Go to | What you get |
+|---|---|---|
+| **Try it** | [Quick start](QUICK-START.md) | A script makes the lists, one package holds the flows, and the app file is filled in for your site |
+| **Learn it** | [Start here](START-HERE.md) | The idea, how much to read, and how to build it by hand |
+
+The ready-made parts are a draft, tried by the author only; what was and was not tried is in
+[Quick setup](docs/14-list-setup-script.md).
+They build on SharePoint lists (Route A), which has no column-level permissions.
+
+---
+
 ## The problem this addresses
 
 A small manufacturer supplying a regulated customer carries substantially the same documentation and
@@ -46,7 +59,7 @@ documentation is written so it can be rebuilt anywhere with a forms layer and a 
 almost certainly already have, and the gates will be genuinely enforced — Lists evaluates validation on the
 server when the item is saved, so a correctly written rule holds whichever client wrote the record, including
 someone typing into the grid. That is the central claim of this kit, on a standard license.
-`docs/09-microsoft-lists-build.md` has the formulas. The kit has been built from its own instructions, by
+[Building it on Microsoft Lists](docs/09-microsoft-lists-build.md) has the formulas. The kit has been built from its own instructions, by
 hand, and the flows that build produced have been run against records in three test sessions — 8, 9 and
 11 September 2026. The first found four defects, three of them in trigger conditions this kit published. The
 last built the remaining flows and found that the **specification**, not any flow, made three of them write
@@ -55,40 +68,40 @@ save, and the corrections are folded back into these documents.
 
 What Lists cannot do is lock one column against one user, so a field can be altered between stages until the
 record is locked at closure. Dataverse fixes that and costs a premium license.
-`docs/03-implementation-guide.md` names the single symptom that means you have outgrown Lists; until you hit
+[Implementation guide](docs/03-implementation-guide.md) names the single symptom that means you have outgrown Lists; until you hit
 it, the free route is the right route.
 
 ## What is in this kit
 
-**Start with `START-HERE.md`.** It tells you what to read, in what order, and how far in to go before
+**Start with [Start here](START-HERE.md).** It tells you what to read, in what order, and how far in to go before
 deciding whether any of this is worth your time.
 
 **If a term is unfamiliar at any point** — canvas app, delegation, shadow column, the grid, unique permission
-scope — **`GLOSSARY.md`** defines every word this kit uses, written for someone who runs a quality system
+scope — **[Glossary](GLOSSARY.md)** defines every word this kit uses, written for someone who runs a quality system
 rather than someone who builds software.
 
 ### The pattern
 
-| File | What it is |
+| Document | What it is |
 |---|---|
-| `docs/01-data-model.md` | Three tables, their columns, and how they relate. Recreate in about twenty minutes. |
-| `docs/02-hard-gate-pattern.md` | The actual pattern: where gates live, how to enforce them so they cannot be bypassed, and the three mistakes that make a gate decorative. |
-| `docs/03-implementation-guide.md` | Platform choice and its consequences, step-by-step build, licensing notes, and an honest time estimate. |
-| `docs/04-compliance-mapping.md` | Which ISO 9001:2015 clauses and which CMMC / NIST SP 800-171 practices this helps you evidence — **and which it does not**. |
+| [The data model](docs/01-data-model.md) | Three tables, their columns, and how they relate. Recreate in about twenty minutes. |
+| [The hard-gate pattern](docs/02-hard-gate-pattern.md) | The actual pattern: where gates live, how to enforce them so they cannot be bypassed, and the three mistakes that make a gate decorative. |
+| [Implementation guide](docs/03-implementation-guide.md) | Platform choice and its consequences, step-by-step build, licensing notes, and an honest time estimate. |
+| [Compliance mapping](docs/04-compliance-mapping.md) | Which ISO 9001:2015 clauses and which CMMC / NIST SP 800-171 practices this helps you evidence — **and which it does not**. |
 
 ### Getting it into use, and proving it works
 
-| File | What it is |
+| Document | What it is |
 |---|---|
-| `docs/05-rollout-runbook.md` | Getting from a built pilot to how the shop actually works: the first process, the parallel run and its time limit, and what to do when a gate gets routed around. |
-| `docs/06-validation-and-test-plan.md` | A test suite for finding out whether what you built does what you think it does, with the expected result stated separately for each platform. |
-| `docs/07-gate-self-test.md` | A printable thirty-minute check on a system you already run, even if it did not come from this kit. |
-| `docs/08-troubleshooting-and-faq.md` | The failures people hit while building this, and the questions a skeptical quality manager or auditor actually asks. |
-| `docs/09-microsoft-lists-build.md` | **The build, on the license you already have.** What Lists genuinely enforces, the validation formulas gate by gate, the closure lock, and the ceiling in one table. |
-| `docs/10-canvas-app-gates.md` | Why a gate in the app is the weakest of the three, which gate belongs in which layer, what the app layer genuinely adds that the list cannot, the delegation limit that makes a counting gate silently wrong past 500 rows, and a ranked set of workarounds — separated from the popular ones that only hide the warning. |
-| `docs/11-migrating-from-1.1.md` | **Only if you built from v1.1.0 or earlier.** Five ten-minute checks that tell you whether your build is affected, then the three changes v2.0.0 requires — plus one optional rename — and what each one costs. Includes the option of not migrating, and what staying costs. |
-| `docs/13-app-settings-and-admin.md` | **Only if your canvas app will have an admin or settings page.** What an administrator may change from the app without Studio, what never belongs on a settings page, how to change each protected item deliberately, and why who may change a setting is a SharePoint permission and not a page. Describes one worked build, tested by one person in one tenant. |
-| `docs/14-list-setup-script.md` | **If you want the lists made for you.** A script you read, then paste into your browser, that creates the SharePoint lists, columns and validation formulas, and what was and was not tried |
+| [Rollout runbook](docs/05-rollout-runbook.md) | Getting from a built pilot to how the shop actually works: the first process, the parallel run and its time limit, and what to do when a gate gets routed around. |
+| [Validation and test plan](docs/06-validation-and-test-plan.md) | A test suite for finding out whether what you built does what you think it does, with the expected result stated separately for each platform. |
+| [Gate self-test](docs/07-gate-self-test.md) | A printable thirty-minute check on a system you already run, even if it did not come from this kit. |
+| [Troubleshooting and FAQ](docs/08-troubleshooting-and-faq.md) | The failures people hit while building this, and the questions a skeptical quality manager or auditor actually asks. |
+| [Building it on Microsoft Lists](docs/09-microsoft-lists-build.md) | **The build, on the license you already have.** What Lists genuinely enforces, the validation formulas gate by gate, the closure lock, and the ceiling in one table. |
+| [Gates in the canvas app](docs/10-canvas-app-gates.md) | Why a gate in the app is the weakest of the three, which gate belongs in which layer, what the app layer genuinely adds that the list cannot, the delegation limit that makes a counting gate silently wrong past 500 rows, and a ranked set of workarounds — separated from the popular ones that only hide the warning. |
+| [Migrating from v1.1](docs/11-migrating-from-1.1.md) | **Only if you built from v1.1.0 or earlier.** Five ten-minute checks that tell you whether your build is affected, then the three changes v2.0.0 requires — plus one optional rename — and what each one costs. Includes the option of not migrating, and what staying costs. |
+| [App settings and admin](docs/13-app-settings-and-admin.md) | **Only if your canvas app will have an admin or settings page.** What an administrator may change from the app without Studio, what never belongs on a settings page, how to change each protected item deliberately, and why who may change a setting is a SharePoint permission and not a page. Describes one worked build, tested by one person in one tenant. |
+| [Quick setup](docs/14-list-setup-script.md) | **If you want the lists made for you.** A script you read, then paste into your browser, that creates the SharePoint lists, columns and validation formulas, and what was and was not tried |
 | `tools/check-column-writers.js` | **The one test in the suite you can run by machine.** Reads a list's version history and reports which columns a flow writes, which a person writes, and whether two flow writes ever disagreed — the failure that produces no error, no failed run and no log entry. Paste into a browser console; `node tools/check-column-writers.js --self-test` replays the reference build's real conflict and proves the detector finds it. |
 
 ### Worked examples
@@ -97,28 +110,28 @@ The three build examples each state their gates as explicit conditions, give the
 failing record through every stage, and say what changes between Lists and Dataverse.
 The dashboard is the exception: it has no gates and enforces nothing, by design.
 
-| File | What it is |
+| Document | What it is |
 |---|---|
-| `examples/incoming-inspection-checklist.md` | Incoming material inspection. The easiest first build. |
-| `examples/nonconformance-intake.md` | A non-conformance record that will not close without causal analysis somebody actually did. **Build this second, and only ever build this if you build one.** Highest value, harder than the inspection. |
-| `examples/production-hard-gate-checklist.md` | In-process production checks, with the condition that makes retrospective entry visible in the record, though not impossible. The hardest of the three, because it touches people paid to make parts rather than to fill in records. |
-| `examples/compliance-status-dashboard.md` | Six read-only panels. The only artifact here that enforces nothing — half of it exists to show you how your own records might be worthless. |
-| `examples/*.csv` | Fabricated sample records for every table, including records left mid-stage so you can see what a populated system looks like. Every shipped row is *legal* at the stage it sits at — to watch a gate refuse, create a record yourself and try to cheat, per `docs/03-implementation-guide.md` step 7. |
+| [Incoming inspection example](examples/incoming-inspection-checklist.md) | Incoming material inspection. The easiest first build. |
+| [Non-conformance intake example](examples/nonconformance-intake.md) | A non-conformance record that will not close without causal analysis somebody actually did. **Build this second, and only ever build this if you build one.** Highest value, harder than the inspection. |
+| [Production checks example](examples/production-hard-gate-checklist.md) | In-process production checks, with the condition that makes retrospective entry visible in the record, though not impossible. The hardest of the three, because it touches people paid to make parts rather than to fill in records. |
+| [Compliance dashboard example](examples/compliance-status-dashboard.md) | Six read-only panels. The only artifact here that enforces nothing — half of it exists to show you how your own records might be worthless. |
+| `examples/*.csv` | Fabricated sample records for every table, including records left mid-stage so you can see what a populated system looks like. Every shipped row is *legal* at the stage it sits at — to watch a gate refuse, create a record yourself and try to cheat, per [Implementation guide](docs/03-implementation-guide.md) step 7. |
 
 | Reference | What it is |
 |---|---|
-| `GLOSSARY.md` | Every term the kit uses without stopping to explain it — *canvas app*, *delegation*, *shadow column*, *the grid*, *unique permission scope* — grouped by when you meet it. |
+| [Glossary](GLOSSARY.md) | Every term the kit uses without stopping to explain it — *canvas app*, *delegation*, *shadow column*, *the grid*, *unique permission scope* — grouped by when you meet it. |
 
 ### Teaching it
 
-| File | What it is |
+| Document | What it is |
 |---|---|
-| `training/workshop-outline.md` | A half-day hands-on workshop, with the timed plan and facilitator notes. |
-| `training/practitioner-talk.md` | Speaker notes for a 45-minute practitioner talk, including the questions you will be asked and the honest answers. |
-| `training/one-page-handout.md` | One printable page. The thing left on a chair. |
+| [Workshop outline](training/workshop-outline.md) | A half-day hands-on workshop, with the timed plan and facilitator notes. |
+| [Practitioner talk](training/practitioner-talk.md) | Speaker notes for a 45-minute practitioner talk, including the questions you will be asked and the honest answers. |
+| [One-page handout](training/one-page-handout.md) | One printable page. The thing left on a chair. |
 
-Everything here is free to reuse, including for teaching it yourself. See `CONTRIBUTING.md` if you want to
-send something back, and `DISCLAIMER.md` before you rely on any of it.
+Everything here is free to reuse, including for teaching it yourself. See [Contributing guide](CONTRIBUTING.md) if you want to
+send something back, and [Disclaimer](DISCLAIMER.md) before you rely on any of it.
 
 ## Who this is for
 
@@ -132,10 +145,10 @@ It assumes you understand your own process. It does not assume you can write cod
 It is not a quality management system, and it is not certification. It will not make you ISO 9001 certified
 or CMMC compliant. It is a pattern for building records that hold up, which is one part of a much larger
 picture that also includes leadership, competence, internal audit and — for CMMC — a set of security
-controls this kit does not touch. Read `docs/04-compliance-mapping.md` before assuming otherwise; it is
+controls this kit does not touch. Read [Compliance mapping](docs/04-compliance-mapping.md) before assuming otherwise; it is
 explicit about the boundary.
 
-There is no warranty. You are responsible for validating anything you build for your own use. `DISCLAIMER.md`
+There is no warranty. You are responsible for validating anything you build for your own use. [Disclaimer](DISCLAIMER.md)
 says this properly and is worth the two minutes.
 
 **One more boundary, stated here because it is the one people most want to blur.** On Lists there are no
@@ -145,8 +158,8 @@ locked at closure. A rule that needs to read a second list becomes a flag a flow
 itself, which validation then refuses on: the refusal is real, but what it refuses on is the flow's answer,
 so the flow's log is part of your evidence. And each list holds one formula and one message, so per-gate
 refusal wording lives in the app rather than in the list. All of those are platform facts rather than build
-errors, and `docs/09-microsoft-lists-build.md` states the full ceiling in one table. Run
-`docs/06-validation-and-test-plan.md` and describe to an auditor what your build actually blocks, not what
+errors, and [Building it on Microsoft Lists](docs/09-microsoft-lists-build.md) states the full ceiling in one table. Run
+[Validation and test plan](docs/06-validation-and-test-plan.md) and describe to an auditor what your build actually blocks, not what
 the pattern is capable of.
 
 ## Getting help

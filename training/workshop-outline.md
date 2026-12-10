@@ -5,7 +5,7 @@ association, a professional-society section. Attendees leave having built a work
 
 **State this plainly when the session is booked.** The workshop cannot be delivered credibly without
 attendees having their own sandbox. A demonstration they watch is a talk, and there is already a talk in
-`training/practitioner-talk.md`. If the host cannot get attendees into a tenant, deliver the talk instead and
+[Practitioner talk](practitioner-talk.md). If the host cannot get attendees into a tenant, deliver the talk instead and
 say so honestly rather than running a hands-on session that nobody can follow along in.
 
 ---
@@ -62,7 +62,7 @@ takes fifteen minutes, not forty.
 **0:15 – 0:35 · The idea, and where enforcement lives.** A record cannot advance to the next stage until the
 evidence that stage requires actually exists. Then the part that matters: the three places you can enforce a
 gate — hide the button, validate on save, enforce on the data at the transition — and why only the third
-survives contact with an auditor. Draw the stage diagram on the board. This is `docs/02-hard-gate-pattern.md`
+survives contact with an auditor. Draw the stage diagram on the board. This is [The hard-gate pattern](../docs/02-hard-gate-pattern.md)
 §1 and §2, delivered as talk.
 
 **0:35 – 0:55 · Live demonstration.** See the sequence below. Do not let it run long; the room needs to be
@@ -70,14 +70,14 @@ building by the hour mark.
 
 **0:55 – 1:05 · Break.**
 
-**1:05 – 1:35 · Build the tables.** Everyone creates the three tables from `docs/01-data-model.md` in their
+**1:05 – 1:35 · Build the tables.** Everyone creates the three tables from [The data model](../docs/01-data-model.md) in their
 own sandbox. Walk the room. The predictable error is a text column where a person column belongs — catch it
 now, because it quietly undermines two of the three gates and is tedious to unpick later.
 
 **1:35 – 2:15 · Build gate 1 and the transition rule.** One rule, one gate — `Draft` → `Inspected`. Stamp the
 timestamp on pass. Refuse with a message that names what is missing. Cover the trigger-condition point
 explicitly before anyone saves a rule that writes to the record that triggered it — the infinite trigger loop
-in `docs/03-implementation-guide.md` is a real problem in a shared tenant and it is easier to prevent than to
+in [Implementation guide](../docs/03-implementation-guide.md) is a real problem in a shared tenant and it is easier to prevent than to
 unwind.
 
 **Say the one-formula rule out loud while they are typing it.** A SharePoint list holds a single validation
@@ -162,7 +162,7 @@ written.
 
 ## What to send attendees home with
 
-- **`training/one-page-handout.md`**, printed, one per chair before anyone sits down.
+- **[One-page handout](one-page-handout.md)**, printed, one per chair before anyone sits down.
 - **The repository link**, `https://github.com/terimush/mistake-proofed-records-starter-kit`, on the last slide and on the handout.
 - **Their own written gate**, on paper, from the exercise.
 - **The two analytical checks**, framed as the one thing they can do on Monday without building anything.

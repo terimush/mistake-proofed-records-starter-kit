@@ -10,7 +10,7 @@ contributes *when the gates are actually enforced*, which means the conditions l
 in the form. On Route B (Dataverse) that is straightforward. On Route A (Microsoft Lists) it is achievable
 and commonly not achieved: gate conditions written as list validation formulas are enforced by the server on
 save and hold whichever client wrote the record, but the same conditions written into a form are worth
-nothing. `docs/09-microsoft-lists-build.md` shows the difference.
+nothing. [Building it on Microsoft Lists](09-microsoft-lists-build.md) shows the difference.
 
 **Two rows below are weaker on Route A whatever you do, and they are named here rather than left for you to
 find.** The **7.5.2 / 7.5.3** row says earlier stages lock on gate passage: on Route A they do not, because
@@ -20,7 +20,7 @@ there are no column-level permissions, and the only lock available is the whole 
 list directly; the refusal is real, the evaluation behind it is automated rather than declarative, and an
 auditor may reasonably want to see the flag's log.
 
-Run `docs/06-validation-and-test-plan.md`, establish which of these is true of your build, and qualify the
+Run [Validation and test plan](06-validation-and-test-plan.md), establish which of these is true of your build, and qualify the
 table accordingly. This is the document most likely to be pasted into a supplier questionnaire, which is
 exactly why it should not be the one that overstates.
 
@@ -39,7 +39,7 @@ This is where the fit is genuine. The pattern produces the kind of evidence thes
 | **8.6** Release of products and services | Evidence of conformity, traceable to the person authorizing release | `Result` plus a resolved `Inspector` identity plus a system timestamp |
 | **8.7** Control of nonconforming outputs | Nonconforming output identified and controlled; action taken; records retained | The `Nonconformance` table, with disposition captured in `Result` |
 | **10.2** Nonconformity and corrective action | React, evaluate the need for action, determine causes, implement, review effectiveness | Enforced causal depth — refused outright on both routes — plus `CorrectiveAction` with owner, due date and `Effectiveness_Check`, and an approval that cannot be given by the raiser or the owner |
-| **9.1.3** Analysis and evaluation | Analyze data on conformity and on the effectiveness of the QMS | Structured records are queryable; the checks in `02-hard-gate-pattern.md` §5 are a starting analysis |
+| **9.1.3** Analysis and evaluation | Analyze data on conformity and on the effectiveness of the QMS | Structured records are queryable; the checks in [The hard-gate pattern](02-hard-gate-pattern.md) §5 are a starting analysis |
 
 **What it does not cover in ISO terms.** Clauses 4 and 5 (context, leadership, policy), 6 (risk and
 opportunity planning), 7.1.5 (calibration of monitoring and measuring resources), 7.2 (competence), 9.2
@@ -51,7 +51,7 @@ ISO 9001:2015. The revision is at the publication stage and is expected in **Sep
 will be describing a superseded edition within weeks of this document being published. Clause numbering for
 documented information, nonconforming outputs and corrective action is not expected to move much, but do not
 take that from here — read the current standard, or ask your certification body which edition your next audit
-is against. `START-HERE.md` carries the same warning and the same date.
+is against. [Start here](../START-HERE.md) carries the same warning and the same date.
 
 ---
 

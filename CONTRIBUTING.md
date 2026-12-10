@@ -45,7 +45,7 @@ duplicate work already in progress.
 
 - **Fabricated data only.** Use the kit's conventions — `Supplier Nine`, `BRACKET-A1`, `RC-2041`, `Person A`.
   No real company, supplier, customer, product, person or part number, anywhere, including in screenshots.
-- **Gates stated as explicit conditions.** Written the way `examples/incoming-inspection-checklist.md` writes
+- **Gates stated as explicit conditions.** Written the way [Incoming inspection example](examples/incoming-inspection-checklist.md) writes
   them: a `REQUIRE` block naming every field, an `ON PASS` block naming what is stamped and what locks, and
   the refusal message a user would actually see. Prose descriptions of a gate are not enough to build from.
 - **Expected result on both routes.** State what happens on Route A (Microsoft Lists) and what happens on
@@ -69,7 +69,7 @@ duplicate work already in progress.
   the file `LICENSE` keeps its conventional name.
 - **Second person.** Address the reader as "you". Not "we", not "the user should".
 - **Plain and unhyped.** No marketing language, no exclamation marks, no emoji, and no badges other than the
-  DOI badge in `README.md`.
+  DOI badge on the [front page](README.md).
 - **No vendor pitching.** Naming a platform to describe what it does is fine and necessary. Recommending a
   product, linking a partner, or writing anything that reads as a sales route is not. That applies to my own
   work as much as anyone's.
@@ -82,7 +82,8 @@ duplicate work already in progress.
   the item rather than in the form; timestamps are system-generated; a closed record is locked against edit by
   ordinary users. On Route A, do **not** write that fields lock on gate passage or that earlier stages are
   uneditable — there are no column-level permissions on that tier and neither is true before closure.
-- **Wrap prose at roughly 110 characters** and cross-reference other files by relative path in backticks.
+- **Wrap prose at roughly 110 characters** and cross-reference other documents with a
+  relative link whose text is the document's plain title. Name code and data files by relative path in backticks.
 
 ## License and rights
 

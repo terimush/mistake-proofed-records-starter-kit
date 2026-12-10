@@ -3,7 +3,7 @@
 Honest estimate: **two working days**, not the evening earlier editions promised. The kit has now been built
 by hand from its own instructions, with a stopwatch: the first working gate set — three lists, three
 formulas, four flows — took 8.78 hours against a 4.36-hour plan (stopwatch-timed, self-reported, one build).
-The per-part figures are in `docs/09-microsoft-lists-build.md` §4, *"What Gate 1 actually cost to build"*;
+The per-part figures are in [Building it on Microsoft Lists](09-microsoft-lists-build.md) §4, *"What Gate 1 actually cost to build"*;
 plan from that table rather than from this sentence. One item from it belongs here because it changes how
 you plan: **the three validation formulas are not data entry.** They were budgeted at 31 minutes as pasting
 and took 211, about 40 % of the build, because a formula that saves is not thereby correct and has to be
@@ -11,7 +11,7 @@ proved clause by clause from the grid. Book them as design work. Budget a furthe
 stages to how your shop actually works, which matters more than the build.
 
 **Start on Lists.** It is included in most Microsoft 365 business subscriptions and it enforces more than its
-reputation suggests — `docs/09-microsoft-lists-build.md` is the complete build. Read "Choosing your platform"
+reputation suggests — [Building it on Microsoft Lists](09-microsoft-lists-build.md) is the complete build. Read "Choosing your platform"
 below first anyway, because what you can honestly claim afterward depends on where you put the rules, and
 that difference is not visible from the form.
 
@@ -38,7 +38,7 @@ duties** — are expressible as validation formulas and are genuinely enforced h
 written on the list that owns the columns it tests.** A formula sees one row of one list, so causal depth
 belongs on `Nonconformance` and the approver comparison belongs on `CorrectiveAction`; written as a single
 condition on the inspection they are unbuildable on any list, because the columns live in three places.
-`docs/09-microsoft-lists-build.md` §3 gives the exact formulas, says which list each belongs on, and covers
+[Building it on Microsoft Lists](09-microsoft-lists-build.md) §3 gives the exact formulas, says which list each belongs on, and covers
 the shadow-column technique the person columns require.
 
 **What you do not get:** column-level permissions. The smallest unit of permission is the *item*, not the
@@ -104,7 +104,7 @@ need more, and a working gated record on a license you already own beats a bette
 per-record, stage-conditional lock, and no amount of cleverness produces it on Lists.
 
 Everything else — cross-list conditions, the permission-scope ceiling, person columns in formulas — has a
-documented workaround in `docs/09-microsoft-lists-build.md`. Reach for the license when you hit the one
+documented workaround in [Building it on Microsoft Lists](09-microsoft-lists-build.md). Reach for the license when you hit the one
 thing that has none.
 
 Anything with a table store, a forms layer, server-side rules and field-level permissions will work. The
@@ -122,7 +122,7 @@ reprocessing its own write. Do this before the flow ever touches real data — a
 unpleasant to unwind, and can exhaust your request limits and get the flow suspended. Never write a trigger
 condition against a column key you have not read back from a real run's trigger output — a condition that
 names a key the connector does not use resolves to nothing, and a guard built on nothing is true on every
-save, including the flow's own (`docs/09-microsoft-lists-build.md` §7 records the two days that cost).
+save, including the flow's own ([Building it on Microsoft Lists](09-microsoft-lists-build.md) §7 records the two days that cost).
 
 **Reading the key back is only half of it: you must also watch the condition fire.** A key that is correct
 for an action is not evidence about the trigger, and the same wrong guard fails in two opposite directions —
@@ -140,7 +140,7 @@ point it at real work.
 
 ## Build order
 
-**1 · Create the three tables** exactly as in `01-data-model.md`. Get the column types right, particularly
+**1 · Create the three tables** exactly as in [The data model](01-data-model.md). Get the column types right, particularly
 the person columns — a text field where a person column belongs will quietly undermine two of the three gates.
 
 **2 · Lock the `Stage` column.** Ordinary users must not be able to set it. This step is what separates an
@@ -153,7 +153,7 @@ platform choice above.**
   the *result* of the write illegal, which gets you most of the way. Write the gate as a list validation
   formula stating what must be true of a record **at** each stage, rather than what must happen during a
   transition. A user who types `Closed` into `Stage` in grid view is then submitting an item that fails
-  validation, and the server refuses it. `docs/09-microsoft-lists-build.md` §3 shows the formula shape.
+  validation, and the server refuses it. [Building it on Microsoft Lists](09-microsoft-lists-build.md) §3 shows the formula shape.
 
   ⚠ **Leave `Stage` on the form on Route A.** It is tempting to hide it as well, and it is wrong here:
   nothing in the Lists build advances a record, so hiding the column leaves an honest inspector with no way
@@ -171,7 +171,7 @@ platform choice above.**
   formula refuses any item that is not legal at the stage it claims. The flows on this route are not
   transition rules; they maintain the machinery columns the formula reads, and stamp the timestamps
   afterward. One formula and one message per list — so the per-field message above is a Route B luxury, and
-  on Route A it lives in the canvas app or nowhere. `docs/09-microsoft-lists-build.md` §3 and §4 are the
+  on Route A it lives in the canvas app or nowhere. [Building it on Microsoft Lists](09-microsoft-lists-build.md) §3 and §4 are the
   build, and there are nine flows in it rather than five, because a SharePoint trigger binds to one list.
 
 **Set the trigger condition now, not later** — see the infinite-loop warning above. A rule that writes to the
@@ -194,7 +194,7 @@ around.
 advance control until it is satisfiable. This is courtesy, not enforcement — the rules in step 3 are the
 enforcement, and they must work even if someone bypasses this form entirely.
 
-If the form is a canvas app, read `docs/10-canvas-app-gates.md` before you put any rule in it. Two things
+If the form is a canvas app, read [Gates in the canvas app](10-canvas-app-gates.md) before you put any rule in it. Two things
 there change the design: the arrangement that makes an app-level gate genuinely enforceable rather than
 advisory, and the delegation limit that can make a counting gate silently wrong once a list passes 500 rows.
 
@@ -210,7 +210,7 @@ follows it.
 **Anchor it on a column the user sets, not on the presence of the shadow column.** A rule shaped "if there is
 an approver's email, it must differ from the raiser" fails open, because the email column is written by a
 flow *after* the save and is therefore blank at the moment the rule runs.
-`docs/09-microsoft-lists-build.md` §3 formula 3 sets out the trap and the shape that avoids it. This is worth
+[Building it on Microsoft Lists](09-microsoft-lists-build.md) §3 formula 3 sets out the trap and the shape that avoids it. This is worth
 five minutes of your attention: it is the difference between a control and a decoration, and it looks
 identical from the form.
 
@@ -226,9 +226,9 @@ path that proves where your rule lives:
 4. Approve your own action.
 
 **On Route B all four should fail. On Route A, 1, 3 and 4 should also fail** — if your gates are written as
-list validation formulas per `docs/09-microsoft-lists-build.md`, the server refuses the item whichever client
+list validation formulas per [Building it on Microsoft Lists](09-microsoft-lists-build.md), the server refuses the item whichever client
 submitted it. If any of those three succeeds, your rule is in the form and your gate is decorative; go back
-to `02-hard-gate-pattern.md` §2.
+to [The hard-gate pattern](02-hard-gate-pattern.md) §2.
 
 **Number 2 is the one that legitimately succeeds on Route A**, because validation cannot see a field's
 previous value and there is no column-level permission. That is the platform, not your build, and it is why
@@ -240,7 +240,7 @@ have, and it is the one to give an auditor rather than "the system enforces it."
 **8 · On Route A, add the closure lock.** At the final gate, have a flow running under a list-owner
 connection stop sharing the item and grant read access back. That is the strongest control available on this
 route, and the only one that makes a record genuinely fixed. Watch the unique-permission-scope count and set
-up the archive job — `docs/09-microsoft-lists-build.md` §1 has the numbers.
+up the archive job — [Building it on Microsoft Lists](09-microsoft-lists-build.md) §1 has the numbers.
 
 ## Adapting it to your process
 
@@ -255,14 +255,14 @@ need is a new system-stamped transition.
 ## Running it for real
 
 Start with one process and one team. Incoming inspection is the best first choice — the same answer
-`START-HERE.md` and `README.md` give, for the same reason: bounded, frequent
+[Start here](../START-HERE.md) and the [front page](../README.md) give, for the same reason: bounded, frequent
 enough to build habit, and low-stakes if you get the stages wrong on the first pass.
 
 Tell people plainly why the gates exist. A gate presented as bureaucracy gets resented; the same gate
 presented as "this is how you stop getting asked for records you don't have, six months later" usually
 doesn't.
 
-After a month, run the two checks in `02-hard-gate-pattern.md` §5 — the distribution of created dates, and
+After a month, run the two checks in [The hard-gate pattern](02-hard-gate-pattern.md) §5 — the distribution of created dates, and
 the dwell time between created and last-modified. They will tell you honestly whether the system is being
 used while the work happens or filled in afterward. If it is the latter, the problem is the process design
 or the training, not the software, and no amount of additional gating will fix it.

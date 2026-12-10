@@ -3,7 +3,7 @@
 A non-conformance record that will not close without causal analysis somebody actually did. Fabricated
 throughout; no real supplier, part, customer or organization appears anywhere in this kit.
 
-This is the second worked example. `examples/incoming-inspection-checklist.md` gates an inspection and
+This is the second worked example. [Incoming inspection example](incoming-inspection-checklist.md) gates an inspection and
 raises a non-conformance as a consequence. This one treats the non-conformance as the record in its own
 right, because most of them do not come from incoming inspection at all — they come from an operator who
 noticed something, a customer who complained, an internal audit finding, or a scrap ticket somebody
@@ -43,7 +43,7 @@ quietly becomes the whole response.
 
 ## What changes in the data model
 
-This uses `Nonconformance` and `CorrectiveAction` from `docs/01-data-model.md`, with a handful of additions
+This uses `Nonconformance` and `CorrectiveAction` from [The data model](../docs/01-data-model.md), with a handful of additions
 to `Nonconformance` so the record can stand alone rather than hanging off an inspection.
 
 | Column | Type | Notes |
@@ -52,7 +52,7 @@ to `Nonconformance` so the record can stand alone rather than hanging off an ins
 | `Inspection` | lookup → `Inspection` | Now **optional**. Populated only when `Source = Incoming inspection`. |
 | `Quantity_Affected` | number | How many units are implicated. Gate 1 requires it; enter 0 if genuinely none. |
 | `Cause_Level_4`, `Cause_Level_5` | text | Required only when `Severity = Critical`. Gate 2 enforces that. |
-| `Stage` | choice | `Raised` · `Contained` · `Analyzed` · `Actioned` · `Closed`. Read-only to users on Route B; **user-set on Route A**, where validation refuses any item illegal at the stage it claims — see `docs/09-microsoft-lists-build.md` §4. |
+| `Stage` | choice | `Raised` · `Contained` · `Analyzed` · `Actioned` · `Closed`. Read-only to users on Route B; **user-set on Route A**, where validation refuses any item illegal at the stage it claims — see [Building it on Microsoft Lists](../docs/09-microsoft-lists-build.md) §4. |
 | `Contained_On`, `Analyzed_On`, `Actioned_On`, `Closed_On` | date/time | One per transition, each **system-set** when its gate passes. Never user-typed. |
 
 `CorrectiveAction` gains one column:
@@ -100,12 +100,12 @@ you build. `Description` and `Containment` are multiple-lines-of-text columns, a
 formula cannot read that column type at all. `Severity`, `Source` and `Quantity_Affected` are choice and
 number columns and validate normally. For the two narrative fields, pick one: make them a single line of text
 and accept 255 characters, have the flow write companion length columns that validation *can* test, or accept
-a flow check with revert. `docs/09-microsoft-lists-build.md` §1 sets out the trade.
+a flow check with revert. [Building it on Microsoft Lists](../docs/09-microsoft-lists-build.md) §1 sets out the trade.
 
 **On `Quantity_Affected is not blank` when the honest answer is zero.** Confirm on your own tenant how
 `ISBLANK` behaves against an empty number column before you rely on this one — an empty number and a typed
 zero are not always distinguishable in a formula, and this gate depends on the difference. Test it: save a
-record with the field empty, then one with `0`, and see which is refused. `docs/06-validation-and-test-plan.md`
+record with the field empty, then one with `0`, and see which is refused. [Validation and test plan](../docs/06-validation-and-test-plan.md)
 T05 does the same test from the other direction.
 
 ### `Contained` → `Analyzed` · Gate 2
@@ -167,12 +167,12 @@ owner is a wish."*
 
 **`Due >= today` matters more than it looks.** Without it, the fastest way through this gate is a due date
 in the past, which closes the stage and creates an action that is overdue the moment it exists. That
-record then sits in the overdue panel of `examples/compliance-status-dashboard.md` forever, and people stop
+record then sits in the overdue panel of [Compliance dashboard example](compliance-status-dashboard.md) forever, and people stop
 trusting the panel rather than fixing the record.
 
 **It is also the one condition here that must be evaluated at the transition and nowhere else.** Every other
 condition in this example is safe to write as a statement about which states are legal — the shape
-`docs/09-microsoft-lists-build.md` §3 recommends, and the reason those rules hold on every write path. This
+[Building it on Microsoft Lists](../docs/09-microsoft-lists-build.md) §3 recommends, and the reason those rules hold on every write path. This
 one is not, because its truth changes on its own. Write `Due >= today` into a state rule and a record at
 `Actioned` becomes retrospectively illegal the day its action falls overdue, through nobody's action: the
 next write to it is refused, or a revert flow pushes it back to `Analyzed`, and it can never reach `Closed`.
@@ -199,7 +199,7 @@ Refusal messages, separately:
 *"The approver cannot be the person who owned the action."*
 *"The effectiveness check was recorded before the action was completed. Check the sequence."*
 
-**Two separations, not one.** `examples/incoming-inspection-checklist.md` blocks the raiser from approving.
+**Two separations, not one.** [Incoming inspection example](incoming-inspection-checklist.md) blocks the raiser from approving.
 This example also blocks the *owner* from approving their own action, which is the more common real-world
 version — the person who fixed it is usually the person best placed to say it is fixed, and that is exactly
 why they should not be the one who says it.
@@ -241,7 +241,7 @@ Same split as everywhere else in this kit, and it bites harder here because this
 
 - **The causal-depth conditions are enforceable on either route.** Written as a list validation formula, the
   three-levels-all-different rule holds on Microsoft Lists on every write path. This is the single most
-  valuable condition in the kit and the free platform enforces it — see `docs/09-microsoft-lists-build.md` §3.
+  valuable condition in the kit and the free platform enforces it — see [Building it on Microsoft Lists](../docs/09-microsoft-lists-build.md) §3.
 - **Both approver separations are enforceable on Lists — on the `CorrectiveAction` list, not on this one, and
   only if the rule is anchored correctly.** `Approved_By` and `Owner` both live on `CorrectiveAction`, so
   `Approved_By <> Owner` is a comparison within one row. `Raised_By` lives on `Nonconformance`, so for the
@@ -249,7 +249,7 @@ Same split as everywhere else in this kit, and it bites harder here because this
   down onto the action. Both comparisons are then within one row and validation refuses an invalid approval
   outright, on every write path — **provided the rule keys on an `Approved` yes/no the user sets, and not on
   whether the approver's shadow email is present.** The second shape fails open, silently, for the reason
-  `docs/09-microsoft-lists-build.md` §3 formula 3 sets out. Read that before you write this one. Note where the
+  [Building it on Microsoft Lists](../docs/09-microsoft-lists-build.md) §3 formula 3 sets out. Read that before you write this one. Note where the
   refusal lands: it stops the approval being *recorded*, rather than stopping the non-conformance closing
   afterward. That is the stronger control and the more accurate sentence.
 - **The comparisons run on shadow text columns**, because a validation formula cannot compare person columns.
@@ -257,7 +257,7 @@ Same split as everywhere else in this kit, and it bites harder here because this
   making it impossible. Say the true version.
 - **Gate 3's "a corrective action exists" cannot be validated on this list**, because it reads a second list.
   Have the flow maintain a count or a yes/no on the non-conformance and validate against that, per
-  `docs/09-microsoft-lists-build.md` §3, or accept a flow check with revert.
+  [Building it on Microsoft Lists](../docs/09-microsoft-lists-build.md) §3, or accept a flow check with revert.
 - **Gate 4 is almost entirely cross-list.** Every condition except `Approved_By <> Raised_By` reads
   `CorrectiveAction` columns, so from this list it is a flow check or a flag. The refusals that matter —
   approver ≠ owner, approver ≠ raiser — happen on `CorrectiveAction` when the approval is entered, which is
@@ -271,8 +271,8 @@ Same split as everywhere else in this kit, and it bites harder here because this
   there, because no platform in this kit puts a record beyond a sufficiently privileged administrator. The
   second sentence is the one people want to say, so it is the one worth being careful about.
 
-The test suite in `docs/06-validation-and-test-plan.md` is written against
-`examples/incoming-inspection-checklist.md`, so adapt rather than copy. T09 and T10 cover the separation of
+The test suite in [Validation and test plan](../docs/06-validation-and-test-plan.md) is written against
+[Incoming inspection example](incoming-inspection-checklist.md), so adapt rather than copy. T09 and T10 cover the separation of
 duties and the display-name trap and transfer directly. Nothing in that suite covers this example's
 distinguishing conditions — the second separation (`Approved_By <> Owner`), the causal-difference checks, the
 critical five-level branch, or `Verified_On > Completed_On` — so write those four tests yourself before you

@@ -5,7 +5,7 @@ supplier, part, customer or organization appears anywhere in this kit.
 
 This is the third worked example, and the hardest of the three to get right — not technically, but because
 it is the one that touches people who are being paid to make parts rather than to fill in records. Read
-`docs/05-rollout-runbook.md` before you build it.
+[Rollout runbook](../docs/05-rollout-runbook.md) before you build it.
 
 ---
 
@@ -19,7 +19,7 @@ reasonable memory.
 
 A record created on Thursday afternoon is not evidence that a check happened on Tuesday. It is a statement
 that somebody believes it did. The two look identical in a filing cabinet and completely different under the
-distribution check in `docs/02-hard-gate-pattern.md` §5.
+distribution check in [The hard-gate pattern](../docs/02-hard-gate-pattern.md) §5.
 
 The gate here is therefore not about what is in the record. It is about **when the record came into
 existence relative to the work**.
@@ -42,7 +42,7 @@ Work order:  Open ────────────────────�
 
 ## What changes in the data model
 
-This adds a fourth and fifth table to the three in `docs/01-data-model.md`. They are optional — nothing in
+This adds a fourth and fifth table to the three in [The data model](../docs/01-data-model.md). They are optional — nothing in
 the other two worked examples needs them.
 
 ### Table 4 — `Operation`
@@ -61,7 +61,7 @@ One row per operation on a work order. This is the record that carries the stage
 | `Required_Checks` | number | **Calculated**, not typed — see the note below. Gate 2 compares against it. Zero is a legitimate value. |
 | `Operator` | person | Resolved directory identity. Not free text. |
 | `SignedOff_By` | person | Gate 3 requires it, and requires it to differ from `Operator` and from every checker. |
-| `Stage` | choice | `Ready` · `Running` · `Verified` · `SignedOff`. Read-only to users on Route B; **user-set on Route A**, where validation refuses any item illegal at the stage it claims — see `docs/09-microsoft-lists-build.md` §4. |
+| `Stage` | choice | `Ready` · `Running` · `Verified` · `SignedOff`. Read-only to users on Route B; **user-set on Route A**, where validation refuses any item illegal at the stage it claims — see [Building it on Microsoft Lists](../docs/09-microsoft-lists-build.md) §4. |
 | `Released_On`, `Verified_On`, `SignedOff_On` | date/time | Each **system-set** when its gate passes. |
 | `Check_Frequency_At_Release` | number | **Route A machinery.** The flow copies `Check_Frequency` here when Gate 1 passes, and `Required_Checks` is computed from this rather than from the live column — see Gate 1. |
 | `Nonconformance` | lookup → `Nonconformance`, **multi-value** | Set when any check fails. Multi-value, because one operation can raise more than one — Gate 3 says "all linked non-conformance records" and means it. |
@@ -91,7 +91,7 @@ list validation cannot see a second list at all. Have the flow maintain an `InPr
 one is deleted. Counting every check instead reads three when one in-process check was performed, and the
 gate then passes an operation that was never checked — which is worse than having no gate, because the number
 looks like evidence. The comparison then happens between two numbers on one record, which validation can
-enforce and no query can get wrong. `docs/10-canvas-app-gates.md` §5 step 5 has the technique and the
+enforce and no query can get wrong. [Gates in the canvas app](../docs/10-canvas-app-gates.md) §5 step 5 has the technique and the
 reconciliation job that keeps the counter honest.
 
 **`Required_Checks` must be calculated, never typed.** Set it as
@@ -230,7 +230,7 @@ want to have with a supervisor rather than an auditor.
 
 **What this condition does not catch**, and you should say so out loud when you present this: checks entered
 in bulk *during* the run, twenty minutes before the end. The timestamps are all after release and all
-plausible. The distribution and dwell checks in `docs/02-hard-gate-pattern.md` §5 are what catch that, and
+plausible. The distribution and dwell checks in [The hard-gate pattern](../docs/02-hard-gate-pattern.md) §5 are what catch that, and
 they are analytical rather than preventive. No gate can distinguish a check recorded promptly from a check
 recorded promptly-ish.
 
@@ -252,8 +252,8 @@ Refusal messages, separately:
 *"This operation has an open non-conformance. Close it, or record the concession."*
 
 **This gate needs a column the core model does not have.** `Nonconformance.Stage` is added by the
-`examples/nonconformance-intake.md` extension, not by this one. If you want the last condition, take that
-extension's five-value `Stage` and its transition timestamps as well — `docs/01-data-model.md` notes the
+[Non-conformance intake example](nonconformance-intake.md) extension, not by this one. If you want the last condition, take that
+extension's five-value `Stage` and its transition timestamps as well — [The data model](../docs/01-data-model.md) notes the
 dependency. There is no concession field in the model either; if you use the concession branch, add one, and
 make it a reference to a document rather than a free-text box.
 
@@ -318,7 +318,7 @@ verification, and none of them was typed by a person.
   in the `ProductionCheck` list and a validation formula cannot read a second list. The parts that live on the
   `Operation` record itself — `Quantity_Made` present, `Check_Frequency` set, `SignedOff_By` differing from
   `Operator` via the shadow-column technique — do validate. The counting is flow-checked and reverted. See
-  `docs/09-microsoft-lists-build.md`.
+  [Building it on Microsoft Lists](../docs/09-microsoft-lists-build.md).
 - **Gate 2 splits into three, and it is worth knowing which third is which.** The coverage comparison becomes
   a validation formula once the flow maintains `InProcess_Check_Count` on the operation — two numbers on one
   row. The anti-retrospective condition becomes one too, once the flow copies `Released_On` down onto each
@@ -326,13 +326,13 @@ verification, and none of them was typed by a person.
   non-conformance", both of which count or inspect rows in the other list; those are flow-checked and
   reverted. So the headline condition of this example is a refusal on Route A, and the two supporting ones
   are detections. Say it that way round.
-- **The approver-style rules here need the same anchoring care as `docs/09-microsoft-lists-build.md` §3
+- **The approver-style rules here need the same anchoring care as [Building it on Microsoft Lists](../docs/09-microsoft-lists-build.md) §3
   formula 3.** `SignedOff_By <> Operator` compares two shadow columns a flow writes after the save. Key the
   rule on `Stage = SignedOff`, which the user sets, and require both shadow columns to be present — never on
   whether the sign-off email happens to be there, or the gate passes every sign-off made in a single action.
 - **The locks are the difference, and here they matter more than in the other two examples**, because the
   thing being protected is a timestamp. On Route B, `Checked_On` can be protected by a server-side rule that
-  rejects any update to it once the record exists — read `docs/03-implementation-guide.md` step 4 first,
+  rejects any update to it once the record exists — read [Implementation guide](../docs/03-implementation-guide.md) step 4 first,
   because column security profiles do **not** do what people assume here. On Route A there is no equivalent
   while the check record is open: validation cannot see a field's previous value, so a user with grid access
   can set a check's timestamp to any value they like. What you *can* do on Lists is lock each check record
@@ -343,15 +343,15 @@ verification, and none of them was typed by a person.
   is invisible to the operator who recorded it, to the person signing the operation off, to Gate 2's own
   refusal message and to the coverage panel on the dashboard. Follow it with `Grant access` at the
   **Visitors** role — read, not Members, which is edit — exactly as the closure lock in
-  `docs/09-microsoft-lists-build.md` §3 does. Do that, and the anti-retrospective condition holds. Watch the
+  [Building it on Microsoft Lists](../docs/09-microsoft-lists-build.md) §3 does. Do that, and the anti-retrospective condition holds. Watch the
   permission-scope count and the daily request allowance, because this is the highest-volume table in the kit
   and it reaches both ceilings first.
 - **The blunt version:** if the claim you need to make is "our in-process check records were created while
   the run was happening", Route A does not support it and Route B does. There is no wording that fixes this;
   it is a platform fact.
 
-The test suite in `docs/06-validation-and-test-plan.md` is written against
-`examples/incoming-inspection-checklist.md`, so adapt rather than copy: run T11 (direct table write) against
+The test suite in [Validation and test plan](../docs/06-validation-and-test-plan.md) is written against
+[Incoming inspection example](incoming-inspection-checklist.md), so adapt rather than copy: run T11 (direct table write) against
 `Operation.Stage`, T13 (timestamp integrity) against `ProductionCheck.Checked_On` rather than `Inspected_On`,
 and T09 (separation of duties) against `SignedOff_By` versus `Operator` and versus every `Checked_By`. The
 timestamp test is not optional here — it is the one this example depends on.
@@ -387,5 +387,5 @@ lot beyond whatever you put in `Item`, and no machine data capture.
 
 It also asks more of shop-floor people than the other two examples, on a shorter clock, in an environment
 where a form that takes ninety seconds too long simply will not get used. If you build one thing from this
-kit and you have never done this before, build `examples/nonconformance-intake.md` first and come back to
+kit and you have never done this before, build [Non-conformance intake example](nonconformance-intake.md) first and come back to
 this one when the organization has some evidence that the gates were worth it.

@@ -16,7 +16,7 @@ One or two sentences. If it relates to an issue, link it.
       are enforced by list validation on every write path, but there are no column-level permissions, so a
       field can be altered after its stage has passed until closure. Route B is where per-column, per-record,
       stage-conditional locking becomes available. See `docs/03-implementation-guide.md`.
-- [ ] **Cross-references resolve.** Every relative path in backticks points at a file that exists, and every
+- [ ] **Cross-references resolve.** Every relative link and every path in backticks points at a file that exists, and every
       section reference points at a section that exists.
 - [ ] **`CHANGELOG.md` updated** under `## [Unreleased]`.
 - [ ] Style read: second person "you", no marketing language, no exclamation marks, no emoji, prose wrapped at

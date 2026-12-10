@@ -16,28 +16,28 @@ So the design rule for this dashboard is the opposite of the usual one. It is no
 are fine. Half of it exists to show you the ways your own records might be worthless, and those panels come
 first, before anything anyone would want to put on a wall.
 
-Do not build this until `docs/07-gate-self-test.md` gives you an honest answer about the system underneath
+Do not build this until [Gate self-test](../docs/07-gate-self-test.md) gives you an honest answer about the system underneath
 it.
 
 ## What it is
 
-Six read-only panels over the tables in `docs/01-data-model.md`, the `Nonconformance` extension in
-`examples/nonconformance-intake.md` (panels 2, 3 and 4 need its `Stage` and transition timestamps), and the
-two optional tables in `examples/production-hard-gate-checklist.md` (panels 5 and 6). No new tables, no new
+Six read-only panels over the tables in [The data model](../docs/01-data-model.md), the `Nonconformance` extension in
+[Non-conformance intake example](nonconformance-intake.md) (panels 2, 3 and 4 need its `Stage` and transition timestamps), and the
+two optional tables in [Production checks example](production-hard-gate-checklist.md) (panels 5 and 6). No new tables, no new
 columns, no writes of any kind. Build it
 as views, a report page, or a saved set of queries — whatever your platform gives you. The queries below are
 written generically so they port.
 
 **It must be read-only, and that is a structural requirement rather than a preference.** A dashboard with an
 "update" button on it is a second write path into your tables, and a second write path is exactly what
-`docs/02-hard-gate-pattern.md` §2 warns about. If someone can change a record from the dashboard, every gate
+[The hard-gate pattern](../docs/02-hard-gate-pattern.md) §2 warns about. If someone can change a record from the dashboard, every gate
 you built is now conditional on that page also implementing them.
 
 ---
 
 ## Panel 1 — Record creation over time
 
-**The distribution check from `docs/02-hard-gate-pattern.md` §5, as a permanent panel rather than a
+**The distribution check from [The hard-gate pattern](../docs/02-hard-gate-pattern.md) §5, as a permanent panel rather than a
 one-off.** This is first for a reason.
 
 ```
@@ -73,8 +73,8 @@ COMPUTE  dwell = Modified_On − Created_On
 DISPLAY  median, and count of records with dwell < 60 seconds
 ```
 
-**Use created-to-last-modified, not created-to-closed**, matching `docs/02-hard-gate-pattern.md` §5 and
-`docs/07-gate-self-test.md`. Measuring to closure silently drops every record that never closed, which is
+**Use created-to-last-modified, not created-to-closed**, matching [The hard-gate pattern](../docs/02-hard-gate-pattern.md) §5 and
+[Gate self-test](../docs/07-gate-self-test.md). Measuring to closure silently drops every record that never closed, which is
 exactly the population most likely to be unhealthy.
 
 **The single number worth watching is the second one.** Records created and closed inside a minute were not
@@ -95,7 +95,7 @@ Add the same for `Operation` records not at `SignedOff`, and for `Inspection` re
 
 **The interesting bucket is `Contained` and over 30 days.** Those are non-conformances where the immediate
 problem was handled and the analysis never happened — the failure mode
-`examples/nonconformance-intake.md` Gate 2 exists to prevent, showing up as a queue rather than as a
+[Non-conformance intake example](nonconformance-intake.md) Gate 2 exists to prevent, showing up as a queue rather than as a
 missing record. The gate stops them closing; it cannot make anyone work them.
 
 ## Panel 4 — Corrective actions overdue
@@ -111,7 +111,7 @@ ORDER BY Due ascending
 **Group by owner and show it to owners.** An overdue list nobody sees by name is a list that grows.
 
 **One honesty note.** This panel is only meaningful because
-`examples/nonconformance-intake.md` Gate 3 refuses a due date in the past. Without that condition the panel
+[Non-conformance intake example](nonconformance-intake.md) Gate 3 refuses a due date in the past. Without that condition the panel
 fills with actions that were overdue the moment they were created, everyone learns to ignore it, and you
 have built a very good way of hiding the four that matter among forty that never did.
 
@@ -160,7 +160,7 @@ DISPLAY  count where actual < required
 ```
 
 On a correctly built system this should sit at zero, because Gate 2 in
-`examples/production-hard-gate-checklist.md` refuses the transition. **That is precisely why it is worth
+[Production checks example](production-hard-gate-checklist.md) refuses the transition. **That is precisely why it is worth
 displaying.** A number that ought to stay at zero is the cheapest possible monitor on whether your gate is
 still running — if it moves, something changed: a rule was disabled, a new form was added, an import path
 appeared, or somebody has been editing the underlying table.
@@ -230,12 +230,12 @@ the app starts, which must equal the Data row limit setting) and shows a red lin
 list it reads has reached it. The home page shows a count at the limit as "500+". A "should be zero" panel is the
 dangerous case: past the limit it can show zero while a breaking row sits beyond it, so it carries the same
 notice. This was tried by lowering the limit to 3 and then 2 in the editor, not with more than 500 real rows; see
-test T24 in `docs/06-validation-and-test-plan.md`. If your lists will pass the limit, count with a filter the data
-source can run (see `docs/10-canvas-app-gates.md` §5) instead of relying on the notice.
+test T24 in [Validation and test plan](../docs/06-validation-and-test-plan.md). If your lists will pass the limit, count with a filter the data
+source can run (see [Gates in the canvas app](../docs/10-canvas-app-gates.md) §5) instead of relying on the notice.
 
 ## What this example does not do
 
 It is not a quality management review, it does not compute cost of quality, it has no trend analysis or
 statistical process control, and it makes no attempt at forecasting. It has no gates and enforces nothing —
 it reads. Every claim it appears to make depends entirely on the system underneath it, which is why the
-first thing to build is not this page but the honest answer in `docs/07-gate-self-test.md`.
+first thing to build is not this page but the honest answer in [Gate self-test](../docs/07-gate-self-test.md).
