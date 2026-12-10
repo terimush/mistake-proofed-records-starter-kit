@@ -1846,3 +1846,11 @@ With your yes, I ran the first test saves in Studio's preview of the draft app, 
 - Not tested: another site or tenant, the helper without Python, importing all 16, running the copy.
 - Each import needs a manual file pick, so 16 flows means 16 imports.
 - Committed locally, not pushed.
+
+### 9 Dec 2026 22:05 (computer clock) - A0: flow packages and PowerShell helper added
+
+- `flows/`: the 16 packages with the site address and the five list names replaced by placeholders, the author's account and tenant details removed (checked: no tenant, account, site or list identifier left in any file). `flows/README.md` gives the steps.
+- `tools/Prepare-FlowPackages.ps1`: offline, no sign-in. Reads a list page the adopter saves from their browser (XML or JSON) or a hashtable, fills the placeholders, writes new zips to an output folder, stops if a list is missing or a placeholder is left.
+- Tested here (Windows PowerShell 5.1): all 16 written; the F1a result is identical in content to the zip Microsoft accepted on 9 Dec (21:14); a missing list stops with a message. The list page used was a hand-made XML file shaped like SharePoint's; a real saved page was not tried.
+- Not tested: the saved-page route against a real site (the browser may show JSON or XML), another tenant, importing the new zips (only the earlier F1a copy was imported), PowerShell 7.
+- Committed locally, not pushed.
