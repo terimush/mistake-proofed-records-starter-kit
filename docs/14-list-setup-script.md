@@ -17,7 +17,9 @@ B is where per-column, per-record, stage-conditional locking becomes available. 
    anything pasted there runs with your sign-in. That is why you read the file first. It shows its plan and asks
    before it creates anything. At the end it prints a **setup code**: one line starting `{"site":`. Copy it.
 3. **Get your files ready.** Open `tools/prepare.html` from your downloaded copy of the kit (double-click it), paste
-   the setup code and press the button. Save the two files it offers. The page works on your computer only.
+   the setup code and press the button. Save the two files it offers. The page works on your computer only. If you
+   already have these flows and want to tell the new copies apart, type an ending such as `TEST` in the optional box;
+   it is added to the sixteen flow names. It does not rename the app: give the app its own name when you save it.
 4. **Import the flows.** In Power Automate: My flows, Import, Import Package (Legacy), choose `AllFlows.zip`. All
    sixteen flows are listed and already set to **Create as new**. Choose your SharePoint connection, then Import.
 5. **Switch the flows on.** They arrive switched off. In My flows, switch on each of the sixteen.
@@ -57,6 +59,7 @@ Tried by the author only, in one tenant, on 9 and 10 December 2026.
 | Run against the hand-built site | No differences, changed nothing |
 | Records that break each formula, and a repeated reference | Refused |
 | Preparation page, with a test site's setup code | Made both files; refused text that is not a setup code |
+| The optional name ending | All sixteen names in the package ended with it; unusual characters were refused. A package made with an ending was not imported |
 | App file made by the page | Opened from file in Studio after the two connections were allowed. Without re-adding any list it showed the test site's record, the eleven guide topics from `AdminGuide` and the list counts on the Health check. It was not saved or published, and nothing was written through it |
 | `AllFlows.zip` | A copy with test names imported all sixteen at once, they switched on, and one flow was seen to run. The file made by the page was accepted at upload and not imported |
 
