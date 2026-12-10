@@ -1805,3 +1805,44 @@ With your yes, I ran the first test saves in Studio's preview of the draft app, 
 
 - With the owner's yes. The 15 screen headers now read "Quality Records App". The first publish attempt did not create a version (the version list still ended at the 7 Dec publish); the second reported "Publish successful".
 - Published app after Refresh: the header behind the data-access prompt reads "Quality Records App". The prompt was NOT accepted, so nothing else was checked in the published app. Docs and the website still use the lowercase "app". Nothing committed or pushed.
+
+### 9 Dec 2026 05:17 (computer clock) - A0: Sandbox environment refused, tenant has no database capacity
+
+- With the owner's yes, a Sandbox environment was tried from the admin centre (North America, name "kit-test"). It was refused: the organisation needs at least 1 GB of database capacity. Nothing was created. No tenant setting was changed; the option to turn on environment routing (for developer environments) was not taken.
+- This is the likely reason the default environment has no Dataverse database and its currency list was empty. Whether the flows can be added to a solution, and whether an ordinary maker can import one, remain untested.
+- Nothing committed or pushed.
+
+### 9 Dec 2026 05:33 (computer clock) - A0: Developer Plan route is closed (Microsoft Learn)
+
+- Read Microsoft's Developer Plan page (last updated 26 Oct 2026). Since 15 Nov 2026, signing up no longer creates a developer environment; unmanaged developer environments are suspended from 15 Dec 2026 and deleted from 15 Jan 2027; each user may create one managed developer environment (for example through environment routing), and users need a premium licence to run assets in it.
+- No sign-up was made and nothing was created or changed. Q1 and Q2 stay untested; the free routes to Dataverse for an adopter on a plain Microsoft 365 tenant are closed or need a premium licence.
+- Nothing committed or pushed.
+
+### 9 Dec 2026 05:51 (computer clock) - A0: Trial environment with Dataverse created for testing
+
+- With the owner's yes: a Trial environment named "kit-test" (North America, 30 days) was created in the admin centre, then a Dataverse database was added (English (United States), USD, open access, no sample data). It shows Ready with Dataverse = Yes. Trial environments do not use database capacity, so the 1 GB capacity message did not apply.
+- The tenant itself has 0 MB Dataverse capacity: its only paid product is Microsoft 365 Business Standard with Copilot, which carries none. The default environment still has no database. The 16 flows are in the default environment, so they cannot be added to a solution there; testing Q1 means copying one into kit-test first.
+- The trial ends on its own after 30 days. Nothing committed or pushed.
+
+### 9 Dec 2026 06:06 (computer clock) - A0: F1a package cannot be imported into the Dataverse test environment
+
+- F1a was exported as a package (a zip saved to the owner's Downloads folder; it holds tenant details, so it stays out of the repo). On opening it in the kit-test import page, the page refused: importing packages with flows is disabled because the "Create in Dataverse solutions" option is enabled by the admin; use solution import instead. The Import button stayed greyed out; nothing was imported or created in kit-test.
+- Meaning for Q1: a flow built outside a solution cannot be carried into a Dataverse environment as a package, and cannot be added to a solution in the default environment because that environment has no database. The 16 flows would have to be rebuilt inside a solution. Not tried: rebuilding one.
+- Nothing committed or pushed.
+
+### 9 Dec 2026 06:27 (computer clock) - A0: all 16 flows exported and read locally
+
+- With the owner's yes, the 16 flows were exported as packages (small zips in the owner's Downloads folder; they hold tenant details and stay out of the repo) and read as text. Nothing was imported or changed in the tenant.
+- All 16 flows use only the SharePoint connector plus built-in steps (recurrence, compose, select, filter, condition, loops); 86 connector references, all SharePoint. No other connector and no premium connector.
+- The site address and a list identifier are typed into 83 separate steps (one site, five lists). No e-mail address or person is typed into any flow.
+- By trigger: Inspection 3 flows (F1a, F3a, F4); Nonconformance 7 (F1b, F2a, F3b, F7, F8, F9, F11); CorrectiveAction 4 (F1c, F2b, F3c, F10); scheduled 2 (F5, F6). Merging within a trigger list could reduce the count but would change tested behaviour; not done.
+- Nothing committed or pushed.
+
+### 9 Dec 2026 21:20 (computer clock) - A0: rewriting helper tested on F1a
+
+- Built an offline helper (not in the repo) that rewrites the site address and list identifiers inside an exported flow package and blanks the author's account details.
+- Test 1, made-up list identifiers: the package uploaded and the edits were read; import refused with "List not found" (404). Nothing created.
+- Test 2, real list identifiers, "Create as new" in the default environment: "All package resources were successfully imported". The copy was created switched off, owned by the importing user, with the SharePoint connection attached. It was never switched on or run, then deleted. The 16 real flows were untouched. The flow checker showed one warning, not read.
+- Not tested: another site or tenant, the helper without Python, importing all 16, running the copy.
+- Each import needs a manual file pick, so 16 flows means 16 imports.
+- Committed locally, not pushed.
