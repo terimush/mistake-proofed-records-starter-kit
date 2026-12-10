@@ -46,6 +46,8 @@
     ribs.forEach(function (r) { r.t = top(r.el.parentNode); });
     if (trk) trkTop = top(trk);
   }
+  /* how far the middle of the screen is outside a chapter; 0 while you are anywhere inside it, however long it is */
+  function away(i, y) { var m = y + vh * .5; return Math.max(0, pos[i].t - m, m - (pos[i].t + pos[i].h)); }
   function offset(i, y) { return pos[i].t - y + Math.min(pos[i].h, vh) * .5 - vh * .5; }
 
   /* one animation loop. each value eases toward its target at the same speed on any screen refresh rate */
@@ -68,7 +70,7 @@
   var links = tabs ? [].slice.call(tabs.querySelectorAll("a")) : [], ind = tabs ? tabs.querySelector(".ind") : null, cur = -2;
   function spy(y) {
     var best = -1, bd = 1e9;
-    if (pos.length && y > pos[0].t - vh * .6) for (var i = 0; i < pos.length; i++) { var d = Math.abs(offset(i, y)); if (d < bd) { bd = d; best = i; } }
+    if (pos.length && y > pos[0].t - vh * .6) for (var i = 0; i < pos.length; i++) { var d = away(i, y); if (d < bd) { bd = d; best = i; } }
     if (dock) dock.classList.toggle("stuck", y > 70);
     if (best === cur) return; cur = best;
     dots.forEach(function (a, i) { a.setAttribute("aria-current", i === best ? "true" : "false"); });
@@ -95,7 +97,7 @@
   /* each chapter settles in and eases back; the big numerals drift */
   chs.forEach(function (c, i) {
     var num = c.querySelector(".num");
-    add(function (y) { return cl(1 - Math.max(0, Math.abs(offset(i, y)) / vh - .24) * 1.2, 0, 1); },
+    add(function (y) { return cl(1 - (away(i, y) / vh) * 1.6, 0, 1); },
       function (v) { c.style.opacity = (.4 + .6 * v).toFixed(3); c.style.scale = (.98 + .02 * v).toFixed(4); }, 1, .1);
     if (num) add(function (y) { return cl(offset(i, y) / vh, -1.4, 1.4); }, function (v) { num.style.transform = "translate3d(0," + (v * -60).toFixed(1) + "px,0)"; }, 0, .1);
   });

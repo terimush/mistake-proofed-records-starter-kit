@@ -190,3 +190,7 @@ body:not(.home) .topnav nav{margin:0}
 @media (max-width:56rem){.masthead .brand{font-size:1.1rem}.masthead .brand svg{flex-basis:36px;width:36px;height:36px}.masthead .bt small{font-size:.66rem}
 body:not(.home) .topnav-in{justify-content:space-between}.menu-js body:not(.home) .topnav .menu-btn:not([hidden]){margin-left:0}}
 @media print{.masthead nav,.masthead button{display:none}}
+
+/* the way in to the draft app */
+.appgo{display:flex;flex-wrap:wrap;gap:.6rem;margin:.9rem 0 0}
+.silk .appcard{margin-top:14px}
