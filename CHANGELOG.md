@@ -11,16 +11,16 @@ All notable changes to this kit are recorded here. The format follows
 
 ### Added
 
-- **A draft Power App**, `app/QMS_App.msapp`, with `app/README.md`. It is a draft with 15 screens, built by
-  its author in a personal tenant with synthetic data, and it has not been reviewed or tested by anyone but
-  its author. The SharePoint site address and IDs in this copy are placeholders, so its data sources point
-  nowhere until you re-point them. It is not part of version 2.0.0.
+- **A draft Power App**, `app/Quality_Records_App.msapp`, with `app/README.md`, saved from the author's build on
+  9 December 2026. It replaces the `QMS_App.msapp` draft of 6 December. Built by its author in a personal tenant with
+  synthetic data; not reviewed or tested by anyone but its author; this scrubbed file has not been imported. The site
+  address and IDs are placeholders. It is not part of version 2.0.0.
 - **`docs/13-app-settings-and-admin.md`** — what a canvas app's admin pages may let an administrator change without
   Studio and what never belongs on a settings page, how to change each protected item (stage names, choice values,
   causal depth, who may approve, required columns, validation, permissions, flows) deliberately, how a settings change
   and its restore are logged, and why who may change a setting is a SharePoint permission on the settings lists and not
   a page. It describes one worked build made and tested by one person in one tenant, with a tested / not-tested table. The
-  app file under `app/` is an earlier draft of that build.
+  app file under `app/` is a copy of that build.
 - **Flow packages** in `flows/` (sixteen zip files with placeholders) and `tools/Prepare-FlowPackages.ps1`, which
   fills in your site address and list identifiers offline. Tried by the author on one flow in one tenant, before the
   internal IDs in the packages were replaced; see `flows/README.md` for what was not tried.
@@ -43,7 +43,7 @@ All notable changes to this kit are recorded here. The format follows
   when a list they read has reached it; the overdue list says "Oldest 100 of N". New test **T24** in
   `docs/06-validation-and-test-plan.md`, and a "Row limit" note in `examples/compliance-status-dashboard.md`. Tried
   only with the limit lowered to 3 and 2 in the editor, not with more than 500 real rows. The app file under `app/`
-  does not include this.
+  includes this.
 
 ---
 
