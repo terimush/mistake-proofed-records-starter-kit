@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get your flows and app ready</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; color: #1c2433; }
+  textarea { width: 100%; height: 8rem; font: 13px monospace; }
+  button { font: inherit; padding: .5rem 1rem; }
+  #say { white-space: pre-wrap; }
+  .bad { color: #b91c1c; }
+  a.get { display: inline-block; margin: .25rem 1rem .25rem 0; }
+</style>
+</head>
+<body>
+<h1>Get your flows and app ready</h1>
+<p>This page works on your computer only. It does not sign in, and it sends nothing anywhere. It puts your site
+address and list identifiers into the kit's flow package and app file, and gives you the two filled-in files.</p>
+<ol>
+  <li>Run <code>tools/setup-lists.js</code> on your site (see <code>docs/14-list-setup-script.md</code>).</li>
+  <li>Copy the <b>setup code</b> it prints at the end: one line that starts with <code>{"site":</code>.</li>
+  <li>Paste it here and press the button.</li>
+</ol>
+<textarea id="code" aria-label="Setup code" placeholder='{"site":"https://...","lists":{...}}'></textarea>
+<p><button id="go">Get my files ready</button></p>
+<p id="say" role="status"></p>
+<p id="files"></p>
+<script>
+const TEMPLATES = { 'AllFlows.zip': '@@FLOWS@@', 'Quality_Records_App.msapp': '@@APP@@' };
+const FLOW_LISTS = ['Flow_Log', 'Nonconformance', 'CorrectiveAction', 'Inspection', 'Inspection_Archive'];
+const APP_LISTS = ['Inspection', 'Nonconformance', 'CorrectiveAction', 'Flow_Log', 'AppSettings', 'SettingsLog', 'AdminGuide', 'BugReports'];
+const GUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// ----- Zip handling: copy every entry as it is, rewrite only the ones that need filling in ---------
+const CRC = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+const inflate = async b => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+const join = parts => { const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0)); let at = 0; for (const p of parts) { out.set(p, at); at += p.length; } return out; };
+const header = (size, fields) => { const b = new Uint8Array(size), v = new DataView(b.buffer); for (const [at, value, width] of fields) width === 2 ? v.setUint16(at, value, true) : v.setUint32(at, value, true); return b; };
+
+async function rewriteZip(zip, wanted, change) {
+  const v = new DataView(zip.buffer, zip.byteOffset, zip.byteLength);
+  let end = zip.length - 22;
+  while (end >= 0 && v.getUint32(end, true) !== 0x06054b50) end--;
+  if (end < 0) throw new Error('The template inside this page is damaged. Download the kit again.');
+  const count = v.getUint16(end + 10, true);
+  let at = v.getUint32(end + 16, true), offset = 0;
+  const locals = [], central = [];
+  for (let i = 0; i < count; i++) {
+    const method = v.getUint16(at + 10, true), time = v.getUint32(at + 12, true);
+    let crc = v.getUint32(at + 16, true), packed = v.getUint32(at + 20, true), size = v.getUint32(at + 24, true);
+    const nameLen = v.getUint16(at + 28, true), extraLen = v.getUint16(at + 30, true), noteLen = v.getUint16(at + 32, true);
+    const localAt = v.getUint32(at + 42, true);
+    const nameBytes = zip.slice(at + 46, at + 46 + nameLen);
+    const name = new TextDecoder().decode(nameBytes).replace(/\\/g, '/');
+    const dataAt = localAt + 30 + v.getUint16(localAt + 26, true) + v.getUint16(localAt + 28, true);
+    let data = zip.slice(dataAt, dataAt + packed), how = method;
+    if (wanted(name)) {
+      const raw = method === 8 ? await inflate(data) : data;
+      const text = new TextDecoder('utf-8', { ignoreBOM: true }).decode(raw);
+      data = new TextEncoder().encode(change(name, text));
+      how = 0; crc = crc32(data); packed = size = data.length;
+    }
+    const local = header(30, [[0, 0x04034b50], [4, 20, 2], [6, 0x0800, 2], [8, how, 2], [10, time], [14, crc], [18, packed], [22, size], [26, nameLen, 2]]);
+    locals.push(local, nameBytes, data);
+    central.push(header(46, [[0, 0x02014b50], [4, 20, 2], [6, 20, 2], [8, 0x0800, 2], [10, how, 2], [12, time], [16, crc], [20, packed], [24, size], [28, nameLen, 2], [42, offset]]), nameBytes);
+    offset += 30 + nameLen + data.length;
+    at += 46 + nameLen + extraLen + noteLen;
+  }
+  const dir = join(central);
+  return join([...locals, dir, header(22, [[0, 0x06054b50], [8, count, 2], [10, count, 2], [12, dir.length], [16, offset]])]);
+}
+
+// ----- Filling in --------------------------------------------------------------------------------
+function readCode(text) {
+  let code;
+  try { code = JSON.parse(text.trim()); } catch (e) { throw new Error('That is not the setup code. Copy the whole line that starts with {"site":'); }
+  const site = String(code.site || '').replace(/\/+$/, '');
+  if (!/^https:\/\/[a-z0-9-]+\.sharepoint\.com\/(sites|teams)\/[^\/\s"\\]+$/i.test(site)) throw new Error('The site address in the code does not look like a SharePoint site.');
+  const missing = [...new Set([...FLOW_LISTS, ...APP_LISTS])].filter(n => !GUID.test((code.lists || {})[n] || ''));
+  if (missing.length) throw new Error('The code has no identifier for: ' + missing.join(', ') + '. Run tools/setup-lists.js on your site again.');
+  return { site, lists: code.lists };
+}
+
+function fillFlows(code, text) {
+  let out = text.split('https://YOURTENANT.sharepoint.com/sites/YOURSITE').join(code.site);
+  for (const n of FLOW_LISTS) out = out.split('"LIST:' + n + '"').join('"' + code.lists[n] + '"');
+  const bad = [...out.matchAll(/"table":\s*"([^"]*)"/g)].map(m => m[1]).filter(x => !GUID.test(x));
+  if (bad.length || out.includes('YOURTENANT') || /LIST:[A-Za-z_]+/.test(out)) throw new Error('A placeholder was left in the flow package. Nothing was made.');
+  return out;
+}
+
+function fillApp(code, text) {
+  const url = new URL(code.site);
+  let out = text.split('https://your-tenant.sharepoint.com/sites/YourSite').join(code.site);
+  out = out.split('your-tenant').join(url.hostname.split('.')[0]).split('YourSite').join(url.pathname.split('/').pop());
+  APP_LISTS.forEach((n, i) => {
+    const place = 'aaaaaaaa-0000-4000-8000-' + String(i + 1).padStart(12, '0');
+    out = out.split(place).join(code.lists[n]).split(place.replace(/-/g, '')).join(code.lists[n].replace(/-/g, ''));
+  });
+  if (out.includes('aaaaaaaa-0000-4000') || out.includes('aaaaaaaa00004000')) throw new Error('A placeholder was left in the app file. Nothing was made.');
+  JSON.parse(out.replace(/^\uFEFF/, ''));
+  return out;
+}
+
+const bytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+async function build(text) {
+  const code = readCode(text);
+  return {
+    'AllFlows.zip': await rewriteZip(bytes(TEMPLATES['AllFlows.zip']), n => n.endsWith('definition.json'), (n, t) => fillFlows(code, t)),
+    'Quality_Records_App.msapp': await rewriteZip(bytes(TEMPLATES['Quality_Records_App.msapp']), n => n === 'Properties.json' || n === 'References/DataSources.json', (n, t) => fillApp(code, t))
+  };
+}
+
+document.getElementById('go').addEventListener('click', async () => {
+  const say = document.getElementById('say'), files = document.getElementById('files');
+  say.className = ''; say.textContent = 'Working...'; files.textContent = '';
+  try {
+    const made = await build(document.getElementById('code').value);
+    for (const [name, data] of Object.entries(made)) {
+      const a = document.createElement('a');
+      a.className = 'get'; a.download = name; a.textContent = 'Save ' + name;
+      a.href = URL.createObjectURL(new Blob([data], { type: 'application/octet-stream' }));
+      files.appendChild(a);
+    }
+    say.textContent = 'Ready. Save both files.\nAllFlows.zip: in Power Automate, My flows, Import, Import Package (Legacy). Choose your SharePoint connection, then Import. The sixteen flows arrive switched off.\nQuality_Records_App.msapp: in Power Apps, Apps, Import app, From file (.msapp).';
+  } catch (e) {
+    say.className = 'bad'; say.textContent = e.message;
+  }
+});
+</script>
+</body>
+</html>

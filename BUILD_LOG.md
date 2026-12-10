@@ -1917,3 +1917,12 @@ With your yes, I ran the first test saves in Studio's preview of the draft app, 
 - The sixteen test copies ("ZZ INSTALL") were then switched off. Left in the tenant: those flows and the test site, for the owner to delete.
 - App: saved a copy from Studio, replaced site address, tenant, environment, list and connection IDs with placeholders (no identifier found afterwards; the older file on main was also checked, clean). The scrubbed file has **not** been opened or imported.
 - Branches: committed locally on `app/quality-records` and `release/quality-records` (pull request 2, which still holds the helper bug until pushed). Not pushed.
+
+### 10 Dec 2026 00:50 (computer clock) - shorter set-up: one flow package, preparation page, list script finishes and checks
+
+- With the owner's request ("do all this in order of biggest impact").
+- One package with all sixteen flows, one connection, preset "Create as new": a copy with "ZZ ONE" names and the first test site's identifiers imported all sixteen in one go; they arrived off, all switched on, F1a was seen to run; then switched off.
+- `tools/prepare.html` (replaces the PowerShell helper, which was removed): takes the setup code, fills the package and the app file in the browser. Tested from a local server in the built-in browser: both files made, bad input refused; contents checked (83 list values, no placeholders, only the two intended app entries changed). The page-made package was accepted at upload and not imported. The page-made app opened from file as far as the data-access prompt.
+- `tools/setup-lists.js`: now adds the eleven guide topics (one updated sentence about corrective actions) and limits editing of the three settings lists to site owners; on existing lists it checks and changes nothing. Tried on a second new site: creation; second run "no differences"; three deliberate changes named exactly; hand-built site "no differences". Merging the A4 check into the setup script is a departure from the handover, which asked for a second script.
+- Left in the tenant: sites QualityRecordsInstallTest and QualityRecordsInstallTest2, flows "ZZ INSTALL" (16) and "ZZ ONE" (16), all switched off.
+- Committed locally. Not pushed.
