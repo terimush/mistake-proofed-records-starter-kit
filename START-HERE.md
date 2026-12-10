@@ -2,10 +2,11 @@
 
 | I want to… | Go to |
 |---|---|
-| **Try the ready-made version** | [Quick setup](docs/14-list-setup-script.md): lists, flows and app |
+| **Try the ready-made version** | [Quick start](QUICK-START.md): lists, flows and app |
 | **Understand it first** | Keep reading |
 
-The ready-made parts are a draft, tried by the author only; the setup page lists what was and was not tried.
+The ready-made parts are a draft, tried by the author only; what was and was not tried is in
+[Quick setup](docs/14-list-setup-script.md).
 They build on SharePoint lists (Route A), which has no column-level permissions.
 
 ---

@@ -18,10 +18,11 @@ per-seat quality-system subscription.
 
 | I want to… | Go to | What you get |
 |---|---|---|
-| **Try it** | [Quick setup](docs/14-list-setup-script.md) | A script makes the lists, one package holds the flows, and the app file is filled in for your site |
-| **Understand it** | [Start here](START-HERE.md) | The idea, how much to read, and how to build it by hand |
+| **Try it** | [Quick start](QUICK-START.md) | A script makes the lists, one package holds the flows, and the app file is filled in for your site |
+| **Learn it** | [Start here](START-HERE.md) | The idea, how much to read, and how to build it by hand |
 
-The ready-made parts are a draft, tried by the author only; the setup page lists what was and was not tried.
+The ready-made parts are a draft, tried by the author only; what was and was not tried is in
+[Quick setup](docs/14-list-setup-script.md).
 They build on SharePoint lists (Route A), which has no column-level permissions.
 
 ---

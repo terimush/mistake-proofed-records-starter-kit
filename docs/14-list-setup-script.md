@@ -1,5 +1,7 @@
 # Quick setup: the list script and the preparation page
 
+To just follow the steps, use the [Quick start](../QUICK-START.md). This page holds the details and what was tried.
+
 Two files do the repetitive part of building the kit on Route A. `tools/setup-lists.js` makes the SharePoint lists.
 `tools/prepare.html` puts your site address and list identifiers into the flow package and the app file. The by-hand
 steps in [Building it on Microsoft Lists](09-microsoft-lists-build.md) remain the documented method and the fallback.
@@ -79,8 +81,9 @@ the page used the file before that change.
 | `AllFlows.zip` | A copy with test names imported all sixteen at once, they switched on, and one flow was seen to run. The file made by the page was accepted at upload and not imported |
 | A run from a downloaded copy on another new site | Lists made, both files made, flows imported and switched on, app saved as a new app and published. One inspection and one non-conformance with a corrective action reached Closed. That app file had no link control, so the link was set in the list. Once a stage stamp did not arrive until the record was saved again; the cause is not known |
 | The link control, in the author's own app | A rejected receipt was linked to a new non-conformance and accepted at Dispositioned |
-| Current app file | Filled by the page; no placeholder left. Not imported or opened |
+| The [Quick start](../QUICK-START.md) steps with the current app file, on another new site | Imported, saved as a new app and published; the web address setting saved and a record showed its link; the list refused 6 checked of 5 received; one accepted receipt reached Closed with its stamps |
 
 **Not tried:** a person without permission to create lists; another tenant; pasting into the console by hand (the file
 was run in the page by a tool); saving the files from the page by hand; the full gate self-test in
-[Gate self-test](07-gate-self-test.md); importing or opening the current app file; what the app shows if the list refuses a link.
+[Gate self-test](07-gate-self-test.md); following the Quick start by hand; a rejected receipt with the current app file made by the page; what the app shows if the list
+refuses a link.
