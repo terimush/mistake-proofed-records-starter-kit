@@ -62,8 +62,8 @@ If creation stops part way, the script names what it had made. Use a new site, o
 
 Tried by the author only, in one tenant, on 9 and 10 December 2026.
 
-The app file was replaced on 10 December 2026 to add the link control. The rows below that mention an app file made by
-the page used the file before that change.
+The app file was replaced twice on 10 December 2026: to add the link control, and then to make text grow with the
+window. The rows below that mention an app file made by the page used an earlier file.
 
 | Check | Result |
 |---|---|
@@ -80,6 +80,7 @@ the page used the file before that change.
 | A run from a downloaded copy on another new site | Lists made, both files made, flows imported and switched on, app saved as a new app and published. One inspection and one non-conformance with a corrective action reached Closed. That app file had no link control, so the link was set in the list. Once a stage stamp did not arrive until the record was saved again; the cause is not known |
 | The link control, in the author's own app | A rejected receipt was linked to a new non-conformance and accepted at Dispositioned |
 | Current app file | Filled by the page; no placeholder left. Not imported or opened |
+| Text scaling, in the author's own app | Published and loaded its data; screens looked at on two window sizes |
 
 **Not tried:** a person without permission to create lists; another tenant; pasting into the console by hand (the file
 was run in the page by a tool); saving the files from the page by hand; the full gate self-test in

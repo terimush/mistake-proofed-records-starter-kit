@@ -1952,3 +1952,11 @@ With your yes, I ran the first test saves in Studio's preview of the draft app, 
 - 10 Dec, 02:17, with the owner's yes: published. Studio reported "Publish successful". The published app then showed the data-access prompt, left for the owner; the control has not yet been seen in the published app.
 - 10 Dec: the owner allowed the data-access prompt. In the published app, R-1001 with Result switched to Reject on screen only showed the link control. Nothing was saved.
 - 10 Dec, 02:30, with the owner's yes: downloaded a copy of the published app, replaced site, list, tenant and other identifiers with placeholders (searched every entry: none left; no images inside), put it in `app/`, rebuilt `tools/prepare.html`. The page filled it with made-up values: no placeholder left, link control present. The new file has **not** been imported or opened. Docs updated (link step, Save-as warning, Verified on, tried table, stale "earlier draft" lines). Committed locally on `app/quality-records`; release branch and push not done.
+
+### 10 Dec 2026, later - adopter run of the quick start, and text scaling
+
+- With the owner's requests. Wrote `QUICK-START.md` (branch `docs/easier-to-follow`) and followed it on a fourth new site: lists, both files, sixteen flows, app imported, saved under a new name, published, web address set, a refusal seen, one accepted receipt closed. Steps clicked partly by tool; the owner allowed the data prompts. The test flows were then switched off.
+- Saving the imported app: the "Replace existing" list opened while typing; a click selected an existing test app and the button read Replace. Cancelled; nothing replaced.
+- Text size: the app draws one unit at about half a screen pixel on the owner's displays. Tried "Fixed" layout at several sizes in a test copy; the owner then asked for formula scaling with the responsive setting. Added `nfScale` in `App.Formulas` and multiplied sizes and positions by it. Co-authoring was switched on in the test copy to edit it.
+- Applied to the real app with the owner's yes, published with the owner's yes (maximum kept at 1.5). Not tried: a small window; saving records with the new layout.
+- Downloaded a fresh copy with the owner's yes, replaced identifiers (searched every entry, none left), put it in `app/`, rebuilt the preparation page. The new file has **not** been imported.
