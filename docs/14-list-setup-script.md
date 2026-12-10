@@ -44,7 +44,7 @@ Tried by the author only, in one tenant, on 9 December 2026.
 |---|---|
 | New, empty site | Nine lists created |
 | Compared with the author's hand-built site (column names, types, required, unique, defaults, choices, lookups, validation formulas, version settings) | No differences, after one fix to the person columns found by this comparison |
-| Validation messages | Two differ only in punctuation: the script uses the wording in `docs/09`, the hand-built site has a period where the guide has a dash |
+| Validation messages | Two differ only in punctuation: the script uses the wording in `docs/09-microsoft-lists-build.md`, the hand-built site has a period where the guide has a dash |
 | Second run on the same site | Said all nine lists are already there; changed nothing |
 | A site where some of the names exist | Stopped and named them; changed nothing |
 | A draft record, then records that break each rule | The draft saved; the records that broke a rule, and a repeated reference, were refused |
