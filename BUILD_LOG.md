@@ -1900,3 +1900,11 @@ With your yes, I ran the first test saves in Studio's preview of the draft app, 
 - Not done: the other two refusal cases in the published app; anyone but the owner pressing a button; the original pickers (replaced by the e-mail box).
 - Test rows now: NC-2002 (Analyzed) with CA-35-01 and CA-35-02, both approved; earlier NC-2001 (Closed), CA-34-01. The owner may now move NC-2002 on; not done.
 - `docs/13` updated (tested table row; not-tested bullets). Not committed.
+
+### 9 Dec 2026 23:05 (computer clock) - pull request 2 to main opened (not merged)
+
+- With the owner's yes. Found first: `main` had moved (pull request 1, 6 December, added the draft app `app/QMS_App.msapp` and `app/README.md`); documents on this branch wrongly said no app file was in the repository. Corrected.
+- Scan of added text: no tenant, site, account, GUID or local-path hits. The flow packages carried internal IDs from the owner's tenant; with the owner's choice they were replaced with new ones (not re-imported; the old ones remain in this branch's history).
+- With the owner's choice, the pull request leaves out this log: new branch `release/quality-records` from `main`, one squashed commit plus a fix for US spelling, full document paths and the Route A / Route B statement.
+- Author e-mail on this branch's recent commits is a Gmail address that GitHub links to a different account name than the repository owner's; raised with the owner.
+- 9 Dec 2026: with the owner's yes, the two commits of pull request 2 were re-authored to the repository owner's GitHub no-reply address and force-pushed to `release/quality-records` only; files unchanged. GitHub then showed them under the owner's account.
