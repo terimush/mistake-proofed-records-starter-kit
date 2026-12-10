@@ -651,6 +651,9 @@ can run the grid tests and know whether the route holds.
 
 ### The steps
 
+You can have `tools/setup-lists.js` create the lists, columns and the three formulas for you
+(`docs/14-list-setup-script.md`). The steps below remain the documented method and the fallback.
+
 | # | Step | Why it is in this position |
 |---|---|---|
 | 1 | Create the three lists on a SharePoint team site | Not personal lists — the settings below do not exist there |

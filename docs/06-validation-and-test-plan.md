@@ -641,6 +641,17 @@ not prove the platform cut a list off at the limit (in the author's preview a li
 3), and it is not a test with
 more than 500 real rows.
 
+### T25 · The setup script builds the same lists as the guide
+
+**Proves.** That `tools/setup-lists.js` and the by-hand steps do not drift apart.
+
+**Steps.** Run the script on a new, empty site. Compare every column, type, choice value, default, lookup and
+validation formula with a site built by hand from `docs/09-microsoft-lists-build.md`. Run the script a second time,
+and run it on a site where one of the names already exists. Then try one record that breaks each formula.
+
+**Expected.** No differences; the second run and the clashing site change nothing and say so; each bad record is
+refused. Run this again whenever a column or formula changes, and change the guide and the script in the same commit.
+
 ---
 
 ## 5 · The results record
