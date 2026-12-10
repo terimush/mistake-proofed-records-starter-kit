@@ -25,6 +25,16 @@ All notable changes to this kit are recorded here. The format follows
   fills in your site address and list identifiers offline. Tried by the author on one flow in one tenant, before the
   internal IDs in the packages were replaced; see `flows/README.md` for what was not tried.
 
+- **`tools/setup-lists.js`** and `docs/14-list-setup-script.md`: a script, pasted into the browser console of your
+  own site, that creates the nine lists with their columns and the three validation formulas. New test **T25**.
+  Tried by the author on one new site, where it matched the hand-built lists.
+
+### Fixed
+
+- The flow-package helper replaced the `Inspection` placeholder inside `Inspection_Archive`, so the archive job did
+  not import. Found by importing all sixteen packages on a new site; the helper now also checks that every list value
+  is an identifier.
+
 ### Changed
 
 - **Counts in the worked canvas app now say when they may be too low.** Every page that counts reads at most the

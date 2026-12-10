@@ -100,9 +100,15 @@ foreach ($zip in $zips) {
       $sr = New-Object System.IO.StreamReader($entry.Open(), $utf8)
       $body = $sr.ReadToEnd(); $sr.Close()
       $body = $body.Replace($PlaceholderSite, $SiteUrl)
-      foreach ($n in $Needed) { $body = $body.Replace('LIST:' + $n, $ids[$n]) }
+      # Match each placeholder with its closing quote: "Inspection" is also the start of "Inspection_Archive".
+      foreach ($n in $Needed) { $body = $body.Replace('"LIST:' + $n + '"', '"' + $ids[$n] + '"') }
       if ($body -match 'LIST:[A-Za-z_]+' -or $body.Contains('YOURTENANT')) {
         throw "$($zip.Name): a placeholder was left in the package; nothing written for this file."
+      }
+      $badTable = @([regex]::Matches($body, '"table":\s*"([^"]*)"') | ForEach-Object { $_.Groups[1].Value } |
+                    Where-Object { $_ -notmatch $GuidPattern })
+      if ($badTable.Count) {
+        throw "$($zip.Name): a list value is not an identifier ($($badTable[0])); nothing written for this file."
       }
       $entry.Delete()
       $new = $arc.CreateEntry($name)
