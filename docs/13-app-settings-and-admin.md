@@ -4,9 +4,10 @@ What the canvas app lets an administrator change without opening Studio, what it
 settings page, and how to change each protected thing on purpose.
 
 This document describes the worked build of the quality-records app (the one `docs/10-canvas-app-gates.md` points to).
-That build was made and tested in the author's own Microsoft 365 tenant, with invented records, by one person. The
-app file in `app/` was saved from that build on 10 December 2026 (see `app/README.md`). The sections below tell you
-what the lists, the permissions and the pages must look like; the install steps are in `docs/14-list-setup-script.md`.
+That build was made and tested in the author's own Microsoft 365 tenant, with invented records, by one person. A
+copy of the app saved on 10 December 2026, with placeholders for the site and IDs, is in `app/` (see `app/README.md`);
+`docs/14-list-setup-script.md` says how to fill it in and what was tried. The steps below tell you what the lists, the
+permissions and the pages must look like.
 
 This build is on Route A (SharePoint lists). On Route A, gate conditions are enforced by list validation on every
 write path, but there are no column-level permissions, so a field can be altered after its stage has passed until
@@ -336,7 +337,7 @@ not a control: nothing a bug report says changes a record, a gate or a setting.
 
 ## What this document does not do
 
-It does not describe how to install the build (see `docs/14-list-setup-script.md`). It does not say the app
+It does not describe how to install the current build: see `docs/14-list-setup-script.md` for that. It does not say the app
 meets, or has been assessed against, any standard. It does not say anyone other than the author has reviewed or used the
 build. It does not tell you to make any gate easier to change, and it does not add a field to the Settings page for
 anything in section 3's "never" list.
