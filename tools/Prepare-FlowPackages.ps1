@@ -13,18 +13,15 @@
   You still import each zip yourself in Power Automate (My flows > Import >
   Import Package (Legacy)). Read this script before you run it.
 
-  How to get the list identifiers (no sign-in in this script):
-    1. Open this address in your browser while signed in to Microsoft 365:
-         https://YOURTENANT.sharepoint.com/sites/YOURSITE/_api/web/lists?$select=Title,Id
-    2. Save the page as lists.xml (or lists.json if your browser shows JSON).
-    3. Pass that file as -ListsFile.
+  How to get the list identifiers (no sign-in in this script): see
+  flows/README.md, step 2. You end up with lists.json (or lists.xml).
 
 .PARAMETER SiteUrl
   The full address of the SharePoint site that holds the kit's lists, for
   example https://contoso.sharepoint.com/sites/Quality (no trailing slash).
 
 .PARAMETER ListsFile
-  The saved page from step 2 above (.xml or .json).
+  The saved list file (lists.json, or lists.xml), from flows/README.md step 2.
 
 .PARAMETER ListIds
   Alternative to -ListsFile: a hashtable of list title to identifier.
@@ -37,7 +34,7 @@
   Folder to write the filled-in zip files to. Created if missing.
 
 .EXAMPLE
-  .\Prepare-FlowPackages.ps1 -SiteUrl https://contoso.sharepoint.com/sites/Quality -ListsFile .\lists.xml -OutFolder .\ready
+  .\Prepare-FlowPackages.ps1 -SiteUrl https://contoso.sharepoint.com/sites/Quality -ListsFile .\lists.json -OutFolder .\ready
 #>
 [CmdletBinding()]
 param(

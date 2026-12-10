@@ -1854,3 +1854,11 @@ With your yes, I ran the first test saves in Studio's preview of the draft app, 
 - Tested here (Windows PowerShell 5.1): all 16 written; the F1a result is identical in content to the zip Microsoft accepted on 9 Dec (21:14); a missing list stops with a message. The list page used was a hand-made XML file shaped like SharePoint's; a real saved page was not tried.
 - Not tested: the saved-page route against a real site (the browser may show JSON or XML), another tenant, importing the new zips (only the earlier F1a copy was imported), PowerShell 7.
 - Committed locally, not pushed.
+
+### 9 Dec 2026 22:40 (computer clock) - A0: helper run on a real SharePoint response
+
+- Opening `.../_api/web/lists?$select=Title,Id` in the address bar of the signed-in browser returned "unauthorized" (XML error). The same request sent from the site page with the header `Accept: application/json;odata=nometadata` returned 200 with the five kit lists.
+- The five identifiers match the mapping used for the packages (Flow_Log, Nonconformance, CorrectiveAction, Inspection, Inspection_Archive), an independent check.
+- Ran `tools/Prepare-FlowPackages.ps1` on that real response: all 16 written; the F1a content is identical to the zip Microsoft accepted at 21:14.
+- `flows/README.md` and the script's help now give the console one-liner (reads list names and identifiers only, saves lists.json) and say the address-bar route failed. The one-liner's file download was not run as written.
+- Nothing in the tenant was changed. Committed locally, not pushed.
