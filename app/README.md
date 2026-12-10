@@ -2,7 +2,7 @@
 
 A draft Power Apps canvas app that shows the kit's idea in use: **the list enforces, the app guides.** It
 covers incoming inspection, non-conformances, read-only compliance status, and admin pages (health check,
-set-up guide, settings, bug reports). This copy was saved from the author's build on 9 December 2026.
+set-up guide, settings, bug reports). This copy was saved from the author's build on 10 December 2026.
 
 **Do not import this file as it is.** It has placeholders for the site address and list identifiers. Fill them in
 with `tools/prepare.html` first; the steps are in `docs/14-list-setup-script.md`. Editing an app file outside Power

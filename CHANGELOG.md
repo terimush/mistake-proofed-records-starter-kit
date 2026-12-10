@@ -11,12 +11,15 @@ All notable changes to this kit are recorded here. The format follows
 
 ### Added
 
+- **Linking a non-conformance from the inspection screen.** The worked canvas app had no way to do this, so a receipt
+  with a result other than Accept could not move to Dispositioned from the app. At Inspected, the record now offers
+  the open, unlinked non-conformances (newest rows up to the Data row limit) and a **Link** button; it writes only the
+  `Inspection` lookup on the non-conformance. Tried by the author only; see `docs/14-list-setup-script.md`.
 - **`docs/13-app-settings-and-admin.md`** — what a canvas app's admin pages may let an administrator change without
   Studio and what never belongs on a settings page, how to change each protected item (stage names, choice values,
   causal depth, who may approve, required columns, validation, permissions, flows) deliberately, how a settings change
   and its restore are logged, and why who may change a setting is a SharePoint permission on the settings lists and not
-  a page. It describes one worked build made and tested by one person in one tenant, with a tested / not-tested table. The
-  app file under `app/` is an earlier draft of that build.
+  a page. It describes one worked build made and tested by one person in one tenant, with a tested / not-tested table.
 - **A shorter set-up.** `flows/AllFlows.zip` holds all sixteen flows in one package, preset to "Create as new".
   `tools/prepare.html` puts your site address and list identifiers into that package and into the app file, on your
   own computer; it replaces the PowerShell helper.
@@ -32,8 +35,7 @@ All notable changes to this kit are recorded here. The format follows
   page shows "N+" at the limit; Creation and dwell, Open work, Duties, Health check and Bug reports show a red line
   when a list they read has reached it; the overdue list says "Oldest 100 of N". New test **T24** in
   `docs/06-validation-and-test-plan.md`, and a "Row limit" note in `examples/compliance-status-dashboard.md`. Tried
-  only with the limit lowered to 3 and 2 in the editor, not with more than 500 real rows. The app file under `app/`
-  does not include this.
+  only with the limit lowered to 3 and 2 in the editor, not with more than 500 real rows.
 
 ---
 

@@ -1932,3 +1932,23 @@ With your yes, I ran the first test saves in Studio's preview of the draft app, 
 
 - Added an optional "name ending" box to `tools/prepare.html`; all sixteen names (package resource list and definitions) take it; characters outside letters, numbers, space, hyphen, underscore and brackets are refused. Checked the output; a package made with an ending was not imported.
 - Created the empty site QualityRecordsRun3 for the owner to follow `docs/14` by hand. Nothing was run on it.
+
+### 10 Dec 2026 01:55 (computer clock) - adopter run from the downloaded ZIP on the third empty site
+
+- With the owner's request ("Do this and tell me how everything goes"). Steps done by Claude through the browser, not by hand: script loaded through a file box with its confirmation answered, preparation page served from a local server (double-click and its Save links not tried), flows switched on by a script. The owner clicked both data-access prompts.
+- List script: nine lists, eleven topics, permissions, no errors. Sixteen flows imported in one go with the ending TEST, one connection. App imported, saved as a new app, published. The "Save as" box offered the existing app's name and a "Replace existing" choice listing the real app.
+- Walk through the published app: inspection (Reject) and non-conformance with one corrective action both reached Closed; stamps present, closed items have their own permissions. Synthetic accounts as owner and approver.
+- **The app cannot link a non-conformance to an inspection**, so a Reject receipt cannot be dispositioned from the app. Worked around by setting the lookup through REST. The published real app has the same gap.
+- F10 failed once with "Save Conflict" (approver recorded a few seconds after the evidence was saved); the app showed Verified On as missing with no hint. Changing the evidence text and saving again stamped it.
+- F4 did not run for about seven minutes after the move to Dispositioned; it ran after the record was saved again. Not diagnosed.
+- Flow_Log: one F4 "refused" line (first save) and one F3b "refused" line, not diagnosed. The record link bar still says to edit App.OnStart.
+- Afterwards the sixteen TEST flows were switched off and checked. Left in the tenant: the test site, flows, and "Quality Records App TEST".
+
+### 10 Dec 2026 02:05 (computer clock) - link a non-conformance from the inspection screen
+
+- With the owner's yes. Added to the inspection record, shown only at Inspected, for a result other than Accept, with no reference yet: a list of open, unlinked non-conformances (newest 500), a Link button that writes only `Nonconformance.Inspection`, and a hint line. Flow F2a then copies the reference.
+- Compiled with 0 errors and the same 27 warnings. Seen in Studio preview (Result changed on screen only, nothing saved to a list): the control appeared and offered NC-2002. **The Link button has not been pressed.** Saved as a draft, not published. The kit's template app file is not yet updated.
+- 10 Dec, 02:15, with the owner's yes: tested in Studio preview against the owner's test lists, live flows. New receipt LINKTEST-1 (Reject) and non-conformance LINKTEST-NC-1; at Inspected the Link button linked them, the flow copied the reference, and the move to Dispositioned was accepted and stamped. Not tried: the refusal message, the "no open non-conformance" hint, the published app. The two test records remain.
+- 10 Dec, 02:17, with the owner's yes: published. Studio reported "Publish successful". The published app then showed the data-access prompt, left for the owner; the control has not yet been seen in the published app.
+- 10 Dec: the owner allowed the data-access prompt. In the published app, R-1001 with Result switched to Reject on screen only showed the link control. Nothing was saved.
+- 10 Dec, 02:30, with the owner's yes: downloaded a copy of the published app, replaced site, list, tenant and other identifiers with placeholders (searched every entry: none left; no images inside), put it in `app/`, rebuilt `tools/prepare.html`. The page filled it with made-up values: no placeholder left, link control present. The new file has **not** been imported or opened. Docs updated (link step, Save-as warning, Verified on, tried table, stale "earlier draft" lines). Committed locally on `app/quality-records`; release branch and push not done.

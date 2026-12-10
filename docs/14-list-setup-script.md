@@ -25,7 +25,19 @@ B is where per-column, per-record, stage-conditional locking becomes available. 
 5. **Switch the flows on.** They arrive switched off. In My flows, switch on each of the sixteen.
 6. **Import the app.** In Power Apps: Apps, Import app, From file (.msapp), choose `Quality_Records_App.msapp`.
    Allow its two connections (SharePoint and Office 365 Users) if you are asked, check the screens, save and publish.
+   When you save, check the name. Studio may suggest the name of an app you already have and offer **Replace
+   existing**; choosing that overwrites the other app. Type a new name unless overwriting is what you mean to do.
 7. **Test before you rely on it**, with synthetic records: `docs/06-validation-and-test-plan.md`.
+
+## A receipt that is not accepted
+
+A receipt with a result other than Accept needs a non-conformance before it can move to Dispositioned. Raise one under
+**Non-conformances**, then open the receipt (at Inspected), pick it under **Link a non-conformance to this receipt**
+and press **Link**. A flow copies its reference to the receipt; press **Refresh** until the checklist says Done. The
+list leaves out non-conformances that are closed or already linked, so link before you close it.
+
+If **Verified on** stays missing after you save the evidence on a corrective action, change the evidence text and save
+again. In one run the flow that sets it failed because the record was changed at the same moment.
 
 ## What the list script creates
 
@@ -50,6 +62,9 @@ If creation stops part way, the script names what it had made. Use a new site, o
 
 Tried by the author only, in one tenant, on 9 and 10 December 2026.
 
+The app file was replaced on 10 December 2026 to add the link control. The rows below that mention an app file made by
+the page used the file before that change.
+
 | Check | Result |
 |---|---|
 | New, empty site | Nine lists, eleven guide topics, settings lists limited to owners for editing |
@@ -59,10 +74,13 @@ Tried by the author only, in one tenant, on 9 and 10 December 2026.
 | Run against the hand-built site | No differences, changed nothing |
 | Records that break each formula, and a repeated reference | Refused |
 | Preparation page, with a test site's setup code | Made both files; refused text that is not a setup code |
-| The optional name ending | All sixteen names in the package ended with it; unusual characters were refused. A package made with an ending was not imported |
+| The optional name ending | All sixteen names in the package ended with it; unusual characters were refused. A package made with an ending imported all sixteen |
 | App file made by the page | Opened from file in Studio after the two connections were allowed. Without re-adding any list it showed the test site's record, the eleven guide topics from `AdminGuide` and the list counts on the Health check. It was not saved or published, and nothing was written through it |
 | `AllFlows.zip` | A copy with test names imported all sixteen at once, they switched on, and one flow was seen to run. The file made by the page was accepted at upload and not imported |
+| A run from a downloaded copy on another new site | Lists made, both files made, flows imported and switched on, app saved as a new app and published. One inspection and one non-conformance with a corrective action reached Closed. That app file had no link control, so the link was set in the list. Once a stage stamp did not arrive until the record was saved again; the cause is not known |
+| The link control, in the author's own app | A rejected receipt was linked to a new non-conformance and accepted at Dispositioned |
+| Current app file | Filled by the page; no placeholder left. Not imported or opened |
 
 **Not tried:** a person without permission to create lists; another tenant; pasting into the console by hand (the file
 was run in the page by a tool); saving the files from the page by hand; the full gate self-test in
-`docs/07-gate-self-test.md`; saving, publishing or writing records with the app file made by the page.
+`docs/07-gate-self-test.md`; importing or opening the current app file; what the app shows if the list refuses a link.
