@@ -4,8 +4,8 @@ Set up the ready-made lists, flows and app on your own SharePoint site, then pro
 record.
 
 > **This is a draft, tried by its author only.** The steps were run once on a new site, partly by a tool rather
-> than by hand. The app file was then changed to make its text grow with the window, and has not been imported
-> since. [Quick setup](docs/14-list-setup-script.md) lists what was and was not tried. It runs on SharePoint lists
+> than by hand. The app file was then changed to make its text grow with the window; the new one has been imported
+> and opened, but no record has been written with it. [Quick setup](docs/14-list-setup-script.md) lists what was and was not tried. It runs on SharePoint lists
 > (Route A), which has no column-level permissions.
 
 ## What you need

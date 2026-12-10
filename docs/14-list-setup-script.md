@@ -83,9 +83,9 @@ window. The rows below that mention an app file made by the page used an earlier
 | The link control, in the author's own app | A rejected receipt was linked to a new non-conformance and accepted at Dispositioned |
 | The [Quick start](../QUICK-START.md) steps on another new site, with the app file from before text scaling | Imported, saved as a new app and published; the web address setting saved and a record showed its link; the list refused 6 checked of 5 received; one accepted receipt reached Closed with its stamps |
 | Text scaling, in the author's own app | Published and loaded its data; screens looked at on two window sizes |
-| Current app file | Filled by the page; no placeholder left. Not imported or opened |
+| Current app file, on a test site that already had the lists and one record | Filled by the page, imported, saved as a new app and published. It showed that site's record, with larger text, and the list counts on the Health check. Nothing was written through it |
 
 **Not tried:** a person without permission to create lists; another tenant; pasting into the console by hand (the file
 was run in the page by a tool); saving the files from the page by hand; the full gate self-test in
-[Gate self-test](07-gate-self-test.md); following the Quick start by hand; importing or opening the current app file; a rejected receipt with an app file made by the page; what the app shows if the list
-refuses a link.
+[Gate self-test](07-gate-self-test.md); following the Quick start by hand; writing records with the current app file; a
+rejected receipt with an app file made by the page; what the app shows if the list refuses a link.
