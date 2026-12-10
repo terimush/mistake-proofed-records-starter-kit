@@ -1882,3 +1882,10 @@ With your yes, I ran the first test saves in Studio's preview of the draft app, 
 - Restored afterwards: Data row limit back to 500 (read back), `varRowLimit` 500; the draft on the server matches the 500 version apart from the order of two properties.
 - Docs updated: test T24 in `docs/06`, a "Row limit" note in the dashboard example, `docs/13` (not-tested bullet), `CHANGELOG.md`.
 - Not published. Committed locally only if the owner says so.
+
+### 9 Dec 2026 22:45 (computer clock) - A9: published
+
+- With the owner's yes, the A9 draft was committed locally (`122d35c`) and published at about 10:26 PM; "Publish successful"; the app's modified time moved to 10:25 PM. The Data row limit read 500 and `varRowLimit` was 500 at publish.
+- Checked in the published app after Refresh and the owner's data-access Allow: Home showed 4 / 3 / 0 with no "N+" and the footnote "stops at 500 and then says 500+"; Health check showed no red line and "AdminGuide: 11 rows ... up to 500 rows per list"; Creation and dwell showed no red line and "Counts use up to 500 rows per list".
+- Not rechecked in the published app: Open work, Duties and Bug reports (checked in the Studio preview only, at the lowered limit).
+- Pushed only if the owner says so.
