@@ -15,8 +15,11 @@ All notable changes to this kit are recorded here. The format follows
   Studio and what never belongs on a settings page, how to change each protected item (stage names, choice values,
   causal depth, who may approve, required columns, validation, permissions, flows) deliberately, how a settings change
   and its restore are logged, and why who may change a setting is a SharePoint permission on the settings lists and not
-  a page. It describes one worked build made and tested by one person in one tenant; the app package is not in the
-  repository, and the document says so, with a tested / not-tested table.
+  a page. It describes one worked build made and tested by one person in one tenant, with a tested / not-tested table. The
+  app file under `app/` is an earlier draft of that build.
+- **Flow packages** in `flows/` (sixteen zip files with placeholders) and `tools/Prepare-FlowPackages.ps1`, which
+  fills in your site address and list identifiers offline. Tried by the author on one flow in one tenant, before the
+  internal IDs in the packages were replaced; see `flows/README.md` for what was not tried.
 
 ### Changed
 
@@ -25,8 +28,8 @@ All notable changes to this kit are recorded here. The format follows
   page shows "N+" at the limit; Creation and dwell, Open work, Duties, Health check and Bug reports show a red line
   when a list they read has reached it; the overdue list says "Oldest 100 of N". New test **T24** in
   `docs/06-validation-and-test-plan.md`, and a "Row limit" note in `examples/compliance-status-dashboard.md`. Tried
-  only with the limit lowered to 3 and 2 in the editor, not with more than 500 real rows. The app package is still
-  not in the repository.
+  only with the limit lowered to 3 and 2 in the editor, not with more than 500 real rows. The app file under `app/`
+  does not include this.
 
 ---
 

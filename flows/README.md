@@ -5,6 +5,9 @@ tenant details: the site address and the five list names are placeholders.
 `tools/Prepare-FlowPackages.ps1` fills them in for your site. Nothing is
 imported until you do it yourself.
 
+**The internal IDs inside these packages were replaced with new ones after the test described below, so the files
+as published here have not themselves been imported.**
+
 **Tested by the author only**, on one flow (F1a) in one tenant: a filled-in
 package imported as a new flow, switched off, with the author's own lists.
 Not tested: the one-line console download as written (the same request was run and worked, but the file download was not), a different site or tenant, importing all sixteen, or running the

@@ -637,7 +637,8 @@ to that page's start formula and a notice to its heading. Keep the limit in one 
 dozen formulas will be wrong the day someone changes the setting.
 
 **What this does not show.** It tests that the notice appears when the number of rows reaches the limit. It does
-not prove the platform cut a list off at the limit (see the build log of 9 December 2026), and it is not a test with
+not prove the platform cut a list off at the limit (in the author's preview a list returned four rows with the limit at
+3), and it is not a test with
 more than 500 real rows.
 
 ---

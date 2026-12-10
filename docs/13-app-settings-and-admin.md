@@ -4,9 +4,10 @@ What the canvas app lets an administrator change without opening Studio, what it
 settings page, and how to change each protected thing on purpose.
 
 This document describes the worked build of the quality-records app (the one `docs/10-canvas-app-gates.md` points to).
-That build was made and tested in the author's own Microsoft 365 tenant, with invented records, by one person. The app
-package itself is not part of this repository at the time of writing, so the steps below tell you what the lists, the
-permissions and the pages must look like; they are not an install guide for a package you cannot yet download.
+That build was made and tested in the author's own Microsoft 365 tenant, with invented records, by one person. An
+earlier draft of the app, dated 6 December 2026, is in `app/` (see `app/README.md`). It does not include the later
+changes described here, so the steps below tell you what the lists, the permissions and the pages must look like; they
+are not an install guide for the current build.
 
 ---
 
@@ -331,7 +332,7 @@ not a control: nothing a bug report says changes a record, a gate or a setting.
 
 ## What this document does not do
 
-It does not describe an installable package, because there is not one in this repository yet. It does not say the app
+It does not describe how to install the current build: the app file in `app/` is an earlier draft. It does not say the app
 meets, or has been assessed against, any standard. It does not say anyone other than the author has reviewed or used the
 build. It does not tell you to make any gate easier to change, and it does not add a field to the Settings page for
 anything in section 3's "never" list.
