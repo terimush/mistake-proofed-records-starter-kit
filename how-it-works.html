@@ -6,15 +6,14 @@
 <title>How it works | Mistake-Proofed Quality Records</title>
 <meta name="description" content="A free, low-code pattern for quality records that cannot advance without the evidence each stage requires. MIT licensed.">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="silk.css?v=3">
 <script src="theme.js"></script>
 </head>
 <body>
+<div class="pbar" aria-hidden="true"><i></i></div>
 <a class="skip" href="#main">Skip to content</a>
-<header class="topnav"><div class="topnav-in">
-<a class="brand" href="index.html"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="12" class="mark-bg"></rect><path d="M10 18.5l5.5 5.5L26 12.5" class="mark-fg" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Mistake-Proofed Quality Records</span></a>
-<nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="how-it-works.html" aria-current="page">How it works</a></li><li><a href="app.html" class="navapp">The Power App</a></li><li><a href="see-it.html">See it</a></li><li><a href="get-it.html">Get it</a></li><li><a href="tested.html">What has been tested</a></li><li><a href="reviewers.html">For reviewers</a></li><li><a href="about.html">About and contact</a></li><li><a href="whats-new.html">What’s new</a></li></ul></nav>
-<button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span id="theme-label">Switch to dark theme</span></button>
-</div></header>
+<header class="masthead"><div class="mast-in"><a class="brand" href="index.html"><svg width="44" height="44" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="12" class="mark-bg"></rect><path d="M10 18.5l5.5 5.5L26 12.5" class="mark-fg" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg><span class="bt">Mistake-Proofed Quality Records<small>Free starter kit &middot; Version 2.0.0 &middot; MIT licence</small></span></a></div></header><div class="topnav"><div class="topnav-in"><nav id="site-nav" aria-label="Main"><ul><li><a href="how-it-works.html" aria-current="page">How it works</a></li><li><a href="see-it.html">See it</a></li><li><a href="get-it.html">Get it</a></li><li><a href="tested.html">Tested and limits</a></li><li><a href="about.html">About</a></li></ul></nav><button type="button" id="menu-btn" class="menu-btn" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+<button type="button" id="theme-toggle" class="theme-btn" aria-pressed="false" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg><span id="theme-label">Switch to dark theme</span></button></div></div>
 <main id="main">
 
 <h1>How it works</h1>
@@ -54,15 +53,15 @@
 <h2>A disabled button is not a control</h2>
 <div class="cols">
 <div class="card no"><h3>A greyed-out button</h3><p>Anyone who can open the underlying table can change the status directly, and the gate never runs. A gate that lives only in an app is this weakest kind, by default.</p></div>
-<div class="card ok"><h3>A rule checked on save</h3><p>Lists checks validation on the server when the item is saved. A correctly written rule holds whichever client wrote the record, including someone typing into the grid.</p></div>
+<div class="card ok"><h3>A rule checked on save</h3><p>Lists checks validation on the server when the item is saved. A correctly written rule holds whichever program wrote the record, including someone typing into the grid.</p></div>
 </div>
 
 <h2>Every door leads to the same rule</h2>
 <p>A record can be written through the form, the grid, an import, another app, a flow or the API. The rule has to live where all of them arrive.</p>
-<figure class="fig"><div class="flowrow"><div class="fcol "><div class="box ">The form</div><div class="box ">The grid view</div><div class="box ">An import</div><div class="box ">Another app, a flow or the API</div></div><div class="arr" aria-hidden="true">&rarr;</div><div class="fcol "><div class="box dark">The list&rsquo;s validation rule<span class="sub">Checked on the server when the item is saved</span></div></div><div class="arr" aria-hidden="true">&rarr;</div><div class="fcol "><div class="box bad">Illegal save: refused<span class="sub">The list shows its message. Nothing is saved.</span></div><div class="box ok">Legal save: accepted<span class="sub">The item is saved.</span></div></div></div><figcaption>Every way in reaches the same rule, so the rule holds whichever client wrote the record. A rule that lives only in a screen is on one door only. Source: docs/09, section 1; docs/10, section 1.</figcaption></figure>
+<figure class="fig"><div class="flowrow"><div class="fcol "><div class="box ">The form</div><div class="box ">The grid view</div><div class="box ">An import</div><div class="box ">Another app, a flow or the API</div></div><div class="arr" aria-hidden="true">&rarr;</div><div class="fcol "><div class="box dark">The list&rsquo;s validation rule<span class="sub">Checked on the server when the item is saved</span></div></div><div class="arr" aria-hidden="true">&rarr;</div><div class="fcol "><div class="box bad">Illegal save: refused<span class="sub">The list shows its message. Nothing is saved.</span></div><div class="box ok">Legal save: accepted<span class="sub">The item is saved.</span></div></div></div><figcaption>Every way in reaches the same rule, so the rule holds whichever program wrote the record. A rule that lives only in a screen is on one door only. Source: docs/09, section 1; docs/10, section 1.</figcaption></figure>
 
 <h2>On Microsoft Lists</h2>
-<p>Lists checks validation on the server when the item is saved. A correctly written rule therefore holds whichever client wrote the record, including someone typing into the grid. That has limits, which are stated on <a href="tested.html">What has been tested</a>.</p>
+<p>Lists checks validation on the server when the item is saved. A correctly written rule therefore holds whichever program wrote the record, including someone typing into the grid. That has limits, which are stated on <a href="tested.html">What has been tested</a>.</p>
 
 <h2>What happens on a save</h2>
 <p>Two things happen, in order. The list judges the item. Then a flow tidies the copies the next judgment needs.</p>
@@ -77,10 +76,11 @@
 
 </main>
 <footer>
-<p>Written and released by Tererai Mushangwe in a personal capacity. MIT licence.
-Kit version 2.0.0, released 12 September 2026. This site first published 6 December 2026.
-<a href="https://github.com/terimush/mistake-proofed-records-starter-kit">Repository</a>.</p>
+<p class="foot-line">Mistake-Proofed Quality Records &middot; Version 2.0.0, released 12 September 2026 &middot; MIT licence</p>
+<p>Written and released by Tererai Mushangwe in a personal capacity. This site first published 6 December 2026.</p>
+<p class="foot-links"><a href="https://github.com/terimush/mistake-proofed-records-starter-kit">Repository</a> &middot; <a href="reviewers.html">For reviewers</a> &middot; <a href="whats-new.html">What&rsquo;s new</a> &middot; <a href="about.html">About</a></p>
 </footer>
 <script src="motion.js" defer></script>
+<script src="silk.js?v=3" defer></script>
 </body>
 </html>
