@@ -250,6 +250,7 @@ by one person. This is evidence about this build. It is not a statement that the
 | Move a non-conformance from Analyzed to Actioned, then Closed, once its action was complete, verified and approved | The list accepted both moves; flows stamped each and the gate passed; the record then showed no further stage |
 | Add a corrective action with the e-mail box, in the published app, as the owner | The list accepted it; about 30 seconds later a flow resolved the owner and the screen showed the owner's e-mail |
 | Approve with the raiser named as approver, in the published app, as the owner, after the refusal text was changed (7 December) | Refused by the list; the screen showed the list's "List data validation failed" message and a sentence on what the list checks, with no request identifiers; the action still read as not approved. The text showed in red (the corrective-action message labels were changed to show a refusal in red; checked in the published app the same day) |
+| In the published app, as the owner, on two existing corrective actions (10 December 2026, 3:30 to 3:35 AM by the lists' clock): on one that was already complete and verified, the e-mail box was used to name a different person as approver, then Approve was pressed. On the other, Mark complete, Save evidence, the e-mail box for a different approver, then Approve. In both, a different person was named from the raiser and from the action's owner, and nobody signed in as the approver | Every step was accepted by the list. Flows stamped the completion and verification dates (about 30 and 40 seconds after) and resolved the approver's e-mail copy. Both rows then read Approved = yes with the named approver, read back from the list |
 | Raise a non-conformance and move it Raised, Contained, Analyzed through the app | Accepted by the list each time; flows stamped each stage. A save with an empty cause level 2 was refused by the list |
 
 **Not tested, and not claimed:**
@@ -258,19 +259,18 @@ by one person. This is evidence about this build. It is not a statement that the
   report that the list refuses; very long text in a report.
 - The floating button on every one of the screens (seen on the Home, record and report screens, and in the published
   app on a few more).
-- The corrective-action, refusal and stage tests above were run in the Studio preview, as the owner only. In the
-  published app two things were done: a corrective action was added with the
-  e-mail box (the list accepted it and a flow resolved the owner about 30 seconds later), and one approval refusal (raiser
-  named as approver) was repeated. Completing, evidence, a successful approval and the other two refusal cases were not
-  repeated there.
+- The corrective-action, refusal and stage tests above were first run in the Studio preview, as the owner only. In the
+  published app, the full route on a corrective action (add with the e-mail box, complete, evidence, name an approver
+  with the e-mail box, approve) has now been done, as the owner only, and one approval refusal (raiser named as
+  approver) was repeated; the other two refusal cases were not repeated there.
   Nobody other than the owner pressed any button. In particular the list did not require the named approver to be the
   person who pressed Approve, and it did not require the action's owner to be the person who pressed Mark complete, even
   though the screen calls completing the owner's own act. So the record shows who was named, not who clicked. That is
   how this build behaves; it is not described here as a control.
 - The people pickers for owner and approver. A drop-down search box showed no names when used in the preview, so the
-  build now uses a box for the person's e-mail address, looked up through the Office 365 Users connection. That box is
-  in the published app and was used there once, to add an action; it has not been used to name an approver in the
-  published app, and the pickers were not fixed, only replaced.
+  build now uses a box for the person's e-mail address, looked up through the Office 365 Users connection. That box
+  is in the published app and has been used there to name an owner (once) and an approver (twice, on 10 December).
+  The pickers were not fixed, only replaced, and the original picker was not run again.
 - What the app shows when the list refuses a save. Earlier, one screen showed a formula error from the app's own text
   cutting and others showed request identifiers. The text was changed in 15 places; only the approval refusal has been
   run since. The list's own custom message does not reach the app, which shows "List data validation failed". The

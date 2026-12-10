@@ -1889,3 +1889,14 @@ With your yes, I ran the first test saves in Studio's preview of the draft app, 
 - Checked in the published app after Refresh and the owner's data-access Allow: Home showed 4 / 3 / 0 with no "N+" and the footnote "stops at 500 and then says 500+"; Health check showed no red line and "AdminGuide: 11 rows ... up to 500 rows per list"; Creation and dwell showed no red line and "Counts use up to 500 rows per list".
 - Not rechecked in the published app: Open work, Duties and Bug reports (checked in the Studio preview only, at the lowered limit).
 - Pushed only if the owner says so.
+
+### 10 Dec 2026 03:40 (lists' clock; 9 Dec 22:40 on the computer clock) - A10: corrective-action route and e-mail box tested in the published app
+
+- With the owner's yes ("start A10"). Read first (read only): NC-2002 (Analyzed) holds CA-35-01 (complete, verified, approver = the raiser, not approved) and CA-35-02 (not started, owner a synthetic QA account). The two synthetic QA accounts (manager and engineer) were used as typed e-mail addresses; nobody signed in as them.
+- Published app, as the owner, opened by record link (`nc=35`), Actions tab:
+  - CA-35-01: typed a different approver (neither the raiser nor the action's owner) in the e-mail box, Record approver; after about 30 seconds Check again showed the approver's e-mail copy; Approve pressed: "Approved". 
+  - CA-35-02: Mark complete (flow stamped the completion date about 40 seconds later), Save evidence (verification date stamped about 40 seconds later), typed a different approver, Record approver, Check again showed it, Approve: "Approved".
+- Read back from the list (read only): both rows Approved = true, with the approver e-mails, Completed_On and Verified_On stamped. Nothing was deleted.
+- Not done: the other two refusal cases in the published app; anyone but the owner pressing a button; the original pickers (replaced by the e-mail box).
+- Test rows now: NC-2002 (Analyzed) with CA-35-01 and CA-35-02, both approved; earlier NC-2001 (Closed), CA-34-01. The owner may now move NC-2002 on; not done.
+- `docs/13` updated (tested table row; not-tested bullets). Not committed.
