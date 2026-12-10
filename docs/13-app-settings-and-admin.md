@@ -39,7 +39,7 @@ screen and page (section 11).
 |---|---|---|
 | `AppSettings` | `Setting_Value` (multiple lines of plain text), `Setting_Note` (multiple lines of plain text) | One row per setting; `Title` is the setting's name |
 | `SettingsLog` | `Old_Value`, `New_Value`, `Reason` (all multiple lines of plain text) | One row per change; who and when come from the list's own *Created By* and *Created* |
-| `AdminGuide` | `Topic_Number` (number), `Topic_Body` (multiple lines of plain text) | The guide topics shown on the Guide page; `Title` is the topic's title |
+| `AdminGuide` | `Topic_Number` (number), `Topic_Body` (multiple lines of plain text) | The guide topics shown on the Set-up Guide page; `Title` is the topic's title |
 | `BugReports` | `Details` (multiple lines of plain text), `Screen` (text), `Severity` (choice: Low, Medium, High), `Status` (choice: New, Investigating, Fixed, Won't fix), `Reporter_Email` (text) | One row per bug reported from the app; `Title` is the short summary (shown as "Summary" in the list) |
 
 No validation formulas and no flows are attached to these four lists. The two choice columns on `BugReports` are read
@@ -53,7 +53,7 @@ The pages (all under the *Admin* module in the navigation pane):
 
 - **Settings.** Shows the one setting, a reason box, a **Save and log** button, and the ten latest log lines. Each log
   line has a **Restore old value** button.
-- **Guide.** Reads the topics from `AdminGuide`, with a search box over topic titles and text. If the list is empty or
+- **Set-up Guide.** Reads the topics from `AdminGuide`, with a search box over topic titles and text. If the list is empty or
   cannot be read, it shows a copy of the topics built into the app and says on the page which source it is showing.
 - **Health check.** Reads `Flow_Log` for the last seven days, lists records that have waited more than five minutes on a
   flow, and shows how many rows each of the three settings-and-guide lists holds (it does not count `BugReports`).
@@ -131,7 +131,7 @@ None of these steps is a button on the Settings page, and none should become one
 
 - No `AppBaseUrl` row, an empty list, or a list that cannot be read: the setting reads as empty, the record screens say
   "Not set up yet" where the link would be, and everything else works as before.
-- `AdminGuide` empty or unreadable: the Guide page shows the built-in copy and says so.
+- `AdminGuide` empty or unreadable: the Set-up Guide page shows the built-in copy and says so.
 - A refused write: the page shows the list's error in red, with "Not saved:" in front of it.
 
 **Why the order is log first.** If the setting were written first and the log second, a failed log write would leave a
@@ -180,7 +180,7 @@ applies, so check both before relying on it. Even then it would not stop a site 
 
 ## 7 · The guide list
 
-The Guide page reads `AdminGuide` each time it opens (it refreshes the list first, because the connector can otherwise show
+The Set-up Guide page reads `AdminGuide` each time it opens (it refreshes the list first, because the connector can otherwise show
 a cached empty result), orders the topics by `Topic_Number`, and shows the one the person selects. A search box above the
 topic list filters the topics by words in the title or the text, ignoring capitals; it only filters what was read, and
 writes nothing.
@@ -193,7 +193,7 @@ writes nothing.
   (what an AI assistant can help with; what it cannot do; why the gating, not the assistant, is the control; and how to
   get the app's YAML so an assistant can read it). When the app gains a feature, the "not built yet" topic is out of
   date until you edit it.
-- **Using an assistant, in the Guide's own words, in short:** an assistant can help read the app and talk a change
+- **Using an assistant, in the Set-up Guide's own words, in short:** an assistant can help read the app and talk a change
   through, but it is not a control and does not decide what the lists accept. Give it only the app description and your
   question: never record data, people's names or e-mail addresses, site or tenant addresses, or passwords. Treat what it
   suggests as a draft, check it against the list's own refusal, and write down what you changed.
@@ -202,7 +202,7 @@ writes nothing.
   Microsoft's documentation, not each run here, except the last, which is how this app was built. Two small pictures of
   the menus are stored inside the app and shown on that page only; they are fixed in the app, and the page shows them
   only while that topic has the number 11. Renumber the topic and the pictures disappear.
-- The Guide page also holds a text box with a plain-text description of the app's lists, flows and screens, which an
+- The Set-up Guide page also holds a text box with a plain-text description of the app's lists, flows and screens, which an
   administrator can copy and give to an assistant or a developer. It is text written into the app. It holds no data and no
   tenant details, and it needs updating by hand when the app changes.
 

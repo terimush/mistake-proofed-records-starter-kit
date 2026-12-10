@@ -1862,3 +1862,13 @@ With your yes, I ran the first test saves in Studio's preview of the draft app, 
 - Ran `tools/Prepare-FlowPackages.ps1` on that real response: all 16 written; the F1a content is identical to the zip Microsoft accepted at 21:14.
 - `flows/README.md` and the script's help now give the console one-liner (reads list names and identifiers only, saves lists.json) and say the address-bar route failed. The one-liner's file download was not run as written.
 - Nothing in the tenant was changed. Committed locally, not pushed.
+
+### 9 Dec 2026 22:25 (computer clock) - A2: "Guide" relabelled "Set-up Guide" and republished
+
+- The app never showed the words "Admin Guide": people saw "Admin" and "Guide". On the owner's choice ("Change title and tab") all 17 labels reading "Guide" were changed to "Set-up Guide": the page title, the breadcrumb and the side tab on the Guide screen, and the side tab on the other 14 screens. The code names `scrAdminGuide` and the list `AdminGuide` were not changed.
+- Checked before publishing: the draft on the server matched the working copy apart from those labels; compile gave 0 errors and the usual 24 delegation warnings.
+- Published at about 9:33 PM; "Publish successful"; the app's modified time moved to 9:39 PM. Checked in the published app: the side tab, the page title and the breadcrumb read "Set-up Guide"; the topics load. The data-access prompt appeared again and the owner allowed it.
+- Not changed, still reads "guide": the home page Modules row "Admin and guide", the search box text "Search the guide", and the app's text description of itself ("Admin (health check, guide, settings)").
+- `docs/13`: six mentions of the Guide page now say "Set-up Guide". The test records in section 9 still say "Guide", because those tests ran under the old label.
+- Not done: the website and the screenshots (the website chat's A1/A2 item: the retaken screenshot is the owner's to supply).
+- Committed locally, not pushed.
