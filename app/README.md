@@ -16,6 +16,8 @@ open the filled file, remove each broken data source and add the matching list b
 - Not reviewed and not tested by anyone but its author. What was and was not tried is listed in
   [App settings and admin](../docs/13-app-settings-and-admin.md).
 - No phone layout. Tablet size only.
+- The app stays responsive, and its text and layout grow with the window, up to 1.5 times. One named formula,
+  `nfScale` in `App.Formulas`, does it.
 - Counts read at most the app's data row limit (500) from a list, and say so when they reach it.
 - The list does not require the person who presses Approve to be the named approver.
 - Not certification, and no warranty. See [Disclaimer](../DISCLAIMER.md).

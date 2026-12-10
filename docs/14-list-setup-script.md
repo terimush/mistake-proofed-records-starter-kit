@@ -64,8 +64,8 @@ If creation stops part way, the script names what it had made. Use a new site, o
 
 Tried by the author only, in one tenant, on 9 and 10 December 2026.
 
-The app file was replaced on 10 December 2026 to add the link control. The rows below that mention an app file made by
-the page used the file before that change.
+The app file was replaced twice on 10 December 2026: to add the link control, and then to make text grow with the
+window. The rows below that mention an app file made by the page used an earlier file.
 
 | Check | Result |
 |---|---|
@@ -81,9 +81,11 @@ the page used the file before that change.
 | `AllFlows.zip` | A copy with test names imported all sixteen at once, they switched on, and one flow was seen to run. The file made by the page was accepted at upload and not imported |
 | A run from a downloaded copy on another new site | Lists made, both files made, flows imported and switched on, app saved as a new app and published. One inspection and one non-conformance with a corrective action reached Closed. That app file had no link control, so the link was set in the list. Once a stage stamp did not arrive until the record was saved again; the cause is not known |
 | The link control, in the author's own app | A rejected receipt was linked to a new non-conformance and accepted at Dispositioned |
-| The [Quick start](../QUICK-START.md) steps with the current app file, on another new site | Imported, saved as a new app and published; the web address setting saved and a record showed its link; the list refused 6 checked of 5 received; one accepted receipt reached Closed with its stamps |
+| The [Quick start](../QUICK-START.md) steps on another new site, with the app file from before text scaling | Imported, saved as a new app and published; the web address setting saved and a record showed its link; the list refused 6 checked of 5 received; one accepted receipt reached Closed with its stamps |
+| Text scaling, in the author's own app | Published and loaded its data; screens looked at on two window sizes |
+| Current app file | Filled by the page; no placeholder left. Not imported or opened |
 
 **Not tried:** a person without permission to create lists; another tenant; pasting into the console by hand (the file
 was run in the page by a tool); saving the files from the page by hand; the full gate self-test in
-[Gate self-test](07-gate-self-test.md); following the Quick start by hand; a rejected receipt with the current app file made by the page; what the app shows if the list
+[Gate self-test](07-gate-self-test.md); following the Quick start by hand; importing or opening the current app file; a rejected receipt with an app file made by the page; what the app shows if the list
 refuses a link.

@@ -18,6 +18,9 @@ All notable changes to this kit are recorded here. The format follows
 
 ### Added
 
+- **Larger text on large windows.** The worked canvas app drew small text on wide screens. Font sizes, positions and
+  control sizes are now multiplied by one named formula, `nfScale`, which is 1 on smaller windows and at most 1.5.
+  The app stays responsive. Tried by the author only, on the author's own screens; not on a small window.
 - **Linking a non-conformance from the inspection screen.** The worked canvas app had no way to do this, so a receipt
   with a result other than Accept could not move to Dispositioned from the app. At Inspected, the record now offers
   the open, unlinked non-conformances (newest rows up to the Data row limit) and a **Link** button; it writes only the
