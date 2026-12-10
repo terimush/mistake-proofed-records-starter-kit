@@ -23,8 +23,8 @@ treats as the unit of inspection.
 | `Inspector` | person | Gate 1 requires this. Do **not** make it free text. |
 | `Inspected_On` | date/time | **System-set** by flow F4 after the stage change saves. Never user-typed, and never required by a formula — a rule demanding it at `Inspected` would refuse the very save that triggers the stamp. |
 | `Dispositioned_On` | date/time | **System-set** by flow F4 when `Stage` first becomes `Dispositioned`. Same rule as `Inspected_On`: stamped after the save, never user-typed, never required by a formula. |
-| `Closed_On` | date/time | **System-set** by flow F4 when `Stage` first becomes `Closed`. Also the input to the archive job in `docs/09-microsoft-lists-build.md` §4 step 9 — a retention cutoff has nothing to measure from without it. Preserved through a re-close: a record that leaves `Closed` and returns keeps the **first** closure date. |
-| `Stage` | choice | `Draft` · `Inspected` · `Dispositioned` · `Closed`. **Who sets it depends on the route.** Route B: read-only to users, changed only by a gate. Route A: the *user* sets it and validation refuses any item that is not legal at the stage claimed — see `docs/09-microsoft-lists-build.md` §4. Clear the default of every other choice column, but leave this one defaulting to `Draft`. |
+| `Closed_On` | date/time | **System-set** by flow F4 when `Stage` first becomes `Closed`. Also the input to the archive job in [Building it on Microsoft Lists](09-microsoft-lists-build.md) §4 step 9 — a retention cutoff has nothing to measure from without it. Preserved through a re-close: a record that leaves `Closed` and returns keeps the **first** closure date. |
+| `Stage` | choice | `Draft` · `Inspected` · `Dispositioned` · `Closed`. **Who sets it depends on the route.** Route B: read-only to users, changed only by a gate. Route A: the *user* sets it and validation refuses any item that is not legal at the stage claimed — see [Building it on Microsoft Lists](09-microsoft-lists-build.md) §4. Clear the default of every other choice column, but leave this one defaulting to `Draft`. |
 | `Nonconformance` | lookup → `Nonconformance` | The reverse of `Nonconformance.Inspection`, written by flow F2. **The user links from the non-conformance side, not this one** — F2 triggers on `Nonconformance`, so a link made here fires nothing, `NC_Reference_Text` is never written, and the record silently cannot leave `Inspected`. |
 | `Notes` | multi-line text | |
 
@@ -75,7 +75,7 @@ Inspection  1 ──── 0..1  Nonconformance  1 ──── 0..*  Corrective
 ```
 
 An inspection may have no non-conformance. In the core model a non-conformance belongs to an inspection —
-`examples/nonconformance-intake.md` relaxes that, so a non-conformance can stand alone or be raised against a
+[Non-conformance intake example](../examples/nonconformance-intake.md) relaxes that, so a non-conformance can stand alone or be raised against a
 production operation. A non-conformance may carry several corrective actions.
 
 ## Who writes what
@@ -84,7 +84,7 @@ production operation. A non-conformance may carry several corrective actions.
 below with the reason it is safe. A column with an undeclared second writer is a defect, whether or not the
 two writers currently agree.
 
-This table is the artifact `docs/06-validation-and-test-plan.md` T21 asks you to build, and the reason it is
+This table is the artifact [Validation and test plan](06-validation-and-test-plan.md) T21 asks you to build, and the reason it is
 here rather than left to the reader is that the reference build got it wrong. Read the kit **by flow** — "what
 does F3 write?" — and a collision is invisible, because each flow's own page is correct. Read it **by column**
 and a collision is a duplicate row you cannot miss. It is the same information in the other order, and only
@@ -174,7 +174,7 @@ transition occurs. `Due` is the only date a user types, and it is a plan rather 
 A *multi-line text* column cannot be read by a SharePoint list validation formula at all, which affects
 `Description`, `Containment`, `Action`, `Effectiveness_Check` and `Notes`. If a gate in your build has to
 test one of those for emptiness, either make it a single line of text, or have a flow write a companion
-length column that validation can read. `docs/09-microsoft-lists-build.md` §1 sets out the three options and
+length column that validation can read. [Building it on Microsoft Lists](09-microsoft-lists-build.md) §1 sets out the three options and
 §3 shows which conditions it affects.
 
 **Route A adds three kinds of machinery column** that are not part of the model and should be hidden from
@@ -183,12 +183,12 @@ every form: plain-text shadows of the person columns (`Inspector_Email`, `Raised
 key (`NC_Reference_Text`), a parent's value (`Operation_Released_On`), a value that must stop changing
 (`Check_Frequency_At_Release`) — and flow-maintained flags or counters standing in for cross-list conditions
 (`Closure_Ready`, `InProcess_Check_Count`), plus two columns flows keep purely for their own coordination:
-one to recognize its own last write (`Stage_Last_Processed`, which `docs/06-validation-and-test-plan.md`
+one to recognize its own last write (`Stage_Last_Processed`, which [Validation and test plan](06-validation-and-test-plan.md)
 T14 assumes exists) and one that lets a flow ask the column's owner to re-evaluate without writing the
-column itself (`Closure_Recheck_At`, a date/time on `Inspection` — see `docs/09-microsoft-lists-build.md`
+column itself (`Closure_Recheck_At`, a date/time on `Inspection` — see [Building it on Microsoft Lists](09-microsoft-lists-build.md)
 §3, *Every, not the — and one writer, not three*).
 They exist because validation formulas cannot read person columns, lookups, or another list.
-`docs/09-microsoft-lists-build.md` §2 and §3 explain what each one is for, and its §4 lists the flows that
+[Building it on Microsoft Lists](09-microsoft-lists-build.md) §2 and §3 explain what each one is for, and its §4 lists the flows that
 write them.
 
 **One rule governs all of them, and getting it wrong is the most expensive mistake in this kit.** A machinery
@@ -196,7 +196,7 @@ column is written by a flow *after* the item is saved, so it is blank for a mome
 permanently blank on any record whose corrective write the rules themselves refused. Never write a gate whose
 condition is satisfied by a machinery column being absent — anchor every rule on a column the user set, and
 have it *require* the machinery column rather than excuse it.
-`docs/09-microsoft-lists-build.md` §3 formula 3 works through the failure in full.
+[Building it on Microsoft Lists](09-microsoft-lists-build.md) §3 formula 3 works through the failure in full.
 
 ---
 
@@ -207,13 +207,13 @@ nothing here depends on them.
 
 | Where | What it adds | Why |
 |---|---|---|
-| `examples/nonconformance-intake.md` | `Source`, `Quantity_Affected`, `Cause_Level_4`/`_5`, a five-value `Stage` and four transition timestamps on `Nonconformance`; `Verified_On` on `CorrectiveAction`; `Inspection` becomes optional | So a non-conformance can stand alone rather than hanging off an inspection — most of them do not come from incoming inspection |
-| `examples/production-hard-gate-checklist.md` | Two further tables, `Operation` and `ProductionCheck` | In-process production checks are a different record with a different failure mode, and forcing them into `Inspection` distorts both |
+| [Non-conformance intake example](../examples/nonconformance-intake.md) | `Source`, `Quantity_Affected`, `Cause_Level_4`/`_5`, a five-value `Stage` and four transition timestamps on `Nonconformance`; `Verified_On` on `CorrectiveAction`; `Inspection` becomes optional | So a non-conformance can stand alone rather than hanging off an inspection — most of them do not come from incoming inspection |
+| [Production checks example](../examples/production-hard-gate-checklist.md) | Two further tables, `Operation` and `ProductionCheck` | In-process production checks are a different record with a different failure mode, and forcing them into `Inspection` distorts both |
 
 Build the three core tables first and get them working. Add either extension only when you are building the
 example that needs it — with one cross-dependency worth knowing before you start.
-**`examples/production-hard-gate-checklist.md` Gate 3 requires `Nonconformance.Stage`**, which is added by
-the `examples/nonconformance-intake.md` extension rather than by the production one. If you are building the
+**[Production checks example](../examples/production-hard-gate-checklist.md) Gate 3 requires `Nonconformance.Stage`**, which is added by
+the [Non-conformance intake example](../examples/nonconformance-intake.md) extension rather than by the production one. If you are building the
 production example and want that gate, take the five-value `Stage` column and its transition timestamps from
 the non-conformance extension as well. Everything else in the production example stands alone.
 

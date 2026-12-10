@@ -68,7 +68,7 @@ Refusal messages, separately:
 **Three messages is what the process deserves and more than one layer can give you.** A SharePoint list holds
 a single validation formula and a single message, so on Route A these three collapse into one sentence unless
 you build the app — and each of them is refused by a different list anyway. Write them as three; deliver them
-as three from the app; expect one from the list. `docs/10-canvas-app-gates.md` §3 is the argument for
+as three from the app; expect one from the list. [Gates in the canvas app](../docs/10-canvas-app-gates.md) §3 is the argument for
 building the app, and this is it.
 
 ## Walking a failing record through it
@@ -102,7 +102,7 @@ than on the screen, earlier stages locked once passed, and every evidentiary tim
 ## Route A and Route B
 
 The `REQUIRE` conditions and the `ON PASS ... lock` instructions have different fates on Route A. Read
-`docs/09-microsoft-lists-build.md` §3 before building this one — it gives these three gates as actual
+[Building it on Microsoft Lists](../docs/09-microsoft-lists-build.md) §3 before building this one — it gives these three gates as actual
 Microsoft Lists validation formulas.
 
 - **Every condition above is enforced on Route A, but not all of them on the list you would expect.** A
@@ -110,7 +110,7 @@ Microsoft Lists validation formulas.
   about causal levels on `Nonconformance` and an approver on `CorrectiveAction` while deciding whether an
   `Inspection` may close. Written as one formula it is unbuildable on any list. Split by ownership and it
   works: Gate 1 and Gate 2 on `Inspection`, the causal-depth rule on `Nonconformance`, the approver
-  comparison on `CorrectiveAction`. `docs/09-microsoft-lists-build.md` §3 gives all three formulas and says
+  comparison on `CorrectiveAction`. [Building it on Microsoft Lists](../docs/09-microsoft-lists-build.md) §3 gives all three formulas and says
   which list each belongs on.
 - **The separation of duties is a refusal, one list down.** `CorrectiveAction` refuses an approval by the
   raiser or by the owner, on every write path. So by the time closure is attempted there is no invalid
@@ -136,7 +136,7 @@ Accept" is true on both routes. "A closed inspection cannot be altered **by an o
 both, once the closure lock is in place — say those four words, because a site owner or tenant administrator
 can still write to it and an auditor who finds that out afterward will discount everything else you said.
 "Nothing in the record changed between inspection and closure" is true only on Route B. Run
-`docs/06-validation-and-test-plan.md` and describe what your build actually blocks.
+[Validation and test plan](../docs/06-validation-and-test-plan.md) and describe what your build actually blocks.
 
 ## What this example does not do
 

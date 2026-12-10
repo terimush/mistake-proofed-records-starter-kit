@@ -1,13 +1,13 @@
-# Setting up: the list script and the preparation page
+# Quick setup: the list script and the preparation page
 
 Two files do the repetitive part of building the kit on Route A. `tools/setup-lists.js` makes the SharePoint lists.
 `tools/prepare.html` puts your site address and list identifiers into the flow package and the app file. The by-hand
-steps in `docs/09-microsoft-lists-build.md` remain the documented method and the fallback.
+steps in [Building it on Microsoft Lists](09-microsoft-lists-build.md) remain the documented method and the fallback.
 
 This is Route A (SharePoint lists). On Route A, gate conditions are enforced by list validation on every write path,
 but there are no column-level permissions, so a field can be altered after its stage has passed until closure. Route
 B is where per-column, per-record, stage-conditional locking becomes available. See
-`docs/03-implementation-guide.md`.
+[Implementation guide](03-implementation-guide.md).
 
 ## Steps
 
@@ -27,7 +27,7 @@ B is where per-column, per-record, stage-conditional locking becomes available. 
    Allow its two connections (SharePoint and Office 365 Users) if you are asked, check the screens, save and publish.
    When you save, check the name. Studio may suggest the name of an app you already have and offer **Replace
    existing**; choosing that overwrites the other app. Type a new name unless overwriting is what you mean to do.
-7. **Test before you rely on it**, with synthetic records: `docs/06-validation-and-test-plan.md`.
+7. **Test before you rely on it**, with synthetic records: [Validation and test plan](06-validation-and-test-plan.md).
 
 ## A receipt that is not accepted
 
@@ -43,7 +43,7 @@ again. In one run the flow that sets it failed because the record was changed at
 
 Nine lists: `Inspection`, `Nonconformance`, `CorrectiveAction`, `Flow_Log`, `Inspection_Archive`, `AppSettings`,
 `SettingsLog`, `AdminGuide` and `BugReports`, with their columns, version history on, the three validation formulas
-of `docs/09-microsoft-lists-build.md` §3, and the app's eleven guide topics. It also lets only site owners edit
+of [Building it on Microsoft Lists](09-microsoft-lists-build.md) §3, and the app's eleven guide topics. It also lets only site owners edit
 `AppSettings`, `SettingsLog` and `AdminGuide`; members can read them.
 
 It never deletes, renames or changes a list that was there before.
@@ -83,4 +83,4 @@ the page used the file before that change.
 
 **Not tried:** a person without permission to create lists; another tenant; pasting into the console by hand (the file
 was run in the page by a tool); saving the files from the page by hand; the full gate self-test in
-`docs/07-gate-self-test.md`; importing or opening the current app file; what the app shows if the list refuses a link.
+[Gate self-test](07-gate-self-test.md); importing or opening the current app file; what the app shows if the list refuses a link.

@@ -7,7 +7,7 @@ one trap that goes straight at the central claim of this kit.
 
 ## 1 · The trap, stated first
 
-`docs/02-hard-gate-pattern.md` §2 ranks three places you can enforce a gate, and names the weakest as
+[The hard-gate pattern](02-hard-gate-pattern.md) §2 ranks three places you can enforce a gate, and names the weakest as
 "hide or disable the button". **A gate in a canvas app is that.** The app is one write path among several —
 the list's own grid view, a second app somebody builds next year, a flow, an import, the API — and a rule
 that lives in one of those paths is a suggestion to everybody using the others.
@@ -50,13 +50,13 @@ and the list layer structurally cannot do that. **The app is where per-gate refu
 alone justifies building one.
 
 **Refusal before submission instead of reversion afterward.** The cross-list conditions that
-`docs/09-microsoft-lists-build.md` hands to a flow-with-revert can be evaluated by the app *before* the write.
+[Building it on Microsoft Lists](09-microsoft-lists-build.md) hands to a flow-with-revert can be evaluated by the app *before* the write.
 The user is told no, at the moment they act, with a reason. That is a materially better experience than a
 record that silently reverts eight seconds later, and better experience is not cosmetic here — a gate people
 understand is a gate that gets used rather than routed around.
 
 **Capture at the moment of the work.** The app is where you make the record easy enough to create *while the
-job is happening*, which is the entire point of `examples/production-hard-gate-checklist.md`. Barcode entry,
+job is happening*, which is the entire point of [Production checks example](../examples/production-hard-gate-checklist.md). Barcode entry,
 a two-field check screen, defaults from the previous check, a person picker that resolves properly.
 
 **One warning about offline.** Canvas apps can cache and submit later, and this destroys the timestamp story
@@ -82,7 +82,7 @@ documented as **not delegable on text columns**. `Filter` and `=` do delegate ac
 
 Now put that against this kit's own gates.
 
-**The coverage gate in `examples/production-hard-gate-checklist.md` counts in-process checks.** Written the
+**The coverage gate in [Production checks example](../examples/production-hard-gate-checklist.md) counts in-process checks.** Written the
 obvious way in a canvas app:
 
 ```
@@ -125,7 +125,7 @@ time. The app does not tell the user, the record does not record it, and the gat
 quietly decides on incomplete data.
 
 **Which means your test results are not valid until you test at volume.** Every test in
-`docs/06-validation-and-test-plan.md` passes on a list of twelve fabricated rows, and would pass identically
+[Validation and test plan](06-validation-and-test-plan.md) passes on a list of twelve fabricated rows, and would pass identically
 on an app whose gates silently break at row 501. Load a sandbox list to three thousand rows and run the suite
 again — see T16. This is the single most likely way a build that passed its tests will be wrong in
 production, and it will be wrong in the direction of letting things through.
@@ -153,7 +153,7 @@ Each of these removes the warning and leaves the wrongness exactly where it was.
 
 **1 · Keep the working set small.** The best answer is not cleverness, it is design. If the active list never
 passes a couple of thousand rows, delegation never bites. Archive closed records to an archive list on a
-schedule — which `docs/09-microsoft-lists-build.md` §1 already requires you to do for the permission-scope
+schedule — which [Building it on Microsoft Lists](09-microsoft-lists-build.md) §1 already requires you to do for the permission-scope
 ceiling. **Two problems, one job.** Build it early and most of this section stops mattering.
 
 **2 · Make the query genuinely delegable.** Against SharePoint that means `Filter`, `LookUp`, `Sort`, `=`,
@@ -209,7 +209,7 @@ The gate then reads one number that lives on its own row. No query, no delegatio
 
 **And it does something better than fixing the app.** A count that lives on the record is a value list
 validation can see, so the coverage gate moves out of the canvas app and into
-`docs/09-microsoft-lists-build.md`'s validation layer — server-enforced, on every write path. That is this
+[Building it on Microsoft Lists](09-microsoft-lists-build.md)'s validation layer — server-enforced, on every write path. That is this
 document's own rule paying off: a gate you could not put low enough became one you could, by changing the
 data rather than the query.
 
@@ -235,7 +235,7 @@ only when steps 1 to 5 have genuinely failed.
 
 ### How to know which pile you were in
 
-Run T16 in `docs/06-validation-and-test-plan.md`: load the list to three thousand rows and compare the gate's
+Run T16 in [Validation and test plan](06-validation-and-test-plan.md): load the list to three thousand rows and compare the gate's
 answers against the small-data run. **If the numbers match, you fixed it. If they do not, you hid it.** There
 is no third outcome and no amount of reasoning about the formula substitutes for the test.
 
@@ -247,7 +247,7 @@ enforcement.
 
 **The warning comes before the design, deliberately.** What follows would make a canvas-app gate genuinely
 enforceable rather than advisory, by closing every write path except the app. Nothing else in this kit
-depends on it. No worked example uses it. The auditor wording in `docs/09-microsoft-lists-build.md` §6 does
+depends on it. No worked example uses it. The auditor wording in [Building it on Microsoft Lists](09-microsoft-lists-build.md) §6 does
 not assume it. It is written down because it is the obvious next thought for anyone who has read §1, and it
 is better to set out what would have to be true than to leave a reader to rediscover it badly.
 
@@ -293,7 +293,7 @@ becomes the only write path, so the gate in the app is the only door.
 **Attribution moves, and you lose the platform's own answer.** Every write now shows the flow owner in
 `Created By` and `Modified By`. The system's audit fields stop telling you who did anything. You must carry
 the real user in your own columns, written by the flow from the app's `User()` context — which is precisely
-what the shadow email columns in `docs/09-microsoft-lists-build.md` §2 already exist for. Say this out loud
+what the shadow email columns in [Building it on Microsoft Lists](09-microsoft-lists-build.md) §2 already exist for. Say this out loud
 when you describe the system, because "Modified By shows one service account for every record" is the first
 thing an auditor will notice and the answer needs to be ready.
 
@@ -311,7 +311,7 @@ lot of routine data entry that is a real cost, and it is the usual reason this p
 weeks in.
 
 **And the permanent caveat:** a site owner or tenant admin can still write directly. That is true on every
-platform in this kit and it is why `CONTRIBUTING.md` forbids describing any record as beyond alteration.
+platform in this kit and it is why [Contributing guide](../CONTRIBUTING.md) forbids describing any record as beyond alteration.
 
 ### What you would tell an auditor, if you built it
 
@@ -330,7 +330,7 @@ The last sentence is the one people leave out, and it is the one that turns a su
 decision. Say it before you are asked.
 
 **If you did not build this, that wording is not yours to use.** Use
-`docs/09-microsoft-lists-build.md` §6, which describes the ordinary case and is what the rest of this kit is
+[Building it on Microsoft Lists](09-microsoft-lists-build.md) §6, which describes the ordinary case and is what the rest of this kit is
 written against.
 
 ## What this document does not do
@@ -343,7 +343,7 @@ anything useful to say about. And it assumes standard licensing: a canvas app ov
 connectors, no premium tier. Confirm your own entitlements rather than taking a document's word for it.
 
 It does not cover an admin or settings page in the app: what may be a setting, what never may, and who may change it
-are in `docs/13-app-settings-and-admin.md`.
+are in [App settings and admin](13-app-settings-and-admin.md).
 
 Nothing here has been tested on your tenant. Build it in a sandbox, with a genuinely read-only test account
 and a list big enough to break delegation, and prove each claim yourself.

@@ -9,6 +9,12 @@ All notable changes to this kit are recorded here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- **Easier to find your way in.** The front page and "Start here" open with two routes: try the ready-made
+  version, or understand the pattern first. Names of other documents are now links with plain titles, and the
+  contributing guide asks for that. No instruction or claim in them changed.
+
 ### Added
 
 - **Linking a non-conformance from the inspection screen.** The worked canvas app had no way to do this, so a receipt

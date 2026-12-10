@@ -1,9 +1,9 @@
 # Rollout runbook
 
-`docs/03-implementation-guide.md` tells you how to build the software. This tells you how to get from "I read
+[Implementation guide](03-implementation-guide.md) tells you how to build the software. This tells you how to get from "I read
 this" to "this is how we work now" — the part that usually fails.
 
-It assumes you have already made the Route A / Route B choice in `docs/03-implementation-guide.md`. That
+It assumes you have already made the Route A / Route B choice in [Implementation guide](03-implementation-guide.md). That
 choice changes what you can honestly say during rollout, so the sections below say which route they assume.
 
 ---
@@ -32,7 +32,7 @@ to everyone at once removes your ability to learn anything from a complaint.
 
 | Phase | Elapsed time | What done looks like | What makes you stop and go back |
 |---|---|---|---|
-| **Sandbox build** | About two working days for the first working gate set (8.78 h measured, stopwatch-timed, one build), plus an afternoon adapting stages | Three tables, three gates, and the build order in `docs/03-implementation-guide.md` — ten steps on Lists, against a test environment | Causal-depth or self-approval gates can be bypassed — a build fault, not the platform. Back to `docs/02-hard-gate-pattern.md` §2 |
+| **Sandbox build** | About two working days for the first working gate set (8.78 h measured, stopwatch-timed, one build), plus an afternoon adapting stages | Three tables, three gates, and the build order in [Implementation guide](03-implementation-guide.md) — ten steps on Lists, against a test environment | Causal-depth or self-approval gates can be bypassed — a build fault, not the platform. Back to [The hard-gate pattern](02-hard-gate-pattern.md) §2 |
 | **Dry run on fabricated data** | Half a day | `examples/sample-data.csv` walked through every stage, every cheat in build step 7 attempted and logged | You cannot state in one sentence which cheats your build blocks |
 | **Parallel run** | Two to four weeks, hard limit | Both methods running, a written comparison, one real non-conformance carried to closure | Either side is being filled in retrospectively to keep up. See §3 |
 | **Cutover** | One day, announced a week ahead | The old method stops on a date everyone knows. Old records exported and retained, not deleted | Nobody can say who owns a gate refusal at 6am on a Saturday |
@@ -40,7 +40,7 @@ to everyone at once removes your ability to learn anything from a complaint.
 
 Do not shorten the sandbox phase to "I will just be careful on the live list". On either route, a rule that
 reverts an invalid stage change can retrigger itself, exhaust your request limits and get suspended;
-`docs/03-implementation-guide.md` covers the fixes.
+[Implementation guide](03-implementation-guide.md) covers the fixes.
 
 ## 3 · The parallel run, and its hard time limit
 
@@ -57,7 +57,7 @@ matter. Four because of the trade-off below.
   are skipping it, and you need to know why before you cut over.
 - **Refusals.** Every time a gate refused, was the refusal correct? Keep a list. A correct but unwelcome
   refusal is a training item. A wrong one is a design fault you fix during the run rather than after.
-- **Entry timing.** Run the distribution check from `docs/02-hard-gate-pattern.md` §5 against the parallel-run
+- **Entry timing.** Run the distribution check from [The hard-gate pattern](02-hard-gate-pattern.md) §5 against the parallel-run
   data. If the new records are already clustering into Friday afternoons, cutting over will not fix that.
 - **Time per record.** Ask, do not guess. If the new method takes materially longer, either a gate demands
   evidence the stage does not need or the form is badly laid out.
@@ -85,7 +85,7 @@ verbally now leave a record — not because quality got worse. Say so before the
 supervisor ambushed by their own numbers becomes the rollout's most effective opponent, reasonably.
 
 **Whoever will be asked for records in an audit.** Usually the quality manager. They need the sentence from
-build step 7 in `docs/03-implementation-guide.md` — the written list of which cheats the build actually
+build step 7 in [Implementation guide](03-implementation-guide.md) — the written list of which cheats the build actually
 blocks. On Route A that sentence says the *write* to `Stage` cannot be prevented, but the resulting item is
 refused by list validation, so the record does not land in a stage it has no evidence for; what remains open
 is altering a field after its stage has passed, until closure. In writing before an auditor asks, not during.
@@ -123,7 +123,7 @@ question is not who did it, but whether the gate deserved to survive. Three ques
 the measurement equipment is free, the gate is in the wrong place. Move it. This is much the commonest cause,
 and it is your fault rather than theirs.
 
-**Does skipping the step cause real harm?** If not, delete the gate. `docs/02-hard-gate-pattern.md` §4 is
+**Does skipping the step cause real harm?** If not, delete the gate. [The hard-gate pattern](02-hard-gate-pattern.md) §4 is
 blunt — gates should be few and load-bearing, and friction that protects nothing gets routed around and takes
 the credible gates down with it.
 
@@ -141,7 +141,7 @@ rather than a stricter rule.
 
 ## 7 · Deciding whether to keep it, after the first month
 
-Run the two checks in `docs/02-hard-gate-pattern.md` §5 against your first month of real data. They are the
+Run the two checks in [The hard-gate pattern](02-hard-gate-pattern.md) §5 against your first month of real data. They are the
 evidence for this decision. Opinions collected in a meeting are not.
 
 **The distribution check.** Plot created-on timestamps by day. In-process use spreads across the working
@@ -172,7 +172,7 @@ inspection records applies to these, unchanged. A pilot is not exempt.
 **Set the tables to read-only rather than deleting them.** On Route B, remove Update through the column
 security profiles. On Route A there is no column-level permission, so set the list permissions to read-only
 for everyone and record who retains Full Control. Deleting is the one thing you must not do — see
-`docs/08-troubleshooting-and-faq.md` on records deleted instead of closed.
+[Troubleshooting and FAQ](08-troubleshooting-and-faq.md) on records deleted instead of closed.
 
 **Write one paragraph saying what happened.** Dates in use, process covered, why you stopped, where the
 exports live. If an auditor later finds a two-month island of structured records with nothing either side,
@@ -193,12 +193,12 @@ loudly, and you answer it with people rather than software. Useful, but not the 
 
 **It cannot substitute for competence.** A gate checks that a field is filled, not that the inspection was
 done correctly or the causal analysis is any good. Three levels of "why" entered badly still pass Gate 3.
-Competence and calibration sit outside this — see `docs/04-compliance-mapping.md` on ISO 9001:2015 clauses
+Competence and calibration sit outside this — see [Compliance mapping](04-compliance-mapping.md) on ISO 9001:2015 clauses
 7.1.5 and 7.2, which this pattern does not address.
 
 **It cannot give you support.** There is none. This kit is a document set released by one person in a
 personal capacity — no company, no response time, no obligation. What you build, you maintain.
 
 **And it is not certification.** Running this rollout well produces records you can defend. It does not make
-you ISO 9001 certified and it does not make you CMMC compliant. `docs/04-compliance-mapping.md` is explicit
+you ISO 9001 certified and it does not make you CMMC compliant. [Compliance mapping](04-compliance-mapping.md) is explicit
 about where the boundary sits.

@@ -67,7 +67,7 @@ second app, an import, a permission grant made in a hurry — and every gate you
 suggestion, silently.
 
 On the Microsoft stack that arrangement rests on an assumption nobody here has confirmed, so it sits in the
-appendix to `docs/10-canvas-app-gates.md` as something to test rather than something to build. Do not plan
+appendix to [Gates in the canvas app](10-canvas-app-gates.md) as something to test rather than something to build. Do not plan
 around it until you have proved it on your own tenant.
 
 ## 3 · The three mistakes that make a gate decorative
@@ -134,7 +134,7 @@ to test. Budget for the second sitting; the first one proves less than it looks 
 
 Note what the check does *not* cover: the gate reads shadow columns that a flow maintains, so a flow writing a
 wrong value into one of them corrupts the gate's input without the gate ever appearing to fail. That happened
-here — see `docs/09-microsoft-lists-build.md` §7. Prove the flows that feed a gate, not only the gate.
+here — see [Building it on Microsoft Lists](09-microsoft-lists-build.md) §7. Prove the flows that feed a gate, not only the gate.
 
 **And note what a passing refusal check still does not establish.** This gate guards the save that sets
 `Approved` to Yes, and no other save. On the reference build, an action that had been approved correctly was

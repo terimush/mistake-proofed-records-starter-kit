@@ -3,16 +3,16 @@
 What the canvas app lets an administrator change without opening Studio, what it will never let anyone change from a
 settings page, and how to change each protected thing on purpose.
 
-This document describes the worked build of the quality-records app (the one `docs/10-canvas-app-gates.md` points to).
+This document describes the worked build of the quality-records app (the one [Gates in the canvas app](10-canvas-app-gates.md) points to).
 That build was made and tested in the author's own Microsoft 365 tenant, with invented records, by one person. A
-copy of the app saved on 10 December 2026, with placeholders for the site and IDs, is in `app/` (see `app/README.md`);
-`docs/14-list-setup-script.md` says how to fill it in and what was tried. The steps below tell you what the lists, the
+copy of the app saved on 10 December 2026, with placeholders for the site and IDs, is in `app/` (see [About the app](../app/README.md));
+[Quick setup](14-list-setup-script.md) says how to fill it in and what was tried. The steps below tell you what the lists, the
 permissions and the pages must look like.
 
 This build is on Route A (SharePoint lists). On Route A, gate conditions are enforced by list validation on every
 write path, but there are no column-level permissions, so a field can be altered after its stage has passed until
 closure. Route B is where per-column, per-record, stage-conditional locking becomes available. See
-`docs/03-implementation-guide.md`.
+[Implementation guide](03-implementation-guide.md).
 
 ---
 
@@ -20,8 +20,8 @@ closure. Route B is where per-column, per-record, stage-conditional locking beco
 
 **Settings make the app easy to change. They must not make a gate easy to weaken.**
 
-The list is the control; the app guides. That is the stance of `docs/02-hard-gate-pattern.md` and
-`docs/10-canvas-app-gates.md`, and a settings page is the easiest place to break it by accident: a "setting" that
+The list is the control; the app guides. That is the stance of [The hard-gate pattern](02-hard-gate-pattern.md) and
+[Gates in the canvas app](10-canvas-app-gates.md), and a settings page is the easiest place to break it by accident: a "setting" that
 decides what a gate requires is a gate that anyone with the admin page can loosen.
 
 So the build has two kinds of change, kept apart on purpose:
@@ -93,13 +93,13 @@ the flow, and treated as a change to the control, not a tweak.
 
 | What you want to change | Where it lives | What else must change with it |
 |---|---|---|
-| Stage names or order | The `Stage` choice column, every validation formula and flow condition that names a stage, the app's stage bar | All of them together. This changes the stage sequence, which `VERSIONING.md` treats as a MAJOR change |
+| Stage names or order | The `Stage` choice column, every validation formula and flow condition that names a stage, the app's stage bar | All of them together. This changes the stage sequence, which [Versioning](../VERSIONING.md) treats as a MAJOR change |
 | A choice value that a formula or flow reads (`Stage`, `Result`, `Severity`, ...) | The column's choice list **and** each formula or flow that compares against it | Rename or add in the column alone and the formulas stop matching. Search the formulas and flows for the value first |
 | A choice value nothing reads | The column's choice list | Nothing, except the app's own dropdown, which reads the column. This is safe to do in the list settings, and is the one "add a value" recipe the app's guide gives |
 | The minimum causal depth | The validation formula or the flow check that tests it | The app's plain-words checklist for that gate (a copy of the rule, never the only copy) |
 | Who may approve | The approval validation on the list where the approval is recorded, the flow re-check of approver separation, and the permissions that decide who can edit the approval columns | The app's warning text. Test with two people: the rule means little when one account is raiser, owner and approver |
 | Which columns a gate requires | The validation formula for that stage and the flow check for that stage move | The app's "what is missing" list |
-| Anything in list validation | The column or list validation formula | The app's copy of the rule, and the tests in `docs/06-validation-and-test-plan.md` and `docs/07-gate-self-test.md` |
+| Anything in list validation | The column or list validation formula | The app's copy of the rule, and the tests in [Validation and test plan](06-validation-and-test-plan.md) and [Gate self-test](07-gate-self-test.md) |
 | A list permission | The list's permissions page (or the group that holds the permission) | Re-run the permission tests; see section 6 |
 | A flow | The flow in Power Automate | Re-run the tests for the gate it implements; the flows write with their owner's connection, so check who owns it |
 
@@ -107,9 +107,9 @@ the flow, and treated as a change to the control, not a tweak.
 
 1. Write down what you are changing and why, in your own build log, before you start.
 2. Do it first in a copy of the site, not in the one people are using.
-3. Change the lowest layer first (`docs/10-canvas-app-gates.md` §2): permissions, then list validation, then flows. Only
+3. Change the lowest layer first ([Gates in the canvas app](10-canvas-app-gates.md) §2): permissions, then list validation, then flows. Only
    then update the app's warning copy so it still matches.
-4. Re-run the tests that cover that gate (`docs/06-validation-and-test-plan.md`, `docs/07-gate-self-test.md`), including
+4. Re-run the tests that cover that gate ([Validation and test plan](06-validation-and-test-plan.md), [Gate self-test](07-gate-self-test.md)), including
    an attempt from the list's own grid, which does not go through the app.
 5. Keep the result: what you tested, on what date, with whose account, and what you did not test.
 6. If you change what a gate requires, decide whether your own build now differs from this kit's description, and say so.
@@ -148,7 +148,7 @@ together.
 ## 6 · Who may change it: permissions, not the page
 
 **The Settings page decides nothing.** It is visible to everyone who can open the app, and any role check inside the app
-is a convenience (`docs/10-canvas-app-gates.md`, the layers table). The control is SharePoint permission on each of the
+is a convenience ([Gates in the canvas app](10-canvas-app-gates.md), the layers table). The control is SharePoint permission on each of the
 three lists.
 
 The arrangement used in the worked build:
@@ -337,7 +337,7 @@ not a control: nothing a bug report says changes a record, a gate or a setting.
 
 ## What this document does not do
 
-It does not describe how to install the current build: see `docs/14-list-setup-script.md` for that. It does not say the app
+It does not describe how to install the current build: see [Quick setup](14-list-setup-script.md) for that. It does not say the app
 meets, or has been assessed against, any standard. It does not say anyone other than the author has reviewed or used the
 build. It does not tell you to make any gate easier to change, and it does not add a field to the Settings page for
 anything in section 3's "never" list.

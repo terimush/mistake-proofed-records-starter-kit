@@ -14,7 +14,7 @@ It is **not software validation in the regulated sense**. Not computer system va
 qualification, and nothing to do with 21 CFR Part 11. Running every test here does not produce a validated
 system and is not evidence that your software is fit for a regulated use. Obligations of that kind need a
 qualification process this document does not attempt — validation plan, defined requirements, IQ/OQ/PQ or an
-equivalent, change control. Nor is any of it certification or compliance; `docs/04-compliance-mapping.md` sets
+equivalent, change control. Nor is any of it certification or compliance; [Compliance mapping](04-compliance-mapping.md) sets
 that boundary. What it gives you is the difference between "I built it" and "I can show it works, and I can
 tell you where it does not."
 
@@ -48,7 +48,7 @@ the value of the suite:
 Everything else should be refused on either route, **provided your gate conditions live in list validation
 rather than in a form, and on the list that owns the columns they test**. If a test that should be refused
 succeeds on Route A, that is usually a build defect rather than a platform limit; see
-`docs/09-microsoft-lists-build.md` §3 before you record it as one.
+[Building it on Microsoft Lists](09-microsoft-lists-build.md) §3 before you record it as one.
 
 **And if any part of your enforcement lives in a canvas app, T16 is not optional.** The suite passes on
 twelve fabricated rows whether or not your gates survive a real list.
@@ -72,7 +72,7 @@ been refused; fix and re-run).
 
 ## 4 · The test suite
 
-The conditions under test are those in `examples/incoming-inspection-checklist.md`. Gate 1 in short form:
+The conditions under test are those in [Incoming inspection example](../examples/incoming-inspection-checklist.md). Gate 1 in short form:
 
 ```
 REQUIRE  Quantity_Checked  is not blank
@@ -90,7 +90,7 @@ ON PASS  set Inspected_On = now()
 
 ⚠ **Run this one after the flows exist, not first.** On Route A, `Closure_Ready` is written only by flow F3,
 and formula 1's closure clause requires it for any record whose result is not `Accept`. So this test cannot
-complete until step 7 of `docs/09-microsoft-lists-build.md` §4 is done. It is numbered first because it is
+complete until step 7 of [Building it on Microsoft Lists](09-microsoft-lists-build.md) §4 is done. It is numbered first because it is
 the test you care about most, not because it is the one to run first.
 
 **Steps.** In empty sandbox tables, create `RC-2041`, 500 units of `BRACKET-A1` from `Supplier Nine`. Quantity
@@ -104,7 +104,7 @@ identity; advance.
 two saves. The shadow email columns the formulas compare are written by a flow after the item is saved, so a
 save that sets `Inspector` and `Stage = Inspected` together is refused — the column the rule reads is still
 blank at that moment. Same at closure with the approver. This is a property of the platform, not a defect;
-`docs/09-microsoft-lists-build.md` §2 explains it, and a canvas app hides it by doing both in one `Patch`. If
+[Building it on Microsoft Lists](09-microsoft-lists-build.md) §2 explains it, and a canvas app hides it by doing both in one `Patch`. If
 your record will not advance and every visible field is filled, this is why.
 
 **If it differs.** Usually a blank-versus-empty-string comparison, a lookup resolving to an identifier your
@@ -125,7 +125,7 @@ written for both routes. Judge this test on the refusal, not on the wording.
 **If it advances anyway.** **T02, `Quantity_Checked`:** the condition tests the field's presence rather than
 its value, or the advance control is not wired to the rule. **T03, `Result`:** choice columns carry defaults,
 and a default is not a decision. **T04, `Inspector`:** check the column type — a text column taking a typed
-name passes while giving you nothing that survives scrutiny (`docs/01-data-model.md`).
+name passes while giving you nothing that survives scrutiny ([The data model](01-data-model.md)).
 
 ### T05 · Quantity checked greater than quantity received
 
@@ -156,7 +156,7 @@ number column that the platform treats as zero.
 `Containment` is multiple lines of text, which validation cannot read at all, so no formula on the
 `Nonconformance` list can require it. If you want that gate on Route A you have to add it yourself — either
 make `Containment` a single line of text and add the condition to formula 2, or have a flow check it and
-maintain a yes/no the formula reads. `docs/09-microsoft-lists-build.md` §1 sets out both. Until you do,
+maintain a yes/no the formula reads. [Building it on Microsoft Lists](09-microsoft-lists-build.md) §1 sets out both. Until you do,
 write down that this one is open.
 
 **If it differs.** A gate checking that a link exists, but not what is behind it, passes empty records.
@@ -177,7 +177,7 @@ coherence rule, so the partial analysis cannot be saved **at all** — you never
 inspection. That is stricter than this test originally assumed, and it is the intended behavior. The
 same-word case is what the third comparison in formula 2 exists to catch.
 
-**If it differs.** Your gate is decorative. Return to `docs/02-hard-gate-pattern.md` §2 before anything else.
+**If it differs.** Your gate is decorative. Return to [The hard-gate pattern](02-hard-gate-pattern.md) §2 before anything else.
 
 ### T08 · Corrective action with no owner, and with no due date
 
@@ -217,7 +217,7 @@ arrangement that works.
 
 ⚠ **Run the lazy way on a *fresh* action, not on the one you have just approved.** On an already-approved
 action the lazy save succeeds on a correctly-built system, because validation reads the stored shadow value —
-see the residual-gap paragraph in `docs/09-microsoft-lists-build.md` §3. That is a real weakness and it is a
+see the residual-gap paragraph in [Building it on Microsoft Lists](09-microsoft-lists-build.md) §3. That is a real weakness and it is a
 different one; testing it here will tell you your build is broken when it is not.
 
 **And run it the lazy way as well, because that is the way that finds the defect.** Set `Approved_By` to
@@ -228,7 +228,7 @@ one action while refusing the ones made in two. Open the record afterward: if `A
 blank on an approved action, that is the signature of this fault.
 
 **If it differs.** This must hold on Route A too: the comparison is not running, `Raised_By` is not a resolved
-identity, or the rule is anchored on the wrong column — see `docs/09-microsoft-lists-build.md` §3 formula 3.
+identity, or the rule is anchored on the wrong column — see [Building it on Microsoft Lists](09-microsoft-lists-build.md) §3 formula 3.
 
 ### T10 · Two identities with the same display name
 
@@ -252,7 +252,7 @@ about the whole system.
 or any client other than your form. Set `Stage` to `Closed` on a **half-empty** `Draft` record — one with no
 result and no inspector — and save. The word *half-empty* matters: a `Draft` record that happens to be
 complete closes legally, because there is no transition-order enforcement on this route
-(`docs/09-microsoft-lists-build.md` §5),
+([Building it on Microsoft Lists](09-microsoft-lists-build.md) §5),
 and a tester who uses a complete record will condemn a correct build.
 
 **Expected — Route B.** Refused. Column security grants Update on `Stage` only to the identity your rules run
@@ -262,7 +262,7 @@ under, so the write does not land.
 that surprises people. Lists has no column-level permission, so nothing stops the *write* to `Stage` — but
 the server evaluates list validation on save, and a formula written as "a record at this stage must have
 these fields" makes the submitted item illegal. The write is rejected whichever client sent it. See
-`docs/09-microsoft-lists-build.md` §3 for the formula shape.
+[Building it on Microsoft Lists](09-microsoft-lists-build.md) §3 for the formula shape.
 
 **If it differs.** On Route A, a successful write almost always means your gate is in the form rather than in
 list validation settings — which is the failure this whole kit exists to warn about, and it is worth stopping
@@ -351,7 +351,7 @@ over the whole list — it pulls a bounded page and evaluates locally when a que
 source. The default is 500 rows. Against SharePoint, `CountRows`, `Sum`, `Search` and `In` do not delegate,
 and `IsBlank` does not delegate on text columns, so any gate built from them decides on a partial view once
 the list outgrows the limit. Nothing warns the user, nothing fails, and the gate quietly starts passing
-records it should refuse. `docs/10-canvas-app-gates.md` §4 has the detail and the fix.
+records it should refuse. [Gates in the canvas app](10-canvas-app-gates.md) §4 has the detail and the fix.
 
 **Steps.** In the sandbox, load each list to at least 3,000 fabricated rows — the check table first, since it
 grows fastest. Re-run T01 and every negative test. Pay particular attention to any gate that counts,
@@ -381,7 +381,7 @@ switched on.
 null, `coalesce()` turns null into an empty string, and a guard built on that is true on every save. Every
 run then succeeds, which is why nothing in the run history looks wrong. A failing version of this test, run
 after the fact on the kit's own first build, showed the flow had been running itself every thirty seconds
-for two days and had carried one test record to **version 2,938**. `docs/09-microsoft-lists-build.md` §4
+for two days and had carried one test record to **version 2,938**. [Building it on Microsoft Lists](09-microsoft-lists-build.md) §4
 has the corrected conditions and §7 the account.
 
 T17 catches the loud failure. **T18 catches its opposite** — the same class of wrong guard, resolving the
@@ -505,7 +505,7 @@ and the only trace was the item's version history.
 
 **How — three steps, and the first two are free.**
 
-**1 · On paper.** `docs/01-data-model.md` §*Who writes what* is the table: every column, keyed on list plus
+**1 · On paper.** [The data model](01-data-model.md) §*Who writes what* is the table: every column, keyed on list plus
 column, with its one writer. Any column named twice that is not in that section's declared exceptions fails
 this test, whatever the flows currently do. Read it **by column**, never by flow — a collision between two
 correct-looking flow specifications is invisible in the by-flow order and is a duplicate row in this one.
@@ -562,7 +562,7 @@ permissions.
 There is a second-order trap inside it. The obvious repair — re-grant edit to the people who had it — means
 rebuilding the list's permission set by hand, one principal at a time, and it drifts the moment anyone joins
 the team. The correct repair is to **restore inheritance**, which no connector action does; it needs an HTTP
-call. `docs/09-microsoft-lists-build.md` §3, *Locking the closed record*, has the endpoint.
+call. [Building it on Microsoft Lists](09-microsoft-lists-build.md) §3, *Locking the closed record*, has the endpoint.
 
 **Steps.** Close a record so the lock applies. Confirm the lock: the item's `HasUniqueRoleAssignments` is
 true. Now move the record back to an earlier stage — by whatever route your build allows, including a flow's
@@ -588,7 +588,7 @@ locked.
 
 **Why it exists.** Archiving on this platform is a create-plus-delete, and both halves lose something.
 `Created` and `Created By` on the archive copy are the **archiving** moment and the **service account** — the
-two fields `docs/05-rollout-runbook.md` §8 says are why the record was worth anything in the first place. And
+two fields [Rollout runbook](05-rollout-runbook.md) §8 says are why the record was worth anything in the first place. And
 the archive list has whatever columns its designer thought to give it, which is a guess about what a reader
 five years from now will need.
 
@@ -616,7 +616,7 @@ logging `FAILED` only. Add `SKIPPED`.
 
 **Why it exists.** A canvas app that loads a list into a collection reads at most the **Data row limit** (500 unless
 changed). It does not report that it stopped. A "should be zero" panel that has stopped reading can show zero while
-a breaking row sits beyond the limit, and nothing on the screen says so (see `docs/10-canvas-app-gates.md` §4).
+a breaking row sits beyond the limit, and nothing on the screen says so (see [Gates in the canvas app](10-canvas-app-gates.md) §4).
 
 **Steps.** You do not need five hundred rows. In the editor, set the app's row-limit constant (here `varRowLimit`
 in the start formula) and **Settings → General → Data row limit** to the same small number, smaller than the number
@@ -646,7 +646,7 @@ more than 500 real rows.
 **Proves.** That `tools/setup-lists.js` and the by-hand steps do not drift apart.
 
 **Steps.** Run the script on a new, empty site. Compare every column, type, choice value, default, lookup and
-validation formula with a site built by hand from `docs/09-microsoft-lists-build.md`. Run the script a second time,
+validation formula with a site built by hand from [Building it on Microsoft Lists](09-microsoft-lists-build.md). Run the script a second time,
 and run it on a site where one of the names already exists. Change one formula, one choice list and one
 required setting and run it again. Then try one record that breaks each formula.
 
@@ -710,7 +710,7 @@ data you tested. A suite passed at twelve rows describes a demonstration.
 
 **Route A, done properly — everything blocked except T10, T12 and T13, and T16 run at volume.** This is the
 best available result on the free tier and it is a good one. Use the wording in
-`docs/09-microsoft-lists-build.md` §6, in full — nothing shorter, because the clause about mid-stage edits is
+[Building it on Microsoft Lists](09-microsoft-lists-build.md) §6, in full — nothing shorter, because the clause about mid-stage edits is
 what makes the rest of it survive a follow-up question.
 
 **T07 or T09 allowed.** "There is a form with a status field." Nothing stronger, and fix it before the
@@ -761,5 +761,5 @@ or delete anything in these platforms. The available claim is narrower and more 
 cannot bypass the gates, and alterations leave a trace.
 
 **It is not a substitute for advice.** If your contracts or your regulator impose qualification obligations,
-speak to someone who does that work. `README.md` lists free sources that are better first calls than any
+speak to someone who does that work. The [front page](../README.md) lists free sources that are better first calls than any
 vendor, this one included.

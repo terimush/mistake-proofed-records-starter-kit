@@ -4,7 +4,7 @@ Two halves. The failures you will hit while building this, and the questions a s
 an auditor will ask — answered honestly rather than favorably.
 
 Route A means SharePoint lists + Power Apps + Power Automate; Route B means Dataverse. Read "Choosing your
-platform" in `docs/03-implementation-guide.md` first — several answers turn on which one you are running.
+platform" in [Implementation guide](03-implementation-guide.md) first — several answers turn on which one you are running.
 
 ---
 
@@ -13,24 +13,24 @@ platform" in `docs/03-implementation-guide.md` first — several answers turn on
 ### I can't find Validation settings
 
 **Symptom.** You open List settings on a list you have just built, ready to paste formula 1 from
-`docs/09-microsoft-lists-build.md` §3, and there is no *Validation settings* link. Column validation may be
+[Building it on Microsoft Lists](09-microsoft-lists-build.md) §3, and there is no *Validation settings* link. Column validation may be
 there; the list-level one is not.
 
 **Cause.** The list was created under **"My lists"** in the Microsoft Lists app. Those are personal lists,
 and Validation settings do not exist on them. They exist only on a list that lives on a SharePoint site. The
 Lists app makes no distinction on screen, which is why this is the first wall people hit — the first build
 of this kit from its own instructions made it a pre-flight check for that reason, and it is now the boxed
-warning at the top of `docs/09-microsoft-lists-build.md`.
+warning at the top of [Building it on Microsoft Lists](09-microsoft-lists-build.md).
 
 **Fix.** Move to a site list. Open (or have someone create) a SharePoint **team site**, make sure you are an
 owner of it, and create the three lists **from the site**, not from the Lists app's home page. Then build
-the columns again, with the settings in `docs/09-microsoft-lists-build.md` §4 step 3, and paste the formulas.
+the columns again, with the settings in [Building it on Microsoft Lists](09-microsoft-lists-build.md) §4 step 3, and paste the formulas.
 There is no setting that converts a personal list into a site list, and the flows in §4 will need to be
 pointed at the new lists in any case.
 
 **Data you have already entered.** Two honest options. If it is test data, discard it; you were about to
-run `docs/06-validation-and-test-plan.md` against a fresh list anyway. If it is real data, export the
-personal list to Excel, create the site lists, and import — but read the note in `docs/09-microsoft-lists-build.md` *"Why this
+run [Validation and test plan](06-validation-and-test-plan.md) against a fresh list anyway. If it is real data, export the
+personal list to Excel, create the site lists, and import — but read the note in [Building it on Microsoft Lists](09-microsoft-lists-build.md) *"Why this
 document exists"* first: bulk-import paths are documented to behave differently from ordinary writes, so
 records that would fail validation may land anyway. Import them all at `Draft`, which every formula excuses,
 and let the users advance each one through the gate; and treat the personal-list period as unvalidated in
@@ -44,7 +44,7 @@ and the platform eventually starts refusing requests.
 
 **Cause.** The rule that reverts an invalid stage change writes to the record that triggered it. That write
 satisfies the trigger, which runs the rule, which writes again — Microsoft's documented infinite trigger loop
-anti-pattern, which `docs/03-implementation-guide.md` warns about. Power Automate flags it when you save the
+anti-pattern, which [Implementation guide](03-implementation-guide.md) warns about. Power Automate flags it when you save the
 flow, and the warning is correct.
 
 **Fix.** Turn the flow off and let the queued runs drain, then use both mechanisms. Put a **trigger
@@ -71,8 +71,8 @@ looked. Every run succeeded, which is why it hid.
 **Fix.** Switch the flow off and let the queue drain. Open the trigger output of any one run and read the
 column keys exactly as the body shows them — that is the only place the truth is, not the list settings
 page. Rewrite the condition with those keys; the corrected expressions for the four Gate 1 flows are in
-`docs/09-microsoft-lists-build.md` §4, *Trigger conditions and the F2 write*. Then run
-`docs/06-validation-and-test-plan.md` T17 — one edit, exactly one run, then five minutes of silence — before
+[Building it on Microsoft Lists](09-microsoft-lists-build.md) §4, *Trigger conditions and the F2 write*. Then run
+[Validation and test plan](06-validation-and-test-plan.md) T17 — one edit, exactly one run, then five minutes of silence — before
 you switch the flow back on. Never write a trigger condition against a key you have not read back from a
 real run.
 
@@ -98,7 +98,7 @@ and see whether the flow runs. If it does, the condition was the fault and the b
 Now open that run's trigger output and read which keys are actually present. Write the new guard against
 keys that are always there — `Modified` and `Created` are, and `@equals(body/Modified, body/Created)` is a
 sound "on creation only" guard which is also loop-safe, because the flow's own write changes `Modified`.
-Then run `docs/06-validation-and-test-plan.md` **T18** to prove it fires and **T17** to prove it does not
+Then run [Validation and test plan](06-validation-and-test-plan.md) **T18** to prove it fires and **T17** to prove it does not
 loop. Do not leave a flow condition-free while you think about it: with no guard, a flow that writes to its
 own list will loop.
 
@@ -119,7 +119,7 @@ siblings behind.
 
 **Fix.** Search the **whole** flow definition for the encoded form of that column name — trigger conditions
 and action expressions both — and correct every hit, not just the one you were looking at. Then run
-`docs/06-validation-and-test-plan.md` **T19**: stamp it, then edit an unrelated field, and confirm the stamp
+[Validation and test plan](06-validation-and-test-plan.md) **T19**: stamp it, then edit an unrelated field, and confirm the stamp
 does not move. This fault is invisible on the first save, so a test that stops after one edit will pass a
 broken flow.
 
@@ -139,14 +139,14 @@ testing — the flow had not yet been run.
 own ID from the trigger, never anything from *Get parent inspection*. Keep the required fields (`Reference`,
 `Quantity_Received`) copied back from the parent so the update is a legal item, and check the condition's
 second row compares the parent's `Nonconformance/Id` against `triggerBody()?['ID']` as well, or the flow
-will never decide the lookup is stale. The full wiring is in `docs/09-microsoft-lists-build.md` §4.
+will never decide the lookup is stale. The full wiring is in [Building it on Microsoft Lists](09-microsoft-lists-build.md) §4.
 
 ### Someone set `Stage` directly and the gate never ran
 
 **Symptom.** A record sits in `Closed` with no result, no inspector and no timestamp. Nothing refused it.
 
 **Cause — and read this before you conclude it is the platform.** If you built the formula in
-`docs/09-microsoft-lists-build.md` §3, **most of that record cannot exist** — the missing result and the
+[Building it on Microsoft Lists](09-microsoft-lists-build.md) §3, **most of that record cannot exist** — the missing result and the
 missing inspector are both refused by clause 1. The missing *timestamp* is a different matter and is not
 refused by anything: `Inspected_On` is stamped by flow F4 after the save, and §4 of that document explains why
 no formula can require it. So a blank timestamp on its own means F4 is not running; a blank result or
@@ -168,7 +168,7 @@ only to the service identity your rules run under. That closes it properly.
 On **Route A** you cannot stop the write by permission — but you can make the resulting item illegal, which
 is usually enough. Write the gate as a list validation formula stating what must be true of a record *at*
 each stage rather than what must happen during a transition, and the server refuses the item whichever client
-submitted it, grid included. `docs/09-microsoft-lists-build.md` §3 has the formula shape. What remains
+submitted it, grid included. [Building it on Microsoft Lists](09-microsoft-lists-build.md) §3 has the formula shape. What remains
 genuinely open on Route A is altering a field after its stage has passed, so write that one down rather than
 explaining it away, and lock the record at closure.
 
@@ -186,7 +186,7 @@ export. That looks wrong and is not.
 **Fix.** Set the time zone in your app, view and report layer rather than converting the stored value, and
 label exported columns as UTC so nobody re-converts them. Do not respond by adding a user-typed local date. A
 system-set UTC value rendered in local time records when something happened; a user-typed local date records
-what someone remembered or preferred, which defeats the pattern. `docs/01-data-model.md` is explicit that
+what someone remembered or preferred, which defeats the pattern. [The data model](01-data-model.md) is explicit that
 `Due` is the only date a user types, because it is a plan rather than evidence. If a rule really is stamping
 a converted value, fix the rule and raise the correction as a new record rather than editing the old ones.
 
@@ -200,7 +200,7 @@ unique: two employees called Person A compare equal.
 
 **Fix.** Compare the directory identifier the platform resolves behind the person column, not the text it
 renders. If the comparison reads a string a user could type, you have a text column where
-`docs/01-data-model.md` calls for a person column. Fix the column type first, then the comparison.
+[The data model](01-data-model.md) calls for a person column. Fix the column type first, then the comparison.
 
 ### The gate refuses with an unhelpful message and people stop trusting it
 
@@ -212,7 +212,7 @@ around a gate they find arbitrary far sooner than one they understand.
 
 **Fix.** Every refusal names the missing evidence in the inspector's vocabulary — *"Cannot mark inspected —
 record the quantity checked, the result, and who inspected it"* rather than a rule identifier. The messages
-in `examples/incoming-inspection-checklist.md` are written to be copied. Build the courtesy layer too: gray
+in [Incoming inspection example](../examples/incoming-inspection-checklist.md) are written to be copied. Build the courtesy layer too: gray
 out the advance control and show what is still needed, so a refusal is rarely a surprise.
 
 ### Records advance but the locked fields are still editable
@@ -225,10 +225,10 @@ out the advance control and show what is still needed, so a refusal is rarely a 
 every row in the table, so revoking Update to lock a passed stage locks the same column on records still in
 `Draft`, and it cannot secure a person or lookup column at all. Implement it as a server-side rule that
 rejects any update to a gated column when `Stage` is past the gate that required it — conditional, per
-record, and it covers the person columns. See `docs/03-implementation-guide.md` step 4. On **Route A** you
+record, and it covers the person columns. See [Implementation guide](03-implementation-guide.md) step 4. On **Route A** you
 can only drop the fields from the form once the stage advances,
 which an editor in grid view goes around. Editable history is the first of the three mistakes in
-`docs/02-hard-gate-pattern.md` §3, and on Route A you carry it knowingly — write that down.
+[The hard-gate pattern](02-hard-gate-pattern.md) §3, and on Route A you carry it knowingly — write that down.
 
 ### Everything slows down once volume rises
 
@@ -268,7 +268,7 @@ IF( OR([Stage]="Draft", [Stage]="Cancelled"), TRUE, ... )
 IF( OR([Stage]="Draft", [Stage]="Inspected", [Stage]="Cancelled"), TRUE, ... )
 ```
 
-Add the value to the choice column (fill-in choices are off, per `docs/09-microsoft-lists-build.md` §4 step 3,
+Add the value to the choice column (fill-in choices are off, per [Building it on Microsoft Lists](09-microsoft-lists-build.md) §4 step 3,
 so it will not appear by itself), require the reason in the app rather than in the formula — one list, one
 message — and remember that on Route A the user sets the stage, so "set through a rule" is Route B language.
 Without the formula change the only way to cancel an erroneous record is to fabricate a complete inspection
@@ -287,13 +287,13 @@ one, and should never be described as one.
 You can model it. You cannot enforce it. A spreadsheet can lay out the columns and refuse an entry with data
 validation, but gives you no rule that runs on the data regardless of who wrote it, and no history ordinary
 users cannot edit. Anyone can unprotect a sheet, retype a date, or email a copy that becomes the new master.
-If that describes where you are today, run the two checks in `docs/02-hard-gate-pattern.md` §5 against it
+If that describes where you are today, run the two checks in [The hard-gate pattern](02-hard-gate-pattern.md) §5 against it
 first.
 
 **Is this validated software?**
 No. It is a documented pattern in markdown files. Nothing here has been validated for any purpose and no
 validation evidence comes with it. If your sector requires computerized-system validation, that obligation
-falls on what you build. See `DISCLAIMER.md` in the repository root.
+falls on what you build. See [Disclaimer](../DISCLAIMER.md) in the repository root.
 
 **What do I tell an auditor this system does?**
 Roughly: *"Inspection and non-conformance records are created while the work is happening, cannot advance
@@ -306,7 +306,7 @@ them.
 Probably not, and the question is narrower than it looks. Route A enforces the gate conditions themselves:
 list validation is evaluated by the server on save, so a record cannot reach a stage without the evidence
 that stage requires, whichever client wrote it. That is a defensible thing to show an auditor, provided you
-describe it accurately and can produce the test results from `docs/06-validation-and-test-plan.md`.
+describe it accurately and can produce the test results from [Validation and test plan](06-validation-and-test-plan.md).
 
 What Route A cannot do is stop a field being altered *between* stages, because there are no column-level
 permissions on that tier. So the question is: does anyone need to prove a record was not changed mid-process,
@@ -323,7 +323,7 @@ priced beyond what you can justify, or where it is a form with a status field.
 **Will this make us ISO 9001 certified?**
 No. It helps you evidence a subset of clauses — 7.5, 8.4.2, 8.5, 8.6, 8.7 and 10.2, mostly. A certificate
 also depends on context, leadership, planning, competence, calibration, internal audit and management review,
-none of which this touches; `docs/04-compliance-mapping.md` sets out both sides of that boundary. The same
+none of which this touches; [Compliance mapping](04-compliance-mapping.md) sets out both sides of that boundary. The same
 goes for CMMC — this is a quality-records pattern, not a security control set.
 
 **How many gates should we have?**
@@ -351,15 +351,15 @@ cannot resolve, so a mistyped column announces itself immediately. A literal the
 The clause then evaluates false for ever, and which way the gate breaks depends on where the clause sits: an
 exemption that never matches makes the gate *tighter* than you specified, which no test looking for an improper
 save will find. Read every literal against the column's configured choices character by character, and run T20
-in `docs/06-validation-and-test-plan.md`. If you have to rename a choice value, check for stored uses first —
+in [Validation and test plan](06-validation-and-test-plan.md). If you have to rename a choice value, check for stored uses first —
 existing records keep the old string, so the rename repairs the formula and breaks the data in one stroke.
 
 **A control failed, and the flow's run history shows a green tick.**
 That is what a handled failure looks like. If the flow catches its own refused write and logs it — which is what
-`docs/09-microsoft-lists-build.md` asks every flow to do — the run completes successfully, because the failure
+[Building it on Microsoft Lists](09-microsoft-lists-build.md) asks every flow to do — the run completes successfully, because the failure
 was handled. The run history is telling you the truth about the *flow*; it says nothing about the *control*.
 Two consequences. Read the log list, not the run history, and give that a named owner and a named day in
-`docs/05-rollout-runbook.md`. And check that your flow does more than log: when a corrective write to a shadow
+[Rollout runbook](05-rollout-runbook.md). And check that your flow does more than log: when a corrective write to a shadow
 column is refused, the flow must write the record back out of the approved state in the same update, so the item
 becomes legal and visibly un-approves itself. A refusal that is logged and left is a record that still looks
 approved, and it will query clean against the shadow columns for ever.
@@ -370,7 +370,7 @@ re-evaluated when three different lists change becomes three flows — and if ea
 column is owned by whichever ran last. Nothing fails: both runs report Succeeded, neither write is refused, so
 neither is logged, and the only place the fight is visible is the item's version history. This is not a rare
 race; it happens on every edit. **One column, one writer.** Give the other flows a timestamp column to touch
-instead, and let the single writer recompute from it. `docs/09-microsoft-lists-build.md` works this through for
+instead, and let the single writer recompute from it. [Building it on Microsoft Lists](09-microsoft-lists-build.md) works this through for
 `Closure_Ready`, which is where it was found.
 
 **A field in the flow designer will not let me clear or edit what is already in it.**
@@ -407,7 +407,7 @@ is the whole problem. The fix is to restore inheritance rather than to re-grant 
 permissions" action in the connector, so POST to `…/items(<id>)/resetroleinheritance` with **Send an HTTP
 request to SharePoint**, and put that call in the **else** branch of the same condition that locks, so it runs
 on every transition that is not into `Closed`. On an item that already inherits it is a harmless no-op.
-`docs/06-validation-and-test-plan.md` T22 is the test that would have caught this.
+[Validation and test plan](06-validation-and-test-plan.md) T22 is the test that would have caught this.
 
 **My OData filter has a stray space inside a quoted date and returns nothing.**
 Typing `Closed_On lt '@{formatDateTime(…)}'` into a filter field gives you a saved filter reading
@@ -461,7 +461,7 @@ than "I am standing in the wrong place". Use `XMLHttpRequest` rather than `fetch
 **Who supports this?**
 Nobody. No company, no support desk, no service level, no roadmap with dates on it. It is a document set
 released by one person in a personal capacity, in evenings, under no obligation to anyone. Issues and pull
-requests are welcome and may be answered slowly or not at all. For free help on your obligations, `README.md`
+requests are welcome and may be answered slowly or not at all. For free help on your obligations, the [front page](../README.md)
 points to APEX Accelerators and MEP centers, both publicly funded.
 
 **Can I use this commercially, or inside a product I sell?**
@@ -475,7 +475,7 @@ attribution beyond the license text. No warranty; validating what you build is y
 It does not cover platform administration, tenant licensing, or errors specific to your configuration. The
 failures above are inherent to the pattern; the rest belong to your vendor's documentation.
 
-It cannot tell you whether your build is correct. Only build step 7 in `docs/03-implementation-guide.md` can,
+It cannot tell you whether your build is correct. Only build step 7 in [Implementation guide](03-implementation-guide.md) can,
 by attempting each cheat and recording which succeeded.
 
 And it is not advice on your obligations. Nothing here interprets a standard, a contract clause or a

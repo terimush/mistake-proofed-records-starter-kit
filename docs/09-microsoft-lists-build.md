@@ -17,7 +17,7 @@ most people building on Lists realize.
 > So, before anything else: create (or get made an owner of) a **SharePoint team site**, and create the three
 > lists **from that site**, not from the Lists app's home page. The first build of this kit from its own
 > instructions (`WI-M365-01`, Part A) made this a pre-flight check for exactly this reason. If you have
-> already entered data into a personal list, `docs/08-troubleshooting-and-faq.md` — *"I can't find Validation
+> already entered data into a personal list, [Troubleshooting and FAQ](08-troubleshooting-and-faq.md) — *"I can't find Validation
 > settings"* — says what to do with it.
 
 ---
@@ -70,7 +70,7 @@ you built.
   **There is a way round this worth knowing:** if a flow maintains a counter or a flag *on the record itself*
   — a child count, a "has an approved action" yes/no — then the condition becomes a statement about the
   record's own columns and validation can enforce it after all. §3 below uses it, and
-  `docs/10-canvas-app-gates.md` §5 step 5 describes how to keep the value honest.
+  [Gates in the canvas app](10-canvas-app-gates.md) §5 step 5 describes how to keep the value honest.
 - **A formula is a statement about one row of one list, so decide which list it belongs on before you write
   it.** A condition whose columns live on two different lists is not a validation formula anywhere. Split it:
   put each half on the list that owns its columns, and carry the result across with a flag the flow
@@ -79,7 +79,7 @@ you built.
 - **Multiple lines of text columns cannot be used at all.** They do not appear in the validation column
   picker, and Microsoft's support answer on this is direct: SharePoint Online "does not support validation
   rules on Multiple lines of text column at this time". That rules out `Description`, `Containment`,
-  `Action`, `Effectiveness_Check` and `Notes` in `docs/01-data-model.md`. Three ways round it, in order of
+  `Action`, `Effectiveness_Check` and `Notes` in [The data model](01-data-model.md). Three ways round it, in order of
   preference: make the column a single line of text and accept 255 characters; have the flow write a
   companion number column (`Description_Length`) that validation *can* read; or accept a flow check with
   revert. Do not quietly drop the condition.
@@ -94,7 +94,7 @@ you built.
 - **One list gets one formula and one message.** This is a hard constraint and it shapes §3 more than
   anything else on this list. Validation settings hold a single formula for the whole list, so every gate on
   that list is one `AND(...)`, and whatever a user got wrong they get the same sentence back.
-  `docs/10-canvas-app-gates.md` §3 is where per-gate messages live.
+  [Gates in the canvas app](10-canvas-app-gates.md) §3 is where per-gate messages live.
 
 ### Mechanism 2 — Per-item permission lock via flow · genuinely enforced
 
@@ -122,7 +122,7 @@ the on-premises product, so take it as a reason to stay well under the recommend
 for SharePoint Online.) A shop closing 2,000 records a year reaches 5,000 in under three years.
 
 **Do the arithmetic for the list you are actually locking.** Three years is the inspection list. The check
-table in `examples/production-hard-gate-checklist.md` is a different order of magnitude, because that example
+table in [Production checks example](../examples/production-hard-gate-checklist.md) is a different order of magnitude, because that example
 locks *every check record on creation*: five checks per operation and three operations per work order is
 fifteen scopes per work order, so fifty work orders a week is roughly **39,000 scopes a year** — past the
 recommended 5,000 in about seven weeks and past the hard limit inside sixteen months. Locking on creation is
@@ -141,7 +141,7 @@ detection with automatic correction, and it is genuinely useful, but it is not t
 and you should not describe it as one. Log every revert; the log is the evidence that the control operates.
 
 Set a trigger condition on the flow before it ever runs, or it will retrigger itself — see the anti-pattern
-warning in `docs/03-implementation-guide.md`.
+warning in [Implementation guide](03-implementation-guide.md).
 
 ### Mechanism 4 — Form and view configuration · courtesy only, unless you close the other doors
 
@@ -151,7 +151,7 @@ it is a control — anyone in grid view goes straight past it.
 
 **It would stop being courtesy only if the app were the sole write path**, which means users holding read
 access to the list while writes go through a flow running under an identity they do not have. The appendix to
-`docs/10-canvas-app-gates.md` sets that arrangement out, what it would cost — chiefly that the platform's own
+[Gates in the canvas app](10-canvas-app-gates.md) sets that arrangement out, what it would cost — chiefly that the platform's own
 created-by and modified-by fields stop identifying anybody — and the assumption underneath it that nobody has
 confirmed. Until somebody does, treat this mechanism as courtesy.
 
@@ -159,7 +159,7 @@ confirmed. Until somebody does, treat this mechanism as courtesy.
 
 ## 2 · The three tables on Lists
 
-Build the model in `docs/01-data-model.md` with three changes forced by the mechanisms above.
+Build the model in [The data model](01-data-model.md) with three changes forced by the mechanisms above.
 
 **Relationships.** Lookup columns work fine for navigation and are what you want for `Nonconformance` on
 `Inspection`. But because a formula cannot read a lookup, **also store the related record's key as plain
@@ -178,7 +178,7 @@ on `Nonconformance`, so "the approver is not the raiser" spans two lists and is 
 stands. Have the flow that links an action to its non-conformance **copy `Raised_By_Email` down onto the
 action row** as well. It is then a comparison between two columns of one row, and §3's formula 3 can refuse
 it. Copying a value to make a rule local is the same move as the counter in
-`docs/10-canvas-app-gates.md` §5 step 5, and it carries the same obligation: the flow owns the copy, and a
+[Gates in the canvas app](10-canvas-app-gates.md) §5 step 5, and it carries the same obligation: the flow owns the copy, and a
 scheduled job checks the copies still match their source.
 
 **Flags.** One more machinery column, for the conditions no amount of copying makes local: `Closure_Ready`,
@@ -187,7 +187,7 @@ complete. Validation reads it; the flow owns it; §3 sets out both.
 
 Hide the text columns from every form. They are machinery, not fields anyone should type into.
 
-**Name the columns exactly as `docs/01-data-model.md` writes them**, underscores and all — `Quantity_Checked`,
+**Name the columns exactly as [The data model](01-data-model.md) writes them**, underscores and all — `Quantity_Checked`,
 not "Quantity Checked". A validation formula refers to a column by its **display name** in square brackets,
 case-sensitively, and the settings page refuses to save a formula naming a column it cannot resolve. Creating
 the columns with the model's names means the formulas below can be pasted unchanged, and it sidesteps the
@@ -215,7 +215,7 @@ instruction above.
 
 **Yes, a determined person could edit those text columns in grid view** — unless you have removed write
 access to the list entirely — an untested arrangement set out in the appendix to
-`docs/10-canvas-app-gates.md`, which you should assume you have not built. On that assumption this is the
+[Gates in the canvas app](10-canvas-app-gates.md), which you should assume you have not built. On that assumption this is the
 honest boundary of the whole route: it raises the cost of defeating a gate from
 "click the status field" to "work out which hidden columns the rule reads, and edit them consistently, in a
 system that logs the change against your name".
@@ -225,7 +225,7 @@ That is a meaningful improvement and it is not the same as impossible. Say the t
 
 ## 3 · The gates, written as Lists validation
 
-For `examples/incoming-inspection-checklist.md`. Three lists, and therefore **three formulas — one per list,
+For [Incoming inspection example](../examples/incoming-inspection-checklist.md). Three lists, and therefore **three formulas — one per list,
 not one per gate.** Which formula goes on which list is the part that decides whether this works, so it is
 the first thing below rather than a footnote.
 
@@ -246,11 +246,11 @@ all of it survives.
 
 The last row is the honest compromise and it is worth understanding rather than skimming. Validation cannot
 read another list, but it can read a column on its own row that a flow wrote — the technique in
-`docs/10-canvas-app-gates.md` §5 step 5. So the flow evaluates the cross-list part and writes
+[Gates in the canvas app](10-canvas-app-gates.md) §5 step 5. So the flow evaluates the cross-list part and writes
 `Closure_Ready` (yes/no) onto the inspection; validation then refuses closure whenever that flag is not set.
 The *refusal* is genuine and holds on every write path. What it refuses on is the flow's answer, so the flag
 is only as trustworthy as the flow that maintains it — which is why the flag must be written by the flow and
-by nothing else, and why the reconciliation job in `docs/10-canvas-app-gates.md` §5 step 5 is not optional.
+by nothing else, and why the reconciliation job in [Gates in the canvas app](10-canvas-app-gates.md) §5 step 5 is not optional.
 
 Two conditions from the example do **not** survive the split, and you should say so rather than imply
 otherwise:
@@ -286,7 +286,7 @@ Read the shape before you copy it.
 
 **Clause 3 is anchored on `Result`, not on `NC_Reference_Text`, and that is deliberate.** The obvious way to
 write it is *"either there is no non-conformance, or the closure flag is set"* — and that is the shape
-`docs/01-data-model.md` forbids, because `NC_Reference_Text` is a machinery column and the clause would then
+[The data model](01-data-model.md) forbids, because `NC_Reference_Text` is a machinery column and the clause would then
 be satisfied by the flow's column being **absent**. Written as above, the escape route is `Result`, which the
 user sets and which clause 2 already governs; the machinery column is required rather than excused.
 
@@ -306,14 +306,14 @@ the cleared item is not a legal item at that stage.
 record closes as an accepted receipt, and the closure evidence a rejection would have required is never asked
 for. The same applies to lowering `Quantity_Checked` or replacing `Inspector_Email` after the fact. Validation
 cannot see a field's previous value, so no formula on this list can catch it; the reason is the same one that
-means Lists has no column-level permissions. `docs/06-validation-and-test-plan.md` T12 expects exactly this
-and marks it allowed on Route A. The ceiling table in §1 now names it, `docs/03-implementation-guide.md`
+means Lists has no column-level permissions. [Validation and test plan](06-validation-and-test-plan.md) T12 expects exactly this
+and marks it allowed on Route A. The ceiling table in §1 now names it, [Implementation guide](03-implementation-guide.md)
 step 7 has always listed it as cheat 2 and said plainly that it succeeds on Route A — this page is what was
 out of step, not that one. It is one of the symptoms that means you have outgrown Lists.
 
 **One caution about writing rules this way.** A state rule must stay true for as long as the record sits in
 that state. Never put a condition into one of these clauses whose truth changes on its own — a comparison
-against today's date is the usual offender. `examples/nonconformance-intake.md` Gate 3 requires a due date in
+against today's date is the usual offender. [Non-conformance intake example](../examples/nonconformance-intake.md) Gate 3 requires a due date in
 the future; that is a *transition* rule and it must be evaluated by the flow at the moment of the transition,
 not written into the state formula, or every record whose action falls overdue becomes retrospectively
 illegal and gets reverted out of the stage it legitimately reached.
@@ -326,7 +326,7 @@ illegal and gets reverted out of the stage it legitimately reached.
 > be complete — the panel in the app says which part is outstanding."*
 
 That message is worse than three targeted ones and there is nothing to be done about it on the list layer.
-Per-gate refusals are what the canvas app is for; `docs/10-canvas-app-gates.md` §3 says so and it is the
+Per-gate refusals are what the canvas app is for; [Gates in the canvas app](10-canvas-app-gates.md) §3 says so and it is the
 strongest reason to build one.
 
 ### Formula 2 — the `Nonconformance` list
@@ -350,7 +350,7 @@ is nothing in between.
 **All three pairs are compared, and the third comparison is the one people leave out.** Checking only
 each level against the one above it lets a circular chain through — *"Operator error / Training gap /
 Operator error"* satisfies two adjacent comparisons and says nothing. Three comparisons for three levels; if
-you extend to five levels in `examples/nonconformance-intake.md`, that is ten pairs, and at that point the
+you extend to five levels in [Non-conformance intake example](../examples/nonconformance-intake.md), that is ten pairs, and at that point the
 check belongs in the flow rather than in the formula.
 
 **Validation message:** *"Root cause goes in three levels or none — keep asking why, and make each level
@@ -360,7 +360,7 @@ This is the single most valuable condition in the kit and the free platform refu
 write path. Note what the shape buys you: a partially-filled analysis cannot be saved at all, so nobody
 accumulates records with one level in them waiting for someone to come back. If you want the causal levels
 required *only* at a particular stage, add the `Stage` column from
-`examples/nonconformance-intake.md` and wrap this in the same `IF([Stage]=...)` shape as formula 1.
+[Non-conformance intake example](../examples/nonconformance-intake.md) and wrap this in the same `IF([Stage]=...)` shape as formula 1.
 
 ### Formula 3 — the `CorrectiveAction` list
 
@@ -419,7 +419,7 @@ catches it and it is the one people skip, because it needs two identities.
 Now it fails closed. Marking an action approved before the shadow column has been written is refused;
 marking it approved when the approver is the raiser or the owner is refused; and clearing the shadow column
 on an already-approved action is refused too, because the condition covers the whole `Approved = Yes` region
-rather than the moment of approval. This is the condition `docs/02-hard-gate-pattern.md` §3 calls the one
+rather than the moment of approval. This is the condition [The hard-gate pattern](02-hard-gate-pattern.md) §3 calls the one
 that does most for audit credibility, and on Lists it is a refusal rather than a detection.
 
 **It costs the two-save sequence from §2, and here that is a feature.** Record the approver; wait a moment
@@ -455,7 +455,7 @@ need a person to look.
 **What it rests on.** The comparison is between text columns a flow populated from person columns. A user
 with edit access to the `CorrectiveAction` list could edit those hidden columns in grid view and defeat it —
 unless you have removed write access to the list, which is the untested arrangement in the appendix to
-`docs/10-canvas-app-gates.md`. Assuming you have not, this raises the cost of defeating the check from "type
+[Gates in the canvas app](10-canvas-app-gates.md). Assuming you have not, this raises the cost of defeating the check from "type
 your own name" to "work out which hidden columns the rule reads and edit them consistently, in a system that
 logs the change against your name". That is a
 meaningful improvement and it is not the same as impossible. Say the true version.
@@ -504,7 +504,7 @@ non-conformances and one complete one, approving a corrective action produced th
 
 Both runs reported **Succeeded**. Neither write was refused, so **nothing was logged**, and the only trace is the
 item's version history. The flag ends on whichever flow ran last. This is the failure the anchoring rule in
-`docs/02-hard-gate-pattern.md` §5 exists to defend against, arriving by a route that section does not cover: not
+[The hard-gate pattern](02-hard-gate-pattern.md) §5 exists to defend against, arriving by a route that section does not cover: not
 a refused write, but two accepted ones.
 
 **Build it as one writer and two pokes.**
@@ -518,7 +518,7 @@ a refused write, but two accepted ones.
    `Select` actions projecting ids, and `intersection()` to compare the sets.
 4. Give the reconciliation the matching check — see the F5 row in §4 — because a single writer still leaves the
    flag wrong if its predicate is wrong, and only the reconciliation is outside the flow that could be wrong.
-5. **Write the ownership down before you build.** `docs/01-data-model.md` §*Who writes what* lists every
+5. **Write the ownership down before you build.** [The data model](01-data-model.md) §*Who writes what* lists every
    column against its one writer, and a specification that introduces a second one fails review there — on a
    page, in a minute, before anything exists to debug. That is where this defect should have been caught. It
    was not, because the requirement to re-evaluate the flag from three trigger sources and the sentence saying
@@ -598,7 +598,7 @@ transition stamps survived the cycle.
 
 ⚠ **Test the unlock, not just the lock.** A build that locks correctly and never unlocks passes every test
 anyone thinks to write, because the failure only appears on the second stage change of a record that has been
-closed once — and most test plans close a record and stop. `docs/06-validation-and-test-plan.md` T22 is that
+closed once — and most test plans close a record and stop. [Validation and test plan](06-validation-and-test-plan.md) T22 is that
 test.
 
 The flow should log every revert, because a reverted closure is an event somebody should see.
@@ -652,21 +652,21 @@ can run the grid tests and know whether the route holds.
 ### The steps
 
 You can have `tools/setup-lists.js` create the lists, columns and the three formulas for you
-(`docs/14-list-setup-script.md`). The steps below remain the documented method and the fallback.
+([Quick setup](14-list-setup-script.md)). The steps below remain the documented method and the fallback.
 
 | # | Step | Why it is in this position |
 |---|---|---|
 | 1 | Create the three lists on a SharePoint team site | Not personal lists — the settings below do not exist there |
-| 2 | Create every column with the **display name** used in `docs/01-data-model.md`, underscores included | Validation formulas take display names; matching the model means the formulas paste unchanged |
+| 2 | Create every column with the **display name** used in [The data model](01-data-model.md), underscores included | Validation formulas take display names; matching the model means the formulas paste unchanged |
 | 3 | Set the column settings the formulas assume: **clear the default on every choice column** (`Result`, `Severity` — a default is not a decision, and a defaulted `Result` makes clause 1 decorative), leave `Draft` as the default on `Stage`, turn **fill-in choices off** on `Stage` so no value can sidestep the `="Closed"` test, switch **Enforce unique values** on for `Reference`, `NC_Reference` and `CA_Reference`, and make `Quantity_Received` and the `Nonconformance` lookup on `CorrectiveAction` **required** | Each of these is a hole in a formula rather than a preference. Formula 1 compares against `Quantity_Received`, and formula 3's raiser comparison is defeated by a corrective action with no parent |
-| 3b | Add the shadow and machinery columns (`*_Email`, `NC_Reference_Text`, `Closure_Ready`, `Stage_Last_Processed`, `Closure_Recheck_At`) and the two remaining transition stamps (`Dispositioned_On`, `Closed_On`), and hide them all from forms. **Leave `Stage` visible and editable** — see the note below the table | Every formula in §3 depends on the shadow columns; `Stage_Last_Processed` is what lets F4 recognize its own write, and `docs/06-validation-and-test-plan.md` T14 assumes it exists |
+| 3b | Add the shadow and machinery columns (`*_Email`, `NC_Reference_Text`, `Closure_Ready`, `Stage_Last_Processed`, `Closure_Recheck_At`) and the two remaining transition stamps (`Dispositioned_On`, `Closed_On`), and hide them all from forms. **Leave `Stage` visible and editable** — see the note below the table | Every formula in §3 depends on the shadow columns; `Stage_Last_Processed` is what lets F4 recognize its own write, and [Validation and test plan](06-validation-and-test-plan.md) T14 assumes it exists |
 | 4 | Build flows **F1** and **F2** below, **before** you write any formula | The formulas require columns only these flows fill; write the formulas first and nothing can be saved |
 | 5 | Paste **one** formula per list — the whole of formula 1 on `Inspection`, formula 2 on `Nonconformance`, formula 3 on `CorrectiveAction` | A list holds one formula. Adding gates one at a time overwrites the one before it |
 | 6 | Test each list's formula from the **grid**, not the form, and test every clause separately | The grid is the path that proves the rule is on the item; one formula means one message, so only clause-by-clause testing tells you all three gates are live |
 | 7 | Build flows **F3**, **F4** and **F5**, each with a trigger condition. Then run `tools/check-column-writers.js` against `Inspection` | The infinite-loop anti-pattern is real; constrain the trigger before you point it at anything. And this is the first moment more than one flow can write one column, so it is the first moment T21 can find anything |
 | 8 | Add the closure lock — stop sharing, then grant read — **and the unlock in the same condition's else branch**, under a **site**-owner connection | Needs owner rights; a member connection fails at run time, not at design time. `Grant access` takes e-mail addresses only and cannot be handed a SharePoint group — see §3, *Locking the closed record*. Build the unlock at the same time or you will ship a build that locks correctly and never releases |
-| 9 | Set up the archive job before you need it — carry the original `Created` and `Created By` into columns of your own, **and store the whole source row as JSON** | 5,000 unique scopes arrives sooner than you think. Archiving is a create-plus-delete, so the copy is stamped with the service account and today's date; `docs/05-rollout-runbook.md` §8 says those two columns are why the records were worth anything. Copy them into `Original_Created` and `Original_Created_By` before the delete, or the archive is typed data of no evidentiary value. Add a multi-line text column `Record_Json` holding `@string(item())` — the archive's own column list is a guess about what a future reader will need, and the JSON is the hedge against that guess being wrong. Log on **FAILED *and* SKIPPED**: if the copy fails the delete never runs, and a run-after of FAILED alone logs nothing at all. The job needs owner rights to delete permission-locked items |
-| 10 | Re-run step 6 with a few thousand rows in the lists | Nothing above changes with volume, but anything you put in a canvas app does — see `docs/06-validation-and-test-plan.md` T16 |
+| 9 | Set up the archive job before you need it — carry the original `Created` and `Created By` into columns of your own, **and store the whole source row as JSON** | 5,000 unique scopes arrives sooner than you think. Archiving is a create-plus-delete, so the copy is stamped with the service account and today's date; [Rollout runbook](05-rollout-runbook.md) §8 says those two columns are why the records were worth anything. Copy them into `Original_Created` and `Original_Created_By` before the delete, or the archive is typed data of no evidentiary value. Add a multi-line text column `Record_Json` holding `@string(item())` — the archive's own column list is a guess about what a future reader will need, and the JSON is the hedge against that guess being wrong. Log on **FAILED *and* SKIPPED**: if the copy fails the delete never runs, and a run-after of FAILED alone logs nothing at all. The job needs owner rights to delete permission-locked items |
+| 10 | Re-run step 6 with a few thousand rows in the lists | Nothing above changes with volume, but anything you put in a canvas app does — see [Validation and test plan](06-validation-and-test-plan.md) T16 |
 
 ### The sequence that actually worked
 
@@ -680,7 +680,7 @@ and a reader following the work instruction should both end up with the same sys
 | A (pre-flight) | Tenant with SharePoint, billing off, three test identities, a **team site**, the flow owner made a **site owner** | Step 1, plus the warning at the top of this document. Every one of these is cheap to check first and expensive to discover at step 8 |
 | B · Build sheet | One list at a time — `Inspection`, then `Nonconformance`, then `CorrectiveAction`. For each: every column including the hidden shadow columns, the column settings, **then that list's formula**. Then the four flows F1a, F1b, F1c, F2a | Steps 2, 3, 3b and 5 done per list; step 4 done *after* the formulas rather than before. This works because clause 1 of every formula excuses `Draft`, so the lists accept Draft records while the flows do not yet exist. What you must not do is attempt any non-Draft save before F1 and F2 are running |
 | C · Predictions | Twelve written predictions of gate behavior, each recorded **before** its test is run | Step 6, made honest. Write down what you expect the grid to refuse before you type into it |
-| D · Results | Screenshot every refusal, note the time, record what refuted you | Step 6's evidence. A refusal you remember is an anecdote; a refusal with a timestamp is what `docs/06-validation-and-test-plan.md` asks you to keep |
+| D · Results | Screenshot every refusal, note the time, record what refuted you | Step 6's evidence. A refusal you remember is an anecdote; a refusal with a timestamp is what [Validation and test plan](06-validation-and-test-plan.md) asks you to keep |
 | E · Workbook | Build log (the clock), predictions, cost record, outcome measures, scorecard | Nothing in the table above asks for this, and it should. The build-hours figure in this section exists only because the clock ran |
 | F · Release | Not part of the build | — |
 
@@ -690,7 +690,7 @@ because the manual figure is the one worth having. Second, **it writes the predi
 cost minutes and both are the difference between "we built it" and "we watched it hold".
 
 ⚠ **On Route A the user sets `Stage`, and that is the design rather than a compromise.** It is tempting to
-hide the column and have a flow advance the record — `docs/03-implementation-guide.md` describes it that way
+hide the column and have a flow advance the record — [Implementation guide](03-implementation-guide.md) describes it that way
 in general terms — but on Lists nothing in this build can advance a record, and hiding `Stage` would leave an
 inspector with no way to move one except the grid, which is the path step 6 uses as the *attack*. The honesty
 here comes from validation, not from concealment: the user names the stage they are claiming, and the server
@@ -700,7 +700,7 @@ with the person column, which is what collapses the two-save sequence in §2.
 
 ⚠ **The first end-to-end test cannot pass until step 7.** `Closure_Ready` is written only by F3, and formula 1
 clause 3 requires it for any record whose result is not `Accept`. So at step 6 the closure clause can only be
-tested negatively — confirm it refuses — and `docs/06-validation-and-test-plan.md` T01, the clean walk from
+tested negatively — confirm it refuses — and [Validation and test plan](06-validation-and-test-plan.md) T01, the clean walk from
 `Draft` to `Closed`, has to wait until F3 exists. Run T01 as the first thing after step 7, not as the first
 thing in the suite.
 
@@ -754,7 +754,7 @@ because the flow has not run yet, and only the log tells you which.
 
 ⚠ **All three transition timestamps now exist, and the rule that makes them evidence is `if still blank`.**
 Earlier drafts of this page created `Inspected_On` and nothing else, so a flow written from the row above
-stamped one transition out of three. `docs/01-data-model.md` now carries `Dispositioned_On` and `Closed_On`
+stamped one transition out of three. [The data model](01-data-model.md) now carries `Dispositioned_On` and `Closed_On`
 as well. **Write each of them conditionally** — the reference build uses
 
 ```
@@ -779,7 +779,7 @@ reacts to. Whichever wins the race, F4's write to a now-locked item fails on per
 time, and the closure timestamp and `Stage_Last_Processed` are never written. Run F4 under the same site-owner
 connection, and have it log the write it could not make.
 
-**F4 and the timestamps: know what is enforced and what is merely done.** `docs/02-hard-gate-pattern.md` §4
+**F4 and the timestamps: know what is enforced and what is merely done.** [The hard-gate pattern](02-hard-gate-pattern.md) §4
 says every evidentiary timestamp must be system-generated, and F4 does that. But **no validation formula can
 require it**, and you should not try: the flow stamps `Inspected_On` after the transition saves, so a rule
 demanding it at `Inspected` would refuse the very save that triggers the stamp. So the timestamp is
@@ -937,7 +937,7 @@ F2a was tested on 8 September 2026, once its trigger condition was corrected: a 
 produced exactly one run, the parent inspection received `NC_Reference_Text` and the reverse lookup, an
 unlinked non-conformance produced no run at all, and a later edit took the false branch and wrote nothing.
 The four P1 flows have now each been exercised against records. Run T17, T18 and T19 in
-`docs/06-validation-and-test-plan.md` against your own build before you leave any of them switched on — the
+[Validation and test plan](06-validation-and-test-plan.md) against your own build before you leave any of them switched on — the
 conditions above are what worked in one tenant, not a guarantee about yours.
 
 ---
@@ -950,9 +950,9 @@ The honest ceiling, in one place, so you can decide whether it is high enough.
 |---|---|---|
 | No column-level permissions | Cannot lock three fields while leaving others editable. All-or-nothing at item level. | Live with it. Lock at closure, accept mid-stage edits are possible. |
 | Validation cannot read another list | Cross-record rules become a flow-maintained flag the formula reads, or a flow check with revert. **The flag itself is an ordinary column with no permission on it**, so a grid user can write it and the formula will believe them | Live with it, and do not overstate it. The refusal on the flag is real; the flag's *honesty* is the flow's job **plus** a reconciliation that a person reads. Log both. |
-| One formula and one message per list | Every gate on a list shares one refusal sentence | Live with it, and put per-gate messages in the app — `docs/10-canvas-app-gates.md` §3. |
+| One formula and one message per list | Every gate on a list shares one refusal sentence | Live with it, and put per-gate messages in the app — [Gates in the canvas app](10-canvas-app-gates.md) §3. |
 | Multiple lines of text unusable in formulas | Any "this narrative field is not blank" gate needs a companion column or a flow check | Live with it. Prefer a single line of text where 255 characters will do. |
-| Validation cannot see the previous value | No "field is frozen once its stage passed" before closure. **Concretely: `Result` can be changed from `Reject` to `Accept` on a dispositioned record, and the record then closes as an accepted receipt without ever being asked for the closure evidence a rejection requires.** The same applies to lowering `Quantity_Checked` or replacing `Inspector_Email` | Live with it and say so, **or** move — this is the clearest single symptom of having outgrown Lists. It is cheat 2 in `docs/03-implementation-guide.md` step 7, which has always said it succeeds. |
+| Validation cannot see the previous value | No "field is frozen once its stage passed" before closure. **Concretely: `Result` can be changed from `Reject` to `Accept` on a dispositioned record, and the record then closes as an accepted receipt without ever being asked for the closure evidence a rejection requires.** The same applies to lowering `Quantity_Checked` or replacing `Inspector_Email` | Live with it and say so, **or** move — this is the clearest single symptom of having outgrown Lists. It is cheat 2 in [Implementation guide](03-implementation-guide.md) step 7, which has always said it succeeds. |
 | Person columns unusable in formulas | Separation of duties rests on shadow text columns a grid user could edit | Live with it. Log changes to those columns and review them. |
 | Shadow columns are written after the save | A stage change and the person column it depends on need two saves | Live with it, or build the app and do both in one `Patch` — §2. |
 | 5,000 unique permission scopes recommended | Closure locking has a shelf life without archiving | Live with it, with an archive job — and do the arithmetic for the check table, not the inspection list. |
@@ -970,7 +970,7 @@ independent of license, and a flow throttled continuously for **14 days** is tur
 
 Count before you build at volume. A single check record that triggers F1, F4 and a closure lock is not one
 request, it is a dozen or more once you include the gets, the conditions and the updates. The high-volume
-example in this kit — `examples/production-hard-gate-checklist.md`, where every check record is locked on
+example in this kit — [Production checks example](../examples/production-hard-gate-checklist.md), where every check record is locked on
 creation — is the one to work out first, because the failure is silent in the worst way: locks stop being
 applied and flags stop being maintained while records carry on closing, and nothing in the record says so.
 Two mitigations, and use both: own the flows with a dedicated service account rather than a person, and put
@@ -1005,7 +1005,7 @@ Derive it from what you actually built, not from this document.
 > fixed."
 
 That is a longer sentence than "the system enforces it", and every clause in it is true. The long true one
-survives the follow-up question. Run `docs/06-validation-and-test-plan.md` and keep the results, so the
+survives the follow-up question. Run [Validation and test plan](06-validation-and-test-plan.md) and keep the results, so the
 first clause is a fact you can show rather than a claim you make.
 
 ## 7 · What the first build taught
@@ -1024,7 +1024,7 @@ estimate counted the typing and forgot the checking. The table in §4 replaces i
 **Formulas are design work, not data entry.** 211 minutes against 31 allowed, about 40 % of the build.
 Three blocks of text that fit on one screen took longer than the forty columns they test. The reason is in
 §1 and §3: a formula that names a column the list cannot resolve is refused at save, and a formula that
-saves is not thereby correct — it has to be read back clause by clause against `docs/01-data-model.md` and
+saves is not thereby correct — it has to be read back clause by clause against [The data model](01-data-model.md) and
 then proved from the grid. Budget a working day for the three of them and you will be about right; budget
 half an hour and you will be about a day out.
 
@@ -1111,18 +1111,18 @@ cannot hold is not a resolution error and saves happily.
 Note the direction it failed in: the gate became **tighter** than the specification, not looser, so no test
 looking for an improper save would ever have found it. What it broke instead was the clean walk — a non-Accept
 record could not reach `Inspected` without already carrying a non-conformance reference, which is the wrong way
-round, and `docs/06-validation-and-test-plan.md` T01 was therefore not runnable for four days without anyone
+round, and [Validation and test plan](06-validation-and-test-plan.md) T01 was therefore not runnable for four days without anyone
 noticing that it had not been run.
 
 **The fix is a test, not proofreading.** Count the string literals in your formulas — six in the three formulas
 here — and write one test per literal that sets the column to that value and confirms the clause behaves as
-written. `T20` in `docs/06-validation-and-test-plan.md` is that test.
+written. `T20` in [Validation and test plan](06-validation-and-test-plan.md) is that test.
 
 **A run that ends in a handled failure reports success.** When a flow catches its own refused write and logs it,
 the 28-day run history shows a green tick against the run in which a control failed to hold. Two of the
 reference build's log rows record exactly that, six days apart, and neither was noticed until somebody read the
 log list. Run history tells you whether flows ran, never whether controls held. Make the log list something a
-named person opens on a named day, and say so in `docs/05-rollout-runbook.md`.
+named person opens on a named day, and say so in [Rollout runbook](05-rollout-runbook.md).
 
 **The designer will not accept values from automation.** Worth knowing before anyone plans to script this
 build: every dropdown in the Power Automate designer can be driven programmatically, but the parameter fields
@@ -1141,7 +1141,7 @@ findings about a flow but findings about the method.
 flows writing one column. Approving a corrective action made one of them set `Closure_Ready` to Yes at
 03:40:24 and another set it to No at 03:40:59, on the same inspection, 35 seconds apart. **Both runs reported
 Succeeded. Neither write was refused. Nothing was logged.** The only record of the conflict anywhere in the
-tenant was the item's version history, which is why `docs/06-validation-and-test-plan.md` T21 reads version history rather than run
+tenant was the item's version history, which is why [Validation and test plan](06-validation-and-test-plan.md) T21 reads version history rather than run
 history or the log list. A specification defect does not announce itself at build time; it announces itself as
 a pair of adjacent versions that disagree.
 
@@ -1152,7 +1152,7 @@ the sole writer run. Tested three ways — the original conflict sequence now pr
 write; the sole writer sets the flag once the chain is genuinely complete; and re-linking a child fires the
 touch, which pokes the writer, which reverses the flag, with no human edit anywhere in the chain.
 
-**The residual gap `docs/02-hard-gate-pattern.md` §5 describes is now closed, and closing it cost one action.** Until this session
+**The residual gap [The hard-gate pattern](02-hard-gate-pattern.md) §5 describes is now closed, and closing it cost one action.** Until this session
 a flow whose corrective write the gate refused would log the refusal and stop, leaving a record that still
 looked approved. F1c now carries a second action that runs **only on the failure of the first**: set
 `Approved` back to No. Measured — a corrective action was given an owner equal to its approver at 05:34:58,
@@ -1182,12 +1182,12 @@ would have been silently wrong rather than obviously broken.
 ## What this document does not do
 
 It does not make Lists into Dataverse, it does not survive a requirement for validated software, and it does
-not remove the need to read `docs/03-implementation-guide.md` on where gates belong. The formulas above are
+not remove the need to read [Implementation guide](03-implementation-guide.md) on where gates belong. The formulas above are
 written for the incoming-inspection example and will need adapting to your own column names and stages —
 mechanically, but attentively. Validation settings refuse to save a formula naming a column they cannot
 resolve, so a mistyped column name shows up immediately rather than silently — but a formula that is *valid*
 and tests the wrong column saves happily and tells you nothing, so read each clause back against
-`docs/01-data-model.md` before you trust it.
+[The data model](01-data-model.md) before you trust it.
 
 Nothing here has been tested on your tenant. Tenants differ, entitlements change, and this document is a year
 old the moment it is published. Build it in a sandbox and prove each formula yourself.

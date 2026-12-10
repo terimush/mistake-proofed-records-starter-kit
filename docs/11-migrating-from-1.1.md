@@ -1,9 +1,9 @@
 # Migrating a build from v1.1.0
 
 Read this only if you built something from **v1.1.0** or earlier. If you are starting now, skip it —
-`docs/09-microsoft-lists-build.md` already describes the corrected build and there is nothing to migrate.
+[Building it on Microsoft Lists](09-microsoft-lists-build.md) already describes the corrected build and there is nothing to migrate.
 
-`VERSIONING.md` says a MAJOR release is one where "a reader who built to the previous version would now be
+[Versioning](../VERSIONING.md) says a MAJOR release is one where "a reader who built to the previous version would now be
 running something the kit no longer describes", and that the test is what a change does to an existing build,
 not what motivated it. **v2.0.0 meets that test three times**, so this document exists and the version number
 went up by one whole digit rather than by a decimal point.
@@ -20,11 +20,11 @@ went up by one whole digit rather than by a decimal point.
 | 2 | Open any inspection you have closed, and read the item's **version history** | Two adjacent versions disagree about `Closure_Ready` — one Yes, one No, seconds apart |
 | 3 | Look at your `Inspection` column list | There is no `Dispositioned_On` and no `Closed_On` |
 | 4 | Take a record you have closed, move it back a stage, then sign in as an ordinary member and try to edit it | You cannot. The lock never came off |
-| 5 | Only if you built from `examples/nonconformance-intake.md`: look at your `Nonconformance` `Stage` choices | One of them reads `Analysed`. Trivial, and change 4 below says you may leave it |
+| 5 | Only if you built from [Non-conformance intake example](../examples/nonconformance-intake.md): look at your `Nonconformance` `Stage` choices | One of them reads `Analysed`. Trivial, and change 4 below says you may leave it |
 
 Check 2 is the one that matters, and it is the one nobody runs, because the defect it looks for produces **no
 error, no failed run and no log entry**. Both flows report Succeeded. The only trace anywhere is the pair of
-versions. That is why `docs/06-validation-and-test-plan.md` T21 reads version history rather than run history.
+versions. That is why [Validation and test plan](06-validation-and-test-plan.md) T21 reads version history rather than run history.
 
 ---
 
@@ -48,7 +48,7 @@ predicate means a record with three non-conformances is judged on whichever one 
 3. Give each of them a single write instead: `Closure_Recheck_At` on the parent inspection, set to `utcNow()`.
    That is a new date/time column (below). Nothing reads it for meaning. Its only job is to modify the parent
    row, which makes the sole writer run.
-4. Rewrite the sole writer's predicate over **every** child, not one. `docs/09-microsoft-lists-build.md` §3,
+4. Rewrite the sole writer's predicate over **every** child, not one. [Building it on Microsoft Lists](09-microsoft-lists-build.md) §3,
    *Every, not the — and one writer, not three*, gives the loop-free form: two `Get items` calls on
    `Nonconformance` — all of them for this inspection, and those with a complete cause chain — plus one on
    `CorrectiveAction`, then compare the counts and intersect the id sets.
@@ -87,7 +87,7 @@ stamp, because it looks like evidence.
 **Existing records.** Records closed before you add the columns have no closure date and cannot get one —
 there is nothing to recover it from except the item's version history, which may have aged out. Decide
 deliberately: either backfill from version history while it still exists, or record in
-`docs/04-compliance-mapping.md` that records closed before *date* are unstamped. Both are defensible. Silently
+[Compliance mapping](04-compliance-mapping.md) that records closed before *date* are unstamped. Both are defensible. Silently
 holding an empty column is not.
 
 **And note the dependency.** The archive job's retention cutoff is measured from `Closed_On`. Without the
@@ -121,13 +121,13 @@ to.
 `HasUniqueRoleAssignments` is true and `Stage` is not `Closed` — and POST `resetroleinheritance` once against
 each. This is a one-off cleanup, not an ongoing job.
 
-**How to tell it worked.** `docs/06-validation-and-test-plan.md` T22.
+**How to tell it worked.** [Validation and test plan](06-validation-and-test-plan.md) T22.
 
 ---
 
 ## Change 4 — `Analysed` is now `Analyzed`, in the non-conformance example only
 
-Affects you only if you built from `examples/nonconformance-intake.md`. The core three-table model is
+Affects you only if you built from [Non-conformance intake example](../examples/nonconformance-intake.md). The core three-table model is
 untouched.
 
 v2.0.0 converts the kit from British to US English. Almost all of that is prose and costs a reader nothing,
@@ -150,7 +150,7 @@ That is a legitimate choice and it costs nothing.
 **What you must not do is change one and not the other.** A formula testing `[Stage]="Analyzed"` against a
 column that still offers `Analysed` saves without complaint and can never match — the clause becomes dead,
 the gate becomes tighter than specified rather than looser, and nothing reports it.
-`docs/06-validation-and-test-plan.md` T20 is the test for exactly this, and it exists because the reference
+[Validation and test plan](06-validation-and-test-plan.md) T20 is the test for exactly this, and it exists because the reference
 build shipped that fault for four days with a one-letter typo in `Inspected`.
 
 `Cancelled` is **not** renamed. Both spellings are standard US usage, and it is the word Power Automate prints
@@ -163,14 +163,14 @@ for a run status. Nothing to do.
 These arrived in v2.0.0 and add capability rather than invalidating anything. Adopt them when convenient.
 
 - **The un-approve branch.** A flow whose corrective write the gate refuses now sets `Approved` back to No in
-  the same run, instead of logging the refusal and stopping. `docs/02-hard-gate-pattern.md` §5 has the
+  the same run, instead of logging the refusal and stopping. [The hard-gate pattern](02-hard-gate-pattern.md) §5 has the
   measurement: sixty-four seconds from an accepted illegal state to a visibly unapproved record, against one
   hour sixteen minutes for the same trap without the branch. If your build does not have it, it is not broken
   — it is slower to notice, and it notices only if somebody reads the log.
 - **`Record_Json` on the archive.** Store `@string(item())` alongside the named columns. The archive's column
   list is a guess about what a reader five years from now will need.
 - **Run-after on `SKIPPED` as well as `FAILED`** wherever one action is conditional on another.
-- **T20 to T23** in `docs/06-validation-and-test-plan.md`.
+- **T20 to T23** in [Validation and test plan](06-validation-and-test-plan.md).
 
 ---
 
@@ -184,5 +184,5 @@ those makes the gates decorative — **the validation formulas are unchanged in 
 what they always refused**. What you lose is in the machinery around them, and the loss is bounded and
 describable.
 
-If you are cited against a version, cite the one you actually built. `VERSIONING.md` explains why the version
+If you are cited against a version, cite the one you actually built. [Versioning](../VERSIONING.md) explains why the version
 DOI, not the concept DOI, is the one that belongs in that sentence.

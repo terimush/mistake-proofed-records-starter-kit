@@ -17,7 +17,7 @@ to put these so they cannot be walked around.
 
 **Decorative gate.** A rule that looks like a gate and is not, because it only exists in the screen people
 normally use. Anyone who reaches the data another way — a bulk edit, an import, a different app — never meets
-it. `docs/02-hard-gate-pattern.md` §2 is about telling the two apart.
+it. [The hard-gate pattern](docs/02-hard-gate-pattern.md) §2 is about telling the two apart.
 
 **Low-code.** Software you configure rather than program: you fill in settings and drag steps around instead
 of writing source code. It does not mean no work, and it does not mean no thinking about logic. It means you
@@ -43,14 +43,14 @@ you cannot do yourself.
 **Power Apps / canvas app.** Power Apps is Microsoft's tool for building screens over your data. A **canvas
 app** is one kind — you lay the screen out yourself, like a slide. In this kit "the app" always means a canvas
 app, and it is the screen an inspector types into. It is optional: the gates hold without it, and what it adds
-is a better experience and a clearer refusal message. `docs/10-canvas-app-gates.md` is entirely about it.
+is a better experience and a clearer refusal message. [Gates in the canvas app](docs/10-canvas-app-gates.md) is entirely about it.
 
 **Front end.** The screen a person actually uses. Could be the built-in list form, could be a canvas app.
 
 **Settings list and settings log.** In the worked canvas app, a **settings list** holds the few values an
 administrator may change without opening Studio (a label, a web address), and a **settings log** records each change
 with the old value, the new value and a reason. Neither holds anything a gate reads. Who may change a setting is
-decided by SharePoint permission on those lists, not by the page. `docs/13-app-settings-and-admin.md` covers both.
+decided by SharePoint permission on those lists, not by the page. [App settings and admin](docs/13-app-settings-and-admin.md) covers both.
 
 **Power Automate / flow.** Power Automate is the tool for building automations. A **flow** is one automation:
 *when this happens, do these things.* This kit uses flows to fill in columns a validation formula cannot reach
@@ -68,7 +68,7 @@ Dataverse" means *the one reason*, not a flow trigger. Context tells you which.
 
 **Route A / Route B.** The kit's two platform choices. **Route A** is Microsoft Lists plus Power Apps plus
 Power Automate, on the license you probably already have. **Route B** is Dataverse, which does more and costs
-a premium license. `docs/03-implementation-guide.md` chooses between them; almost everyone should start on
+a premium license. [Implementation guide](docs/03-implementation-guide.md) chooses between them; almost everyone should start on
 Route A.
 
 **Sandbox.** A separate practice copy — a second site, or a second set of lists — where you can build and
@@ -117,7 +117,7 @@ test whether your rule is really on the record — because it bypasses the form 
 only so a validation formula can reach something it otherwise cannot: a plain-text copy of a person column
 (`Inspector_Email`), a copy of a linked record's key (`NC_Reference_Text`), or a yes/no a flow maintains to
 stand in for a cross-list condition (`Closure_Ready`). ⚠ They are written by a flow **after** the save, so
-they are briefly blank on every save — which is why `docs/01-data-model.md` insists no rule may be satisfied
+they are briefly blank on every save — which is why [The data model](docs/01-data-model.md) insists no rule may be satisfied
 by one of them being *absent*.
 
 **Fails open / fails closed.** A rule **fails closed** when, if something has gone wrong or is missing, it
@@ -136,13 +136,13 @@ work where it can — that is *delegation* — and where it cannot, it pulls a p
 That page is **500 rows by default and 2,000 at most**. ⚠ So a count or a total written the wrong way is
 correct while you are testing with fifty rows and silently wrong once you pass five hundred: it counts the
 page, not the list. Power Apps warns you with a blue underline while you are building, and the warning is easy
-to dismiss. `docs/10-canvas-app-gates.md` §4 lists which operations delegate and what to do instead.
+to dismiss. [Gates in the canvas app](docs/10-canvas-app-gates.md) §4 lists which operations delegate and what to do instead.
 
 **Unique permission scope.** Normally every item on a list inherits the list's permissions, and SharePoint
 stores that once. The moment you give one item its own permissions — which is exactly what locking a closed
 record does — that item gets a **unique permission scope**, stored separately. Microsoft recommends no more
 than **5,000** per list and hard-limits it at 50,000. So every record you lock spends one, permanently, and a
-busy list needs an archive job before it runs out. Do the arithmetic in `docs/09-microsoft-lists-build.md` §5
+busy list needs an archive job before it runs out. Do the arithmetic in [Building it on Microsoft Lists](docs/09-microsoft-lists-build.md) §5
 against your own volumes.
 
 **Requests, and the daily allowance.** Every action inside a flow counts against a per-user daily allowance —
@@ -158,11 +158,11 @@ is why the kit keeps telling you to archive.
 ## The compliance words
 
 **ISO 9001:2015.** The general quality-management standard most manufacturers are certified to.
-`docs/04-compliance-mapping.md` maps its clauses to what this kit helps you evidence, and is explicit about
+[Compliance mapping](docs/04-compliance-mapping.md) maps its clauses to what this kit helps you evidence, and is explicit about
 where the mapping stops.
 
 **CMMC / NIST SP 800-171.** United States defense-supply-chain cybersecurity requirements. This kit touches a
-small corner of them and `docs/04-compliance-mapping.md` says which corner. Do not read it as broader than it
+small corner of them and [Compliance mapping](docs/04-compliance-mapping.md) says which corner. Do not read it as broader than it
 is.
 
 **Non-conformance (NC).** A record that something did not meet requirement. **Corrective action (CA).** A
