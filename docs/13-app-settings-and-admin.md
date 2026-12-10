@@ -9,6 +9,11 @@ earlier draft of the app, dated 6 December 2026, is in `app/` (see `app/README.m
 changes described here, so the steps below tell you what the lists, the permissions and the pages must look like; they
 are not an install guide for the current build.
 
+This build is on Route A (SharePoint lists). On Route A, gate conditions are enforced by list validation on every
+write path, but there are no column-level permissions, so a field can be altered after its stage has passed until
+closure. Route B is where per-column, per-record, stage-conditional locking becomes available. See
+`docs/03-implementation-guide.md`.
+
 ---
 
 ## 1 · The rule this page is written around
@@ -94,7 +99,7 @@ the flow, and treated as a change to the control, not a tweak.
 | The minimum causal depth | The validation formula or the flow check that tests it | The app's plain-words checklist for that gate (a copy of the rule, never the only copy) |
 | Who may approve | The approval validation on the list where the approval is recorded, the flow re-check of approver separation, and the permissions that decide who can edit the approval columns | The app's warning text. Test with two people: the rule means little when one account is raiser, owner and approver |
 | Which columns a gate requires | The validation formula for that stage and the flow check for that stage move | The app's "what is missing" list |
-| Anything in list validation | The column or list validation formula | The app's copy of the rule, and the tests in `docs/06` and `docs/07` |
+| Anything in list validation | The column or list validation formula | The app's copy of the rule, and the tests in `docs/06-validation-and-test-plan.md` and `docs/07-gate-self-test.md` |
 | A list permission | The list's permissions page (or the group that holds the permission) | Re-run the permission tests; see section 6 |
 | A flow | The flow in Power Automate | Re-run the tests for the gate it implements; the flows write with their owner's connection, so check who owns it |
 
@@ -124,8 +129,8 @@ None of these steps is a button on the Settings page, and none should become one
 **Restore old value.** Each log line has a button that puts that line's old value back.
 
 - It needs a reason, and writes its own log line first ("Restored: ..." and the reason), then the setting.
-- It is greyed out on a line whose old value already equals the current value.
-- It is greyed out on the first value ever set, because there is nothing earlier to go back to (and restoring "empty"
+- It is grayed out on a line whose old value already equals the current value.
+- It is grayed out on the first value ever set, because there is nothing earlier to go back to (and restoring "empty"
   would only blank the setting).
 
 **When something is missing or unreadable.** The app must keep working.
@@ -173,10 +178,10 @@ Two things to know:
   the log shows what happened through the app; it does not prove that nobody changed a row by another route.
 
 **An add-only settings log.** A design goal for this build was an add-only log, if the platform allowed it on the
-standard licence. This build does **not** do that. What Microsoft's documentation says (checked 6 December 2026): a
+standard license. This build does **not** do that. What Microsoft's documentation says (checked 6 December 2026): a
 permission level is a set of individual permissions, administrators can create custom permission levels, and *Add Items*
 depends on *View Items*. That points to a custom level that can view and add, with *Edit Items* and *Delete Items* left
-out, assigned on the log list only. I did not build or test it, and I did not confirm whether any licence restriction
+out, assigned on the log list only. I did not build or test it, and I did not confirm whether any license restriction
 applies, so check both before relying on it. Even then it would not stop a site owner.
 
 ## 7 · The guide list
@@ -236,7 +241,7 @@ by one person. This is evidence about this build. It is not a statement that the
 | Save with a reason | Log line and setting both written; read back from the lists |
 | Second save | The setting row was updated, not duplicated; the log line showed the earlier value as "old" |
 | Restore with an empty reason | Refused by the page |
-| Restore from a log line | Old value came back; a new "Restored" line was written; the restored line's own button greyed out |
+| Restore from a log line | Old value came back; a new "Restored" line was written; the restored line's own button grayed out |
 | App start with a stored web address | The Settings page and both record screens showed it |
 | Guide read from the list, with a refresh | Showed "Showing text from the guide list"; topic buttons changed the text |
 | Record link, published app, cold start (inspection and non-conformance) | Opened the right record, signed in as the owner |
@@ -275,7 +280,7 @@ by one person. This is evidence about this build. It is not a statement that the
 - What the app shows when the list refuses a save. Earlier, one screen showed a formula error from the app's own text
   cutting and others showed request identifiers. The text was changed in 15 places; only the approval refusal has been
   run since. The list's own custom message does not reach the app, which shows "List data validation failed". The
-  red colour was seen on the approval refusal only; the other refusal screens were not run since the colour change.
+  red color was seen on the approval refusal only; the other refusal screens were not run since the color change.
 - The app lets "Record approver" save a person it has just warned about (the raiser, or the action's owner); only the
   list's refusal at Approve stopped the approval.
 - A record opened straight after raising it showed its fields correctly in the last run; an earlier blank-fields case
@@ -285,7 +290,7 @@ by one person. This is evidence about this build. It is not a statement that the
 - A site administrator who is not the owner.
 - The add-only log (section 6).
 - Phone layout; windows narrower than a laptop.
-- Behaviour with more than a few hundred rows. Every page that counts reads up to the Data row limit (500) from each
+- Behavior with more than a few hundred rows. Every page that counts reads up to the Data row limit (500) from each
   list and now says so: a red line at the top of the page when a list it reads has reached the limit, "500+" on the
   home page, and "500+ rows" on the Health check's list line. This was tried only by lowering the limit to 3 and then
   2 in the editor with the rows already in the lists (the notices appeared where a list had that many rows and not

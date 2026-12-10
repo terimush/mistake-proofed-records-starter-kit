@@ -15,6 +15,11 @@ imported flows. Environments with a Dataverse database turn off this import
 route (Microsoft shows "Create in Dataverse solutions"); use a plain
 environment, such as the default one in a Microsoft 365 tenant.
 
+These flows are for Route A (SharePoint lists). On Route A, gate conditions are enforced by list validation on every
+write path, but there are no column-level permissions, so a field can be altered after its stage has passed until
+closure. Route B is where per-column, per-record, stage-conditional locking becomes available. See
+`docs/03-implementation-guide.md`.
+
 ## Steps
 
 1. Build the lists first (see `docs/09-microsoft-lists-build.md`). The list
