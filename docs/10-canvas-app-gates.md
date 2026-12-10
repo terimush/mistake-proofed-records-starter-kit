@@ -342,5 +342,8 @@ It does not cover app performance, ALM, environments or solution packaging, none
 anything useful to say about. And it assumes standard licensing: a canvas app over SharePoint with standard
 connectors, no premium tier. Confirm your own entitlements rather than taking a document's word for it.
 
+It does not cover an admin or settings page in the app: what may be a setting, what never may, and who may change it
+are in `docs/13-app-settings-and-admin.md`.
+
 Nothing here has been tested on your tenant. Build it in a sandbox, with a genuinely read-only test account
 and a list big enough to break delegation, and prove each claim yourself.

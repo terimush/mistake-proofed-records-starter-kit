@@ -610,6 +610,37 @@ from the wrong item — the value must be read from the source row inside the lo
 record is worse than either: it means the delete ran and the copy did not, and the run-after on the delete is
 logging `FAILED` only. Add `SKIPPED`.
 
+### T24 · A count that has reached the row limit says so
+
+**Proves.** That a page which counts rows from a SharePoint list does not show a short number as if it were the whole.
+
+**Why it exists.** A canvas app that loads a list into a collection reads at most the **Data row limit** (500 unless
+changed). It does not report that it stopped. A "should be zero" panel that has stopped reading can show zero while
+a breaking row sits beyond the limit, and nothing on the screen says so (see `docs/10-canvas-app-gates.md` §4).
+
+**Steps.** You do not need five hundred rows. In the editor, set the app's row-limit constant (here `varRowLimit`
+in the start formula) and **Settings → General → Data row limit** to the same small number, smaller than the number
+of rows in at least one list. Run the app. Open every page that shows a count. Then put both back and confirm both
+read 500 before you publish.
+
+**Expected.**
+
+| Page | What you should see |
+|---|---|
+| Home | A count at or past the limit reads "N+", for example "3+", and the footnote names the limit |
+| Any other page that counts, when a list it reads has at least that many rows | A red line at the top of the page saying counts may be too low because only the first N rows of a list were read |
+| The same page, when every list it reads has fewer rows than the limit | No such line |
+| Health check, list row counts | A list at the limit reads "N+ rows" and the line names the limit |
+
+**If it differs.** A page with counts and no notice is a page that can be wrong without saying so. Add the check
+to that page's start formula and a notice to its heading. Keep the limit in one place: a number typed into a
+dozen formulas will be wrong the day someone changes the setting.
+
+**What this does not show.** It tests that the notice appears when the number of rows reaches the limit. It does
+not prove the platform cut a list off at the limit (in the author's preview a list returned four rows with the limit at
+3), and it is not a test with
+more than 500 real rows.
+
 ---
 
 ## 5 · The results record

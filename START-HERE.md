@@ -96,7 +96,8 @@ Read in this order:
 2. **`docs/01-data-model.md`** — three tables, about twenty minutes to recreate.
 3. **`docs/03-implementation-guide.md`** — the build steps, then
    **`docs/09-microsoft-lists-build.md`** for the actual Lists validation formulas. If your front end is a
-   canvas app, read **`docs/10-canvas-app-gates.md`** before you put a single rule in it. (If you do not know
+   canvas app, read **`docs/10-canvas-app-gates.md`** before you put a single rule in it, and
+   **`docs/13-app-settings-and-admin.md`** if it will have an admin or settings page. (If you do not know
    whether you have one, you do not — the default front end is the list's own form, and a canvas app is
    something you would have deliberately built. `GLOSSARY.md` explains the difference.)
 4. **`examples/incoming-inspection-checklist.md`** — a complete worked example to build against.

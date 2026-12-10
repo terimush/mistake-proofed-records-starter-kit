@@ -4,6 +4,11 @@ A draft Power Apps canvas app that shows the kit's idea in use: **the list enfor
 has 15 screens: incoming inspection, non-conformances, read-only compliance status, and admin pages (health
 check, guide, settings, bug reports).
 
+**This copy is from 6 December 2026.** The author's own build has changed since: it is now named "Quality Records
+App", its guide page is "Set-up Guide", it says when a count may be too low, and the owner and approver are typed as
+e-mail addresses instead of picked. None of that is in this file. What has since been tested in the author's own build,
+and what has not, is listed in `docs/13-app-settings-and-admin.md`; the statements below describe this copy.
+
 ## What it is, and is not
 
 - A draft, built by its author in a personal Microsoft 365 tenant with synthetic data only.
