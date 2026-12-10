@@ -5,7 +5,7 @@ settings page, and how to change each protected thing on purpose.
 
 This document describes the worked build of the quality-records app (the one `docs/10-canvas-app-gates.md` points to).
 That build was made and tested in the author's own Microsoft 365 tenant, with invented records, by one person. A
-copy of the app saved on 9 December 2026, with placeholders for the site and IDs, is in `app/` (see `app/README.md`);
+copy of the app saved on 10 December 2026, with placeholders for the site and IDs, is in `app/` (see `app/README.md`);
 `docs/14-list-setup-script.md` says how to fill it in and what was tried. The steps below tell you what the lists, the
 permissions and the pages must look like.
 

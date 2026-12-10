@@ -11,8 +11,12 @@ All notable changes to this kit are recorded here. The format follows
 
 ### Added
 
+- **Linking a non-conformance from the inspection screen.** The worked canvas app had no way to do this, so a receipt
+  with a result other than Accept could not move to Dispositioned from the app. At Inspected, the record now offers
+  the open, unlinked non-conformances (newest rows up to the Data row limit) and a **Link** button; it writes only the
+  `Inspection` lookup on the non-conformance. Tried by the author only; see `docs/14-list-setup-script.md`.
 - **A draft Power App**, `app/Quality_Records_App.msapp`, with `app/README.md`, saved from the author's build on
-  9 December 2026. It replaces the `QMS_App.msapp` draft of 6 December. Built by its author in a personal tenant with
+  10 December 2026. It replaces the `QMS_App.msapp` draft of 6 December. Built by its author in a personal tenant with
   synthetic data; not reviewed or tested by anyone but its author. The site address and IDs are placeholders, which
   `tools/prepare.html` fills in. It is not part of version 2.0.0.
 - **`docs/13-app-settings-and-admin.md`** — what a canvas app's admin pages may let an administrator change without
