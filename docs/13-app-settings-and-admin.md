@@ -284,7 +284,15 @@ by one person. This is evidence about this build. It is not a statement that the
 - A site administrator who is not the owner.
 - The add-only log (section 6).
 - Phone layout; windows narrower than a laptop.
-- Behaviour with more than a few hundred rows. Counts on the Health check read up to 500 rows per list and say so.
+- Behaviour with more than a few hundred rows. Every page that counts reads up to the Data row limit (500) from each
+  list and now says so: a red line at the top of the page when a list it reads has reached the limit, "500+" on the
+  home page, and "500+ rows" on the Health check's list line. This was tried only by lowering the limit to 3 and then
+  2 in the editor with the rows already in the lists (the notices appeared where a list had that many rows and not
+  where it had fewer). It was not tried with more than 500 rows. In that preview a list returned four rows with the
+  limit at 3, so the platform's own cut-off was not seen; the notice is triggered by the row count reaching the limit,
+  which is the cautious reading. The limit is written in one place (`varRowLimit`, set when the app starts) and must
+  equal the Data row limit setting. The overdue list on Open work shows only the oldest 100 and now says "Oldest 100
+  of N overdue".
 - A real long refusal message in the published app after the last layout change. The wider message box was checked in the
   Studio preview with sample text only.
 

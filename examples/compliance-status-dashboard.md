@@ -222,6 +222,17 @@ will change behavior in the direction of fewer records.
 asks in eleven months what the dashboard said in August, a screenshot is a screenshot and a dated export is
 evidence.
 
+## Row limit
+
+A canvas app reads at most the **Data row limit** (500 unless changed) from a list, and does not say when it
+stopped. In the one build of this dashboard, every page that counts keeps that limit in one place (a variable set when
+the app starts, which must equal the Data row limit setting) and shows a red line at the top of the page when a
+list it reads has reached it. The home page shows a count at the limit as "500+". A "should be zero" panel is the
+dangerous case: past the limit it can show zero while a breaking row sits beyond it, so it carries the same
+notice. This was tried by lowering the limit to 3 and then 2 in the editor, not with more than 500 real rows; see
+test T24 in `docs/06-validation-and-test-plan.md`. If your lists will pass the limit, count with a filter the data
+source can run (see `docs/10-canvas-app-gates.md` §5) instead of relying on the notice.
+
 ## What this example does not do
 
 It is not a quality management review, it does not compute cost of quality, it has no trend analysis or

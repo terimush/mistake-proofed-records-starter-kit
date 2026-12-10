@@ -1872,3 +1872,13 @@ With your yes, I ran the first test saves in Studio's preview of the draft app, 
 - `docs/13`: six mentions of the Guide page now say "Set-up Guide". The test records in section 9 still say "Guide", because those tests ran under the old label.
 - Not done: the website and the screenshots (the website chat's A1/A2 item: the retaken screenshot is the owner's to supply).
 - Committed locally, not pushed.
+
+### 9 Dec 2026 23:10 (computer clock) - A9: counts say when they may be too low (draft only, not published)
+
+- Audit: every count is a collection loaded from a list, read up to the Data row limit (the app's setting is 500). Only the home page had a notice, with 500 typed into 7 formulas. Compliance (creation, open work, duties), Admin health check and Bug reports had none; the overdue list was cut to 100 without saying so. The "should be zero" duties panel could show zero while a breaking row lay beyond the limit.
+- Changes (in the draft, not published): `varRowLimit` set to 500 in the start formula; the home page now reads it ("N+", footnote); a red line replaces each page's lead sentence when a list it reads has reached the limit (Creation and dwell, Open work, Duties, Health check, Bug reports); the Health check list line shows "N+ rows"; Open work shows "Oldest 100 of N overdue"; the Creation panel's "up to 500 rows" text reads the variable. Compile: 0 errors, 27 warnings (24 before; the 3 added are the list-count formulas now written twice).
+- Test, in the Studio preview with the Data row limit and `varRowLimit` both lowered: limit 3 - Home showed "3+" and the footnote "stops at 3"; Creation and dwell, Open work and Health check showed the red line; Duties and Bug reports (fewer than 3 rows) showed none; the Health check list line read "AdminGuide: 3+ rows ... up to 3 rows per list". Limit 2 - Bug reports (2 rows) showed the red line.
+- Not shown: the platform cutting a list off at the limit. With the limit at 3, Home still counted 3 Draft plus 1 Inspected (4 rows). No test with more than 500 real rows (it would write 500+ rows and start every flow on each).
+- Restored afterwards: Data row limit back to 500 (read back), `varRowLimit` 500; the draft on the server matches the 500 version apart from the order of two properties.
+- Docs updated: test T24 in `docs/06`, a "Row limit" note in the dashboard example, `docs/13` (not-tested bullet), `CHANGELOG.md`.
+- Not published. Committed locally only if the owner says so.

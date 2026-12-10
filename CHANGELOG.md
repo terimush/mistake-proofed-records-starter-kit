@@ -18,6 +18,16 @@ All notable changes to this kit are recorded here. The format follows
   a page. It describes one worked build made and tested by one person in one tenant; the app package is not in the
   repository, and the document says so, with a tested / not-tested table.
 
+### Changed
+
+- **Counts in the worked canvas app now say when they may be too low.** Every page that counts reads at most the
+  Data row limit from a list and gave no sign when it stopped. The row limit is now written in one place; the home
+  page shows "N+" at the limit; Creation and dwell, Open work, Duties, Health check and Bug reports show a red line
+  when a list they read has reached it; the overdue list says "Oldest 100 of N". New test **T24** in
+  `docs/06-validation-and-test-plan.md`, and a "Row limit" note in `examples/compliance-status-dashboard.md`. Tried
+  only with the limit lowered to 3 and 2 in the editor, not with more than 500 real rows. The app package is still
+  not in the repository.
+
 ---
 
 ## [2.0.0] — 2026-09-12
