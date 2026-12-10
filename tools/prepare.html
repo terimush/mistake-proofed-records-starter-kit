@@ -23,6 +23,9 @@ address and list identifiers into the kit's flow package and app file, and gives
   <li>Paste it here and press the button.</li>
 </ol>
 <textarea id="code" aria-label="Setup code" placeholder='{"site":"https://...","lists":{...}}'></textarea>
+<p><label for="suffix">Add to the end of each flow name (optional)</label><br>
+<input id="suffix" maxlength="30" placeholder="for example TEST"><br>
+<small>Use this if you already have these flows and want to tell the new copies apart. Leave it empty otherwise.</small></p>
 <p><button id="go">Get my files ready</button></p>
 <p id="say" role="status"></p>
 <p id="files"></p>
@@ -104,11 +107,31 @@ function fillApp(code, text) {
   return out;
 }
 
+function readSuffix(text) {
+  const suffix = String(text || '').trim();
+  if (suffix && !/^[A-Za-z0-9 _()-]{1,30}$/.test(suffix)) throw new Error('For the name ending, use up to 30 letters, numbers, spaces, hyphens, underscores or brackets.');
+  return suffix;
+}
+
+// The flow name is written in two places: the package's resource list and each flow's definition.
+function renameFlows(suffix, name, text) {
+  if (!suffix) return text;
+  const data = JSON.parse(text);
+  if (name === 'manifest.json') {
+    Object.values(data.resources).filter(r => r.type === 'Microsoft.Flow/flows').forEach(r => { r.details.displayName += ' ' + suffix; });
+  } else {
+    data.properties.displayName += ' ' + suffix;
+  }
+  return JSON.stringify(data);
+}
+
 const bytes = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-async function build(text) {
+async function build(text, ending) {
   const code = readCode(text);
+  const suffix = readSuffix(ending);
   return {
-    'AllFlows.zip': await rewriteZip(bytes(TEMPLATES['AllFlows.zip']), n => n.endsWith('definition.json'), (n, t) => fillFlows(code, t)),
+    'AllFlows.zip': await rewriteZip(bytes(TEMPLATES['AllFlows.zip']), n => n.endsWith('definition.json') || n === 'manifest.json',
+      (n, t) => renameFlows(suffix, n, n === 'manifest.json' ? t : fillFlows(code, t))),
     'Quality_Records_App.msapp': await rewriteZip(bytes(TEMPLATES['Quality_Records_App.msapp']), n => n === 'Properties.json' || n === 'References/DataSources.json', (n, t) => fillApp(code, t))
   };
 }
@@ -117,7 +140,7 @@ document.getElementById('go').addEventListener('click', async () => {
   const say = document.getElementById('say'), files = document.getElementById('files');
   say.className = ''; say.textContent = 'Working...'; files.textContent = '';
   try {
-    const made = await build(document.getElementById('code').value);
+    const made = await build(document.getElementById('code').value, document.getElementById('suffix').value);
     for (const [name, data] of Object.entries(made)) {
       const a = document.createElement('a');
       a.className = 'get'; a.download = name; a.textContent = 'Save ' + name;

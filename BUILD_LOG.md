@@ -1927,3 +1927,8 @@ With your yes, I ran the first test saves in Studio's preview of the draft app, 
 - Left in the tenant: sites QualityRecordsInstallTest and QualityRecordsInstallTest2, flows "ZZ INSTALL" (16) and "ZZ ONE" (16), all switched off.
 - Committed locally. Not pushed.
 - 10 Dec, later: the owner allowed the data-access prompt on the page-made app (pointed at the second test site). In Studio, with no data source re-added: Home showed the site's record NEWSITE-1; Set-up Guide showed "Showing text from the guide list" with eleven topics; Health check read AppSettings, SettingsLog and AdminGuide (11 rows) and listed NEWSITE-1 as waiting (no flows on that site, as expected). Not saved, not published; the tab was then left without saving.
+
+### 10 Dec 2026 01:30 (computer clock) - optional flow-name ending; a third empty site for the owner's hand test
+
+- Added an optional "name ending" box to `tools/prepare.html`; all sixteen names (package resource list and definitions) take it; characters outside letters, numbers, space, hyphen, underscore and brackets are refused. Checked the output; a package made with an ending was not imported.
+- Created the empty site QualityRecordsRun3 for the owner to follow `docs/14` by hand. Nothing was run on it.
