@@ -647,10 +647,11 @@ more than 500 real rows.
 
 **Steps.** Run the script on a new, empty site. Compare every column, type, choice value, default, lookup and
 validation formula with a site built by hand from `docs/09-microsoft-lists-build.md`. Run the script a second time,
-and run it on a site where one of the names already exists. Then try one record that breaks each formula.
+and run it on a site where one of the names already exists. Change one formula, one choice list and one
+required setting and run it again. Then try one record that breaks each formula.
 
-**Expected.** No differences; the second run and the clashing site change nothing and say so; each bad record is
-refused. Run this again whenever a column or formula changes, and change the guide and the script in the same commit.
+**Expected.** No differences; the second run and the clashing site change nothing and say so; after the three changes
+it names exactly those three; each bad record is refused. Run this again whenever a column or formula changes, and change the guide and the script in the same commit.
 
 ---
 
